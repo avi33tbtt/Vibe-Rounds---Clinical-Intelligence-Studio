@@ -135,3 +135,5 @@ Status: ED-1 to ED-12 ANSWERED on 2026-11-27 with "accept all": each recommendat
 | ED-121 | WORKING CHOICE for D20a (2026-11-29) | The extraction adds no test file: equality is shown by unchanged SQL text plus the existing context, envelope and safety tests. | D20a |
 | ED-122 | WORKING CHOICE for D20b (2026-11-29) | The rule-run route reuses the `context:read` permission (admin, doctor); no new permission. | D20b |
 | ED-123 | WORKING CHOICE for D20b (2026-11-29) | D20b writes only an audit row; the `rule_fires` log is D21. | D20b, D21 |
+| ED-124 | WORKING CHOICE for D21 (2026-11-29) | One `rule_fires` row per prompt, written in the same transaction as the `rule.run` audit row. | D21, D22 |
+| ED-125 | WORKING CHOICE for D21 (2026-11-29) | Prompt message text is not stored; the prompts panel (D22) rebuilds wording from the pinned pack. | D21, D22 |
