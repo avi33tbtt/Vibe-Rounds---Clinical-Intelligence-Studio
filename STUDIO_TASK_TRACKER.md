@@ -97,7 +97,7 @@ Migrations use the next free number. Every new route updates the permission matr
 
 | ID | Repo | Needs | Task | Status | Date | Size | Notes |
 |----|------|-------|------|--------|------|------|-------|
-| D19e | EMR | D19d | Approve or reject a pin: append-only `rule_pack_pin_reviews`, one decision per pin, informatician only, never the pin's creator or the pack's accepter; two read routes (list, one pack with pins); "approved" derived. Chunk file first. | TODO | | 1 migration, 1 routes file, tests; split when reached | Split from D19d (ED-111). |
+| D19e | EMR | D19d | Approve or reject a pin: append-only `rule_pack_pin_reviews`, one decision per pin, informatician only, never the pin's creator or the pack's accepter; two read routes (list, one pack with pins); "approved" derived. Chunk file: `plan-chunks/chunk-D19e-emr-approve-rule-pack-pin.md`. | IN PROGRESS | 2026-11-29 | 1 migration, 1 routes file, tests; split when reached | Chunk file written (under 5 KB), awaiting your approval. ED-114 to ED-116 used. |
 | D20 | EMR | D19e, D19c, D17 | Rule runner: build the context with the existing envelope builder, evaluate pinned rule packs with the vendored `ccis-rules`; data-quality class only; audited; matrix tests. | TODO | | 1 routes file, 1 test | |
 | D21 | EMR | D20 | `rule_fires` append-only log (rule id, version, case, record refs, time; no values) and list route. | TODO | | 1 migration, 1 routes file, 1 test | |
 | D22 | EMR | D21 | Page: prompts panel with rule id, version and the records read; dismiss with a reason. | TODO | | 1 page module, 1 test | |
