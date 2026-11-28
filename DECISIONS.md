@@ -137,3 +137,5 @@ Status: ED-1 to ED-12 ANSWERED on 2026-11-27 with "accept all": each recommendat
 | ED-123 | WORKING CHOICE for D20b (2026-11-29) | D20b writes only an audit row; the `rule_fires` log is D21. | D20b, D21 |
 | ED-124 | WORKING CHOICE for D21 (2026-11-29) | One `rule_fires` row per prompt, written in the same transaction as the `rule.run` audit row. | D21, D22 |
 | ED-125 | WORKING CHOICE for D21 (2026-11-29) | Prompt message text is not stored; the prompts panel (D22) rebuilds wording from the pinned pack. | D21, D22 |
+| ED-126 | WORKING CHOICE for D22a (2026-11-29) | Dismissing a rule prompt reuses `context:read` (admin, doctor) and covers ONE logged prompt; the next run logs a new prompt that is shown again. The reason is never audited. | D22a, D22 |
+| ED-127 | WORKING CHOICE for D22a (2026-11-29) | D22 is split (rule 6): D22a is the server half (migration, dismiss route, list field), D22 is the page panel. | D22, D22a |
