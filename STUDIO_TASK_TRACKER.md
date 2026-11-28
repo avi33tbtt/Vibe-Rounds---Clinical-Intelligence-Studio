@@ -91,18 +91,15 @@ Phase C unlocked 2026-11-28. Rows C0, C1, C2, C3, C4, C5, C6, C7, C8, C9, C11, C
 
 ## PHASE D: EMR Enhancer
 
-Phase D unlocked 2026-11-28 ("start phase D"). D23 stays `LOCKED` (needs ED-6 and ED-2).
+Phase D unlocked 2026-11-28 ("start phase D"). D23 stays `LOCKED` (needs ED-6 and ED-2). Rows D1 to D4 are DONE and moved to `docs/TRACKER-ARCHIVE.md` (do not read it); they count as DONE for every Needs column.
 
 Migrations use the next free number. Every new route updates the permission matrix and audit tests. Every new table gets the DELETE-forbid trigger and only the grants `emr_app` needs.
 
 | ID | Repo | Needs | Task | Status | Date | Size | Notes |
 |----|------|-------|------|--------|------|------|-------|
-| D1 | EMR | B21 | Refresh `contracts/` from CCIS 0.2.0 (element, pathway, group, rule-pack, manifest) with the commit pin; test that the copy matches. | DONE | 2026-11-28 | docs + files, 1 test | 6 schemas added, 3 refreshed, SOURCE.json pin ccf6420, 8-case test pass, 3 breakage checks seen. DB tests (ccis-runs) not run; envelope tests 30 pass. ED-76 used. |
-| D2 | EMR | D1 | Vendor the CCIS validator, canonical JSON, SHA-256 and compose modules under `vendor/ccis/` with a pinned commit file and a staleness test. | DONE | 2026-11-28 | files, 1 test | 22 files vendored, SOURCE.json pin ccf6420, 8-case test pass, 3 breakage checks seen. No DB tests run. ED-77 used. |
-| D3 | EMR | D2 | Migration: `concept_key` on element fields and on observations (nullable, set at write from the element). Run the migration safety test. | DONE | 2026-11-28 | 1 migration, 1 test | Migration 034 + 2 edits, 8-case DB test pass, 3 breakage checks seen. Baseline failures: safety-routes audit actor, safety-data medication_orders (same without D3). ED-78 used. |
-| D4 | EMR | D3 | Migration: source artefact id, version and checksum on element set versions and pathway versions; `entry_form` and `contexts` on pathway versions, immutable once published. | DONE | 2026-11-28 | 1 migration, 1 test | Migration 035 + 1 test, 7 cases pass, 3 breakage checks seen. Separate source guards, existing guards untouched. safety-routes audit actor fails same without D4. ED-79 used. |
-| D5 | EMR | D2, C16 | Pure `package-import.js` (like `bundle-import.js`): package to draft set definitions, pathway proposal, concept map and blocker report (a concept already owned by another imported element is a blocker); hostile-text checks. | TODO | | 1 module, 1 test | |
-| D6 | EMR | D5, D4 | Staging server: migration for package imports (append-only), stage, list and read routes, audit, matrix tests. | TODO | | 1 migration, 1 routes file, tests | |
+| D5 | EMR | D2, C16 | Pure `package-import.js`, first half (like `bundle-import.js`): bundle to verified elements, draft set proposals and blocker report; hostile-text checks. | IN PROGRESS | 2026-11-28 | 1 module, 1 test | Chunk file written (plan-chunks/chunk-D5-emr-package-import.md), awaiting approval. Split: D5a. ED-80 to ED-82. |
+| D5a | EMR | D5, D4 | Second half of `package-import.js`: pathway proposal (order from `entryForm`, `entry_form`, `contexts`), concept map and the concept-owner blocker (second owner refused); test. Chunk file first. | TODO | | 1 module edit, 1 test | Split from D5 (ED-82). |
+| D6 | EMR | D5a, D4 | Staging server: migration for package imports (append-only), stage, list and read routes, audit, matrix tests. | TODO | | 1 migration, 1 routes file, tests | |
 | D7 | EMR | D6 | Accept a staged package: create set drafts through the EXISTING set rules, submit for review, keep concept and source columns. | TODO | | 1 routes edit, 1 test | |
 | D8 | EMR | D7 | Accept the pathway: after sets are published, create the pathway draft with `entry_form` and `contexts` through the existing pathway rules. | TODO | | 1 routes edit, 1 test | |
 | D9 | EMR | D8 | Page: Import tab "Marketplace package" (file chooser first, no network), proposals, blockers, accept; hostile-string test. | TODO | | 1 page module, 1 test | |
