@@ -97,7 +97,7 @@ Migrations use the next free number. Every new route updates the permission matr
 
 | ID | Repo | Needs | Task | Status | Date | Size | Notes |
 |----|------|-------|------|--------|------|------|-------|
-| D20a | EMR | D20 | Extract the inline case loader from `context.js` into `case-context.js` (rows for sets, pathways, observations and the rest); no behaviour change; `context`, `envelope`, `envelope-source` tests stay green. Chunk file first. | TODO |  | 1 module, 1 route edit, no new test | Split from D20 (ED-119). |
+| D20a | EMR | D20 | Extract the inline case loader from `context.js` into `case-context.js` (rows for sets, pathways, observations and the rest); no behaviour change; `context`, `envelope`, `envelope-source` tests stay green. Chunk file: `plan-chunks/chunk-D20a-emr-case-context-loader.md`. | IN PROGRESS | 2026-11-29 | 1 module, 1 route edit, no new test | Chunk file written (under 5 KB), awaiting your approval. ED-120, ED-121 used. |
 | D20b | EMR | D20a, D19e | Route `POST /api/cases/:id/rule-run`: approved pins of the pathways applied to the case, loader, `buildEnvelope`, runner; data-quality class only; audited; matrix tests. Chunk file first. | TODO |  | 1 routes file, 1 test | Split from D20 (ED-119). |
 | D21 | EMR | D20b | `rule_fires` append-only log (rule id, version, case, record refs, time; no values) and list route. | TODO |  | 1 migration, 1 routes file, 1 test |  |
 | D22 | EMR | D21 | Page: prompts panel with rule id, version and the records read; dismiss with a reason. | TODO | | 1 page module, 1 test | |
