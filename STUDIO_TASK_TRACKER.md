@@ -91,13 +91,12 @@ Phase C unlocked 2026-11-28. Rows C0, C1, C2, C3, C4, C5, C6, C7, C8, C9, C11, C
 
 ## PHASE D: EMR Enhancer
 
-Phase D unlocked 2026-11-28 ("start phase D"). D23 stays `LOCKED` (needs ED-6 and ED-2). Rows D1 to D19d are DONE and moved to `docs/TRACKER-ARCHIVE.md` (do not read it); they count as DONE for every Needs column.
+Phase D unlocked 2026-11-28 ("start phase D"). D23 stays `LOCKED` (needs ED-6 and ED-2). Rows D1 to D19e are DONE and moved to `docs/TRACKER-ARCHIVE.md` (do not read it); they count as DONE for every Needs column.
 
 Migrations use the next free number. Every new route updates the permission matrix and audit tests. Every new table gets the DELETE-forbid trigger and only the grants `emr_app` needs.
 
 | ID | Repo | Needs | Task | Status | Date | Size | Notes |
 |----|------|-------|------|--------|------|------|-------|
-| D19e | EMR | D19d | Approve or reject a pin: append-only `rule_pack_pin_reviews`, one decision per pin, informatician only, never the pin's creator or the pack's accepter; two read routes (list, one pack with pins); "approved" derived. Chunk file: `plan-chunks/chunk-D19e-emr-approve-rule-pack-pin.md`. | IN PROGRESS | 2026-11-29 | 1 migration, 1 routes file, tests; split when reached | Chunk file written (under 5 KB), awaiting your approval. ED-114 to ED-116 used. |
 | D20 | EMR | D19e, D19c, D17 | Rule runner: build the context with the existing envelope builder, evaluate pinned rule packs with the vendored `ccis-rules`; data-quality class only; audited; matrix tests. | TODO | | 1 routes file, 1 test | |
 | D21 | EMR | D20 | `rule_fires` append-only log (rule id, version, case, record refs, time; no values) and list route. | TODO | | 1 migration, 1 routes file, 1 test | |
 | D22 | EMR | D21 | Page: prompts panel with rule id, version and the records read; dismiss with a reason. | TODO | | 1 page module, 1 test | |
