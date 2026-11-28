@@ -82,60 +82,46 @@ Phase B unlocked 2026-11-27. Rows B0, B1, B1a to B1f, B2, B2a, B2c, B3, B3a, B4,
 
 ## PHASE C: Content and Marketplace
 
-Phase C unlocked 2026-11-28. C10 stays `LOCKED` (optional). C0 is yours; C4 to C9 do not need it.
+Phase C unlocked 2026-11-28. Rows C0, C1, C2, C3, C4, C5, C6, C7, C8, C9, C11, C12, C13, C14, C15, C16 are DONE and moved to `docs/TRACKER-ARCHIVE.md` (do not read it); they count as DONE for every Needs column. C10 and C15a stay `LOCKED` (optional).
 
 | ID | Repo | Needs | Task | Status | Date | Size | Notes |
 |----|------|-------|------|--------|------|------|-------|
-| C0 | Marketplace (YOU) | B21 | Create the repo (public), enable Pages, confirm ED-3. Say "done C0". | DONE | 2026-11-28 | none | You confirmed: repo public, Pages on, root directory. ED-3 confirmed. |
-| C1 | Marketplace | C0 | Scaffold: README with banners, `.gitattributes` (`* -text`), `index.json` copied from CCIS `market/`, LICENSE, CONTRIBUTING stub. | DONE | 2026-11-28 | docs + small files | Scaffold built; diff against CCIS market/ clean. ED-64 used. |
-| C2 | Marketplace | C1 | CI: check out CCIS at a pinned commit; validate every artefact (eight layers), recompute checksums, refuse any change to a released file. | DONE | 2026-11-28 | 1 workflow, 1 script | check-market.js, ci.yml, 8-case test pass with CCIS_DIR; 3 breakage checks seen; git-base check seen. CI itself untested until pushed. ED-65 used. |
-| C3 | Marketplace | C2 | `docs/PUBLISHING.md`: how a Studio bundle becomes a pull request, naming and immutability rules. | DONE | 2026-11-28 | docs | docs/PUBLISHING.md written inline; README and CONTRIBUTING links updated. Docs only, nothing run. |
-| C4 | CCIS | B21, A3d, B1c, B1d, B2c | Content: `local` concept bindings with one owner element per concept (SDK, ownership check passes) under `ccis/examples/ecosystem/`. | DONE | 2026-11-28 | 1 script, 1 test | Package + owner map + build script + test (7 cases) pass; 3 breakage checks seen. ED-62 used. |
-| C5 | CCIS | C4 | Content: `core.presentation`, `core.examination`, `core.assessment-plan`. | DONE | 2026-11-28 | 3 JSON, 1 test | 3 elements via SDK, test (7 cases) pass; 3 breakage checks seen; validator clean. ED-63 used. |
-| C6 | CCIS | C4 | Content: `core.vitals`, `core.fluid-balance`, `core.event-times`. | DONE | 2026-11-28 | 3 JSON, 1 test | 3 elements via SDK, test (8 cases) pass; 3 breakage checks seen. 3 V4-011 unit warnings (not checked offline). ED-66 used. |
-| C7 | CCIS | C4 | Content: `dm.core`, `dm.glycaemic-monitoring`. Needs ED-2 wording review before any use. | DONE | 2026-11-28 | 2 JSON, 1 test | 2 elements via SDK, test (8 cases) pass; 3 breakage checks seen; validator clean. Wording still needs ED-2 review. ED-67 used. |
-| C8 | CCIS | C4 | Content: `ckd.core`, `ckd.kidney-function`. | DONE | 2026-11-28 | 2 JSON, 1 test | 2 elements via SDK, test (8 cases) pass; 3 breakage checks seen; one V4-011 warning (eGFR unit). Stage list and units need ED-2 review. ED-68 used. |
-| C9 | CCIS | C4 | Content: `htn.core`. | DONE | 2026-11-28 | 1 JSON, 1 test | htn.core via SDK; sbp, dbp name core.vitals as owner; test (8 cases) pass; 3 breakage checks seen. Two V4-011 unit warnings. Units need ED-2 review. |
 | C10 | CCIS | C7 | Optional content: `dm.foot`, `dm.dka`. Unlock only if you say so. | LOCKED | | 2 JSON, 1 test | |
-| C11 | CCIS | C5, C6 | Pathway package `basic-emr`: core elements, `section` items, `entryForm`. | DONE | 2026-11-28 | 1 JSON, 1 test | basic-emr via SDK; test (8 cases) pass; 3 breakage checks seen; clean with six elements known. Stage kind is report, not information (ED-70). ED-69 used. |
-| C12 | CCIS | C7, C11 | Pathway package `dm`. | DONE | 2026-11-28 | 1 JSON, 1 script, 1 test | dm.pathway.json via SDK; test (8 cases) + 24 companion tests pass; 3 breakage checks seen. Wording needs ED-2 review. ED-71 used. |
-| C13 | CCIS | C8, C11 | Pathway package `ckd`. | DONE | 2026-11-28 | 1 JSON, 1 script, 1 test | ckd.pathway.json via SDK; test (8 cases) + 32 companion tests pass; 3 breakage checks seen. Wording needs ED-2 review. ED-71 used. |
-| C14 | CCIS | C12, C13, B8, B8a | Composed pathway `dm-ckd` built with `ccis-compose.js`; conflict report fixture with hand-calculated expected result. | DONE | 2026-11-28 | 1 script, 2 JSON, 1 fixture, 1 test | Group + pathway via compose; test (8 cases) + 40 companion pass; 3 breakage checks seen. No shared concept (ED-72). Wording needs ED-2 review. |
-| C15 | CCIS | C14, B15, B15a, B15b | `market-build` includes the ecosystem content; `--check` passes; `market/` regenerated. | DONE | 2026-11-28 | 1 script edit, 1 test, generated folder | Set `ecosystem` writes market-ecosystem/ (16 entries); test (8 cases) + 40 companion pass; 3 breakage checks seen. Index standard reads 0.1.0 (ED-74). Package left out (C15a). |
 | C15a | CCIS | C15 | Optional: make the `terminology-package` type publishable (type list in `ccis-market.js`, exempt value-set `members` from screen rule L-002, CHANGELOG amendment with your approval), then add the package to the ecosystem market. Unlock only if you say so. Chunk file first. | LOCKED | | split when reached | Found in C15 probe: M-004 then M-002 (ED-73). |
-| C16 | Marketplace | C15, C2 | Import the built `market-ecosystem/` folder; CI green. | DONE | 2026-11-28 | 1 script, 1 test, copied files | merge-market.js; 16 artefacts + 22-entry index; 8-case test, 16 Marketplace tests, check-market pass locally; 3 breakage checks seen. CI itself untested until pushed. ED-75 used. |
 
 ## PHASE D: EMR Enhancer
+
+Phase D unlocked 2026-11-28 ("start phase D"). D23 stays `LOCKED` (needs ED-6 and ED-2).
 
 Migrations use the next free number. Every new route updates the permission matrix and audit tests. Every new table gets the DELETE-forbid trigger and only the grants `emr_app` needs.
 
 | ID | Repo | Needs | Task | Status | Date | Size | Notes |
 |----|------|-------|------|--------|------|------|-------|
-| D1 | EMR | B21 | Refresh `contracts/` from CCIS 0.2.0 (element, pathway, group, rule-pack, manifest) with the commit pin; test that the copy matches. | LOCKED | | docs + files, 1 test | |
-| D2 | EMR | D1 | Vendor the CCIS validator, canonical JSON, SHA-256 and compose modules under `vendor/ccis/` with a pinned commit file and a staleness test. | LOCKED | | files, 1 test | |
-| D3 | EMR | D2 | Migration: `concept_key` on element fields and on observations (nullable, set at write from the element). Run the migration safety test. | LOCKED | | 1 migration, 1 test | |
-| D4 | EMR | D3 | Migration: source artefact id, version and checksum on element set versions and pathway versions; `entry_form` and `contexts` on pathway versions, immutable once published. | LOCKED | | 1 migration, 1 test | |
-| D5 | EMR | D2, C16 | Pure `package-import.js` (like `bundle-import.js`): package to draft set definitions, pathway proposal, concept map and blocker report (a concept already owned by another imported element is a blocker); hostile-text checks. | LOCKED | | 1 module, 1 test | |
-| D6 | EMR | D5, D4 | Staging server: migration for package imports (append-only), stage, list and read routes, audit, matrix tests. | LOCKED | | 1 migration, 1 routes file, tests | |
-| D7 | EMR | D6 | Accept a staged package: create set drafts through the EXISTING set rules, submit for review, keep concept and source columns. | LOCKED | | 1 routes edit, 1 test | |
-| D8 | EMR | D7 | Accept the pathway: after sets are published, create the pathway draft with `entry_form` and `contexts` through the existing pathway rules. | LOCKED | | 1 routes edit, 1 test | |
-| D9 | EMR | D8 | Page: Import tab "Marketplace package" (file chooser first, no network), proposals, blockers, accept; hostile-string test. | LOCKED | | 1 page module, 1 test | |
-| D10 | EMR | D8 | Pure `pathway-form.js`: published pathway version to a form model (sections, fields, `section` items mapped to existing tabs). | LOCKED | | 1 module, 1 test | |
-| D11 | EMR | D10 | Page module that renders the pathway form; built-in sets keep the old stacked form. | LOCKED | | 1 page module, 1 test | |
-| D12 | EMR | D10 | Composition at apply: a read route returns the composed form for a case with two or more pathways, using the vendored compose module. | LOCKED | | 1 routes file, 1 test | |
-| D13 | EMR | D12, D11 | Page: composed form shows shared fields once; test. | LOCKED | | 1 page edit, 1 test | |
-| D14 | EMR | D3, D12 | Observations by concept: reads of current value and series by concept across sets; tests with two sets that share a concept. | LOCKED | | 1 routes edit, 1 test | |
-| D15 | EMR | D8, D14 | Contexts read from applied pathway `contexts`; `context-map.js` stays as fallback; the R9 tests stay green. | LOCKED | | 1 module edit, 1 test | |
-| D16 | EMR | D15 | Longitudinal explorer keyed by concept; missing, unknown and entered-in-error never plotted as zero; test. | LOCKED | | 1 page edit, 1 test | |
-| D17 | EMR | D8 | Envelope builder uses source artefact id, version and checksum for imported sets; CCIS envelope fixtures still pass. | LOCKED | | 1 module edit, 1 test | |
-| D18 | EMR | D9, C16 | Seed script that imports the built packages through the import path (not direct SQL); reconcile `longitudinal:seed`. | LOCKED | | 1 script, 1 test | |
-| D19 | EMR | D8, B14 | Rule pack import and pin to a pathway version (migration, staging, accept through review, append-only). | LOCKED | | 1 migration, 1 routes file, tests | |
-| D20 | EMR | D19, D17 | Rule runner: build the context with the existing envelope builder, evaluate pinned rule packs with the vendored `ccis-rules`; data-quality class only; audited; matrix tests. | LOCKED | | 1 routes file, 1 test | |
-| D21 | EMR | D20 | `rule_fires` append-only log (rule id, version, case, record refs, time; no values) and list route. | LOCKED | | 1 migration, 1 routes file, 1 test | |
-| D22 | EMR | D21 | Page: prompts panel with rule id, version and the records read; dismiss with a reason. | LOCKED | | 1 page module, 1 test | |
+| D1 | EMR | B21 | Refresh `contracts/` from CCIS 0.2.0 (element, pathway, group, rule-pack, manifest) with the commit pin; test that the copy matches. | IN PROGRESS | 2026-11-28 | docs + files, 1 test | Chunk file written (plan-chunks/chunk-D1-emr-contracts-refresh.md, ED-76). Waiting for your approval; next "do next" builds it. |
+| D2 | EMR | D1 | Vendor the CCIS validator, canonical JSON, SHA-256 and compose modules under `vendor/ccis/` with a pinned commit file and a staleness test. | TODO | | files, 1 test | |
+| D3 | EMR | D2 | Migration: `concept_key` on element fields and on observations (nullable, set at write from the element). Run the migration safety test. | TODO | | 1 migration, 1 test | |
+| D4 | EMR | D3 | Migration: source artefact id, version and checksum on element set versions and pathway versions; `entry_form` and `contexts` on pathway versions, immutable once published. | TODO | | 1 migration, 1 test | |
+| D5 | EMR | D2, C16 | Pure `package-import.js` (like `bundle-import.js`): package to draft set definitions, pathway proposal, concept map and blocker report (a concept already owned by another imported element is a blocker); hostile-text checks. | TODO | | 1 module, 1 test | |
+| D6 | EMR | D5, D4 | Staging server: migration for package imports (append-only), stage, list and read routes, audit, matrix tests. | TODO | | 1 migration, 1 routes file, tests | |
+| D7 | EMR | D6 | Accept a staged package: create set drafts through the EXISTING set rules, submit for review, keep concept and source columns. | TODO | | 1 routes edit, 1 test | |
+| D8 | EMR | D7 | Accept the pathway: after sets are published, create the pathway draft with `entry_form` and `contexts` through the existing pathway rules. | TODO | | 1 routes edit, 1 test | |
+| D9 | EMR | D8 | Page: Import tab "Marketplace package" (file chooser first, no network), proposals, blockers, accept; hostile-string test. | TODO | | 1 page module, 1 test | |
+| D10 | EMR | D8 | Pure `pathway-form.js`: published pathway version to a form model (sections, fields, `section` items mapped to existing tabs). | TODO | | 1 module, 1 test | |
+| D11 | EMR | D10 | Page module that renders the pathway form; built-in sets keep the old stacked form. | TODO | | 1 page module, 1 test | |
+| D12 | EMR | D10 | Composition at apply: a read route returns the composed form for a case with two or more pathways, using the vendored compose module. | TODO | | 1 routes file, 1 test | |
+| D13 | EMR | D12, D11 | Page: composed form shows shared fields once; test. | TODO | | 1 page edit, 1 test | |
+| D14 | EMR | D3, D12 | Observations by concept: reads of current value and series by concept across sets; tests with two sets that share a concept. | TODO | | 1 routes edit, 1 test | |
+| D15 | EMR | D8, D14 | Contexts read from applied pathway `contexts`; `context-map.js` stays as fallback; the R9 tests stay green. | TODO | | 1 module edit, 1 test | |
+| D16 | EMR | D15 | Longitudinal explorer keyed by concept; missing, unknown and entered-in-error never plotted as zero; test. | TODO | | 1 page edit, 1 test | |
+| D17 | EMR | D8 | Envelope builder uses source artefact id, version and checksum for imported sets; CCIS envelope fixtures still pass. | TODO | | 1 module edit, 1 test | |
+| D18 | EMR | D9, C16 | Seed script that imports the built packages through the import path (not direct SQL); reconcile `longitudinal:seed`. | TODO | | 1 script, 1 test | |
+| D19 | EMR | D8, B14 | Rule pack import and pin to a pathway version (migration, staging, accept through review, append-only). | TODO | | 1 migration, 1 routes file, tests | |
+| D20 | EMR | D19, D17 | Rule runner: build the context with the existing envelope builder, evaluate pinned rule packs with the vendored `ccis-rules`; data-quality class only; audited; matrix tests. | TODO | | 1 routes file, 1 test | |
+| D21 | EMR | D20 | `rule_fires` append-only log (rule id, version, case, record refs, time; no values) and list route. | TODO | | 1 migration, 1 routes file, 1 test | |
+| D22 | EMR | D21 | Page: prompts panel with rule id, version and the records read; dismiss with a reason. | TODO | | 1 page module, 1 test | |
 | D23 | EMR | D22 | Local enabling of rule parameters by a clinician, recorded. Unlock only if ED-6 allows clinical prompts and ED-2 names an owner. | LOCKED | | 1 migration, 1 routes file, tests | |
-| D24 | EMR | D16, D22 | Real-browser acceptance: import, review, publish, apply DM and CKD, composed form, values, trajectory, rule prompt; hook into R8a. | LOCKED | | 1 test file | |
-| D25 | EMR | D24 | Docs: README, go-live checklist, and the R8d safety case gain the import and rule hazards. | LOCKED | | docs | |
+| D24 | EMR | D16, D22 | Real-browser acceptance: import, review, publish, apply DM and CKD, composed form, values, trajectory, rule prompt; hook into R8a. | TODO | | 1 test file | |
+| D25 | EMR | D24 | Docs: README, go-live checklist, and the R8d safety case gain the import and rule hazards. | TODO | | docs | |
 
 ## PHASE E: CCIS analytics by pathway
 
