@@ -97,7 +97,7 @@ Migrations use the next free number. Every new route updates the permission matr
 
 | ID | Repo | Needs | Task | Status | Date | Size | Notes |
 |----|------|-------|------|--------|------|------|-------|
-| D5 | EMR | D2, C16 | Pure `package-import.js`, first half (like `bundle-import.js`): bundle to verified elements, draft set proposals and blocker report; hostile-text checks. | IN PROGRESS | 2026-11-28 | 1 module, 1 test | Chunk file written (plan-chunks/chunk-D5-emr-package-import.md), awaiting approval. Split: D5a. ED-80 to ED-82. |
+| D5 | EMR | D2, C16 | Pure `package-import.js`, first half (like `bundle-import.js`): bundle to verified elements, draft set proposals and blocker report; hostile-text checks. | DONE | 2026-11-28 | 1 module, 1 test | package-import.js 136 lines + 8-case test pass, 3 breakage checks seen. Pathway, concept map, owner check are D5a. ED-80 to ED-82 used. |
 | D5a | EMR | D5, D4 | Second half of `package-import.js`: pathway proposal (order from `entryForm`, `entry_form`, `contexts`), concept map and the concept-owner blocker (second owner refused); test. Chunk file first. | TODO | | 1 module edit, 1 test | Split from D5 (ED-82). |
 | D6 | EMR | D5a, D4 | Staging server: migration for package imports (append-only), stage, list and read routes, audit, matrix tests. | TODO | | 1 migration, 1 routes file, tests | |
 | D7 | EMR | D6 | Accept a staged package: create set drafts through the EXISTING set rules, submit for review, keep concept and source columns. | TODO | | 1 routes edit, 1 test | |
