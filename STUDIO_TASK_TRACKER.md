@@ -91,13 +91,12 @@ Phase C unlocked 2026-11-28. Rows C0, C1, C2, C3, C4, C5, C6, C7, C8, C9, C11, C
 
 ## PHASE D: EMR Enhancer
 
-Phase D unlocked 2026-11-28 ("start phase D"). D23 stays `LOCKED` (needs ED-6 and ED-2). Rows D1 to D19e are DONE and moved to `docs/TRACKER-ARCHIVE.md` (do not read it); they count as DONE for every Needs column.
+Phase D unlocked 2026-11-28 ("start phase D"). D23 stays `LOCKED` (needs ED-6 and ED-2). Rows D1 to D20 are DONE and moved to `docs/TRACKER-ARCHIVE.md` (do not read it); they count as DONE for every Needs column.
 
 Migrations use the next free number. Every new route updates the permission matrix and audit tests. Every new table gets the DELETE-forbid trigger and only the grants `emr_app` needs.
 
 | ID | Repo | Needs | Task | Status | Date | Size | Notes |
 |----|------|-------|------|--------|------|------|-------|
-| D20 | EMR | D19e, D19c, D17 | Pure rule runner `rule-run.js`: envelope to `ccis-context/1` adapter, vendored binder and evaluator, every parameter disabled (ED-6); no database. Chunk file: `plan-chunks/chunk-D20-emr-rule-run-pure.md`. | IN PROGRESS | 2026-11-29 | 1 module, 1 test | Chunk file written (under 5 KB), awaiting your approval. Split (rule 6): loader is D20a, route is D20b. ED-117 to ED-119 used. |
 | D20a | EMR | D20 | Extract the inline case loader from `context.js` into `case-context.js` (rows for sets, pathways, observations and the rest); no behaviour change; `context`, `envelope`, `envelope-source` tests stay green. Chunk file first. | TODO |  | 1 module, 1 route edit, no new test | Split from D20 (ED-119). |
 | D20b | EMR | D20a, D19e | Route `POST /api/cases/:id/rule-run`: approved pins of the pathways applied to the case, loader, `buildEnvelope`, runner; data-quality class only; audited; matrix tests. Chunk file first. | TODO |  | 1 routes file, 1 test | Split from D20 (ED-119). |
 | D21 | EMR | D20b | `rule_fires` append-only log (rule id, version, case, record refs, time; no values) and list route. | TODO |  | 1 migration, 1 routes file, 1 test |  |
