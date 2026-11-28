@@ -139,3 +139,4 @@ Status: ED-1 to ED-12 ANSWERED on 2026-11-27 with "accept all": each recommendat
 | ED-125 | WORKING CHOICE for D21 (2026-11-29) | Prompt message text is not stored; the prompts panel (D22) rebuilds wording from the pinned pack. | D21, D22 |
 | ED-126 | WORKING CHOICE for D22a (2026-11-29) | Dismissing a rule prompt reuses `context:read` (admin, doctor) and covers ONE logged prompt; the next run logs a new prompt that is shown again. The reason is never audited. | D22a, D22 |
 | ED-127 | WORKING CHOICE for D22a (2026-11-29) | D22 is split (rule 6): D22a is the server half (migration, dismiss route, list field), D22 is the page panel. | D22, D22a |
+| ED-128 | WORKING CHOICE for D22 (2026-11-29) | Version 1 of the prompts panel shows rule id, pack version, checksum prefix and the records read, not message wording. Rebuilding wording from the pinned pack is a later row if wanted (ED-125). | D22 |
