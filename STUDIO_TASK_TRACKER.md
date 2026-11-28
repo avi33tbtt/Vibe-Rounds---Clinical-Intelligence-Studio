@@ -97,8 +97,10 @@ Migrations use the next free number. Every new route updates the permission matr
 
 | ID | Repo | Needs | Task | Status | Date | Size | Notes |
 |----|------|-------|------|--------|------|------|-------|
-| D20 | EMR | D19e, D19c, D17 | Rule runner: build the context with the existing envelope builder, evaluate pinned rule packs with the vendored `ccis-rules`; data-quality class only; audited; matrix tests. | TODO | | 1 routes file, 1 test | |
-| D21 | EMR | D20 | `rule_fires` append-only log (rule id, version, case, record refs, time; no values) and list route. | TODO | | 1 migration, 1 routes file, 1 test | |
+| D20 | EMR | D19e, D19c, D17 | Pure rule runner `rule-run.js`: envelope to `ccis-context/1` adapter, vendored binder and evaluator, every parameter disabled (ED-6); no database. Chunk file: `plan-chunks/chunk-D20-emr-rule-run-pure.md`. | IN PROGRESS | 2026-11-29 | 1 module, 1 test | Chunk file written (under 5 KB), awaiting your approval. Split (rule 6): loader is D20a, route is D20b. ED-117 to ED-119 used. |
+| D20a | EMR | D20 | Extract the inline case loader from `context.js` into `case-context.js` (rows for sets, pathways, observations and the rest); no behaviour change; `context`, `envelope`, `envelope-source` tests stay green. Chunk file first. | TODO |  | 1 module, 1 route edit, no new test | Split from D20 (ED-119). |
+| D20b | EMR | D20a, D19e | Route `POST /api/cases/:id/rule-run`: approved pins of the pathways applied to the case, loader, `buildEnvelope`, runner; data-quality class only; audited; matrix tests. Chunk file first. | TODO |  | 1 routes file, 1 test | Split from D20 (ED-119). |
+| D21 | EMR | D20b | `rule_fires` append-only log (rule id, version, case, record refs, time; no values) and list route. | TODO |  | 1 migration, 1 routes file, 1 test |  |
 | D22 | EMR | D21 | Page: prompts panel with rule id, version and the records read; dismiss with a reason. | TODO | | 1 page module, 1 test | |
 | D23 | EMR | D22 | Local enabling of rule parameters by a clinician, recorded. Unlock only if ED-6 allows clinical prompts and ED-2 names an owner. | LOCKED | | 1 migration, 1 routes file, tests | |
 | D24 | EMR | D16, D22 | Real-browser acceptance: import, review, publish, apply DM and CKD, composed form, values, trajectory, rule prompt; hook into R8a. | TODO | | 1 test file | |

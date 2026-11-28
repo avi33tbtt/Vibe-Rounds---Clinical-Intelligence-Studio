@@ -128,3 +128,6 @@ Status: ED-1 to ED-12 ANSWERED on 2026-11-27 with "accept all": each recommendat
 | ED-114 | WORKING CHOICE for D19e (2026-11-29) | A pin is approved by exactly one informatician decision, never the pin's creator or the pack's accepter. The state (`pinned`, `approved`, `rejected`) is derived from the review row, not stored. | D19e, D20 |
 | ED-115 | WORKING CHOICE for D19e (2026-11-29) | A reject is final for that pin. A new pin needs another pathway version or pack. | D19e |
 | ED-116 | WORKING CHOICE for D19e (2026-11-29) | Reads use `sets:read` so informaticians can see what they review; the list route never carries the pack body. | D19e |
+| ED-117 | WORKING CHOICE for D20 (2026-11-29) | The EMR envelope reaches the vendored rule binder through a small adapter that adds `contextForm` and `local` codes (from the pinned set definitions, keyed by `concept.id`). The envelope builder and the contract do not change. | D20, D20b |
+| ED-118 | WORKING CHOICE for D20 (2026-11-29) | In version 1 the runner supplies no parameters, so every parameter is disabled and threshold rules are `notEvaluated` (ED-6). Enabling is D23. | D20, D23 |
+| ED-119 | WORKING CHOICE for D20 (2026-11-29) | D20 is split (rule 6): D20 is the pure runner, D20a extracts the loader, D20b is the route. D21 needs D20b. | D20 to D21 |
