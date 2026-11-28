@@ -133,3 +133,5 @@ Status: ED-1 to ED-12 ANSWERED on 2026-11-27 with "accept all": each recommendat
 | ED-119 | WORKING CHOICE for D20 (2026-11-29) | D20 is split (rule 6): D20 is the pure runner, D20a extracts the loader, D20b is the route. D21 needs D20b. | D20 to D21 |
 | ED-120 | WORKING CHOICE for D20a (2026-11-29) | `loadCaseContext` returns the raw row sets, not an envelope, so D20b can also read the pinned set definitions for the concept map. Envelope building stays in `buildCaseEnvelope`. | D20a, D20b |
 | ED-121 | WORKING CHOICE for D20a (2026-11-29) | The extraction adds no test file: equality is shown by unchanged SQL text plus the existing context, envelope and safety tests. | D20a |
+| ED-122 | WORKING CHOICE for D20b (2026-11-29) | The rule-run route reuses the `context:read` permission (admin, doctor); no new permission. | D20b |
+| ED-123 | WORKING CHOICE for D20b (2026-11-29) | D20b writes only an audit row; the `rule_fires` log is D21. | D20b, D21 |
