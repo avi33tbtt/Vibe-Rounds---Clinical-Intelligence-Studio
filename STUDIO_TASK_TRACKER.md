@@ -108,23 +108,25 @@ Migrations use the next free number. Every new route updates the permission matr
 
 ## PHASE E: CCIS analytics by pathway
 
+Phase E unlocked 2026-11-29 ("start phase E"). E11 stays `LOCKED` (optional). Rows are CCIS rows: their Needs are in the table; each adds a mirror row `ECO-<id>` to the CCIS tracker.
+
 | ID | Repo | Needs | Task | Status | Date | Size | Notes |
 |----|------|-------|------|--------|------|------|-------|
-| E1 | CCIS | B21 | Static pathway compatibility `resolveStaticCompat`: the existing checks without data readiness; pure; test. | LOCKED | | 1 module edit, 1 test | |
-| E2 | CCIS | E1, B15 | Catalogue model: filter analytics by pathway using the market `requires` lookup; test. | LOCKED | | 1 module edit, 1 test | |
-| E3 | CCIS | E2 | Catalogue view shows pathway filter and compatibility reasons; jsdom test, not wired. | LOCKED | | 1 module edit, 1 test | |
-| E4 | CCIS | E3 | Wire into the page, rebuild `index.html`. | LOCKED | | small edits, 1 test | |
-| E5 | CCIS | C6 | Analytics `core.vitals-documentation-completeness` (SDK, hand-calculated fixtures, validator passes, no threshold). | LOCKED | | 1 JSON, fixtures, 1 test | |
-| E6 | CCIS | C7 | Analytics `dm.glycaemic-monitoring-gap`: the interval is a disabled parameter. | LOCKED | | 1 JSON, fixtures, 1 test | |
-| E7 | CCIS | C7 | Analytics `dm.glycaemic-documentation-completeness`. | LOCKED | | 1 JSON, fixtures, 1 test | |
-| E8 | CCIS | C8 | Analytics `ckd.kidney-function-monitoring-gap`: the interval is a disabled parameter. | LOCKED | | 1 JSON, fixtures, 1 test | |
-| E9 | CCIS | C8 | Analytics `ckd.kidney-function-completeness`. | LOCKED | | 1 JSON, fixtures, 1 test | |
-| E10 | CCIS | C14 | Analytics `dm-ckd.paired-renal-glycaemic-documentation`: both measured within a window parameter (disabled by default). | LOCKED | | 1 JSON, fixtures, 1 test | |
+| E1 | CCIS | B21 | Static pathway compatibility `resolveStaticCompat`: the existing checks without data readiness; pure; test. | IN PROGRESS | 2026-11-29 | 1 module edit, 1 test | Chunk file written (under 5 KB), awaiting your approval. ED-130 reserved. |
+| E2 | CCIS | E1, B15 | Catalogue model: filter analytics by pathway using the market `requires` lookup; test. | TODO | | 1 module edit, 1 test | |
+| E3 | CCIS | E2 | Catalogue view shows pathway filter and compatibility reasons; jsdom test, not wired. | TODO | | 1 module edit, 1 test | |
+| E4 | CCIS | E3 | Wire into the page, rebuild `index.html`. | TODO | | small edits, 1 test | |
+| E5 | CCIS | C6 | Analytics `core.vitals-documentation-completeness` (SDK, hand-calculated fixtures, validator passes, no threshold). | TODO | | 1 JSON, fixtures, 1 test | |
+| E6 | CCIS | C7 | Analytics `dm.glycaemic-monitoring-gap`: the interval is a disabled parameter. | TODO | | 1 JSON, fixtures, 1 test | |
+| E7 | CCIS | C7 | Analytics `dm.glycaemic-documentation-completeness`. | TODO | | 1 JSON, fixtures, 1 test | |
+| E8 | CCIS | C8 | Analytics `ckd.kidney-function-monitoring-gap`: the interval is a disabled parameter. | TODO | | 1 JSON, fixtures, 1 test | |
+| E9 | CCIS | C8 | Analytics `ckd.kidney-function-completeness`. | TODO | | 1 JSON, fixtures, 1 test | |
+| E10 | CCIS | C14 | Analytics `dm-ckd.paired-renal-glycaemic-documentation`: both measured within a window parameter (disabled by default). | TODO | | 1 JSON, fixtures, 1 test | |
 | E11 | CCIS | B9, B9a, E6 | Optional: generic trend-direction analytics for one repeating numeric concept (latest against previous, no threshold). Unlock only if you say so. | LOCKED | | 1 JSON, fixtures, 1 test | |
-| E12 | CCIS | E10 | Pathway packages `basic-emr`, `dm`, `ckd`, `dm-ckd` list their analytics; compatibility tests re-run. | LOCKED | | 4 JSON edits, 1 test | |
-| E13 | CCIS | E12 | `market-build` includes the analytics; docs for the Marketplace address in the distribution build. | LOCKED | | 1 script edit, docs | |
-| E14 | CCIS | E12, D17 | Acceptance: an EMR-exported DM+CKD envelope fixture with hand-calculated results through `npm run accept`. | LOCKED | | fixtures, 1 test | |
-| E15 | CCIS | E14 | Docs: LIMITATIONS updates and README ecosystem section. | LOCKED | | docs | |
+| E12 | CCIS | E10 | Pathway packages `basic-emr`, `dm`, `ckd`, `dm-ckd` list their analytics; compatibility tests re-run. | TODO | | 4 JSON edits, 1 test | |
+| E13 | CCIS | E12 | `market-build` includes the analytics; docs for the Marketplace address in the distribution build. | TODO | | 1 script edit, docs | |
+| E14 | CCIS | E12, D17 | Acceptance: an EMR-exported DM+CKD envelope fixture with hand-calculated results through `npm run accept`. | TODO | | fixtures, 1 test | |
+| E15 | CCIS | E14 | Docs: LIMITATIONS updates and README ecosystem section. | TODO | | docs | |
 
 ## PHASE F: Clinical Intelligence Studio (this repo)
 
