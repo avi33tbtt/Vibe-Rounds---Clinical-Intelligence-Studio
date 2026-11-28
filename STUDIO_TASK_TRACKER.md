@@ -98,7 +98,7 @@ Migrations use the next free number. Every new route updates the permission matr
 | ID | Repo | Needs | Task | Status | Date | Size | Notes |
 |----|------|-------|------|--------|------|------|-------|
 | D1 | EMR | B21 | Refresh `contracts/` from CCIS 0.2.0 (element, pathway, group, rule-pack, manifest) with the commit pin; test that the copy matches. | DONE | 2026-11-28 | docs + files, 1 test | 6 schemas added, 3 refreshed, SOURCE.json pin ccf6420, 8-case test pass, 3 breakage checks seen. DB tests (ccis-runs) not run; envelope tests 30 pass. ED-76 used. |
-| D2 | EMR | D1 | Vendor the CCIS validator, canonical JSON, SHA-256 and compose modules under `vendor/ccis/` with a pinned commit file and a staleness test. | TODO | | files, 1 test | |
+| D2 | EMR | D1 | Vendor the CCIS validator, canonical JSON, SHA-256 and compose modules under `vendor/ccis/` with a pinned commit file and a staleness test. | IN PROGRESS | 2026-11-28 | files, 1 test | Chunk file written (plan-chunks/chunk-D2-emr-vendor-ccis.md, ED-77). Waiting for your approval; next "do next" builds it. |
 | D3 | EMR | D2 | Migration: `concept_key` on element fields and on observations (nullable, set at write from the element). Run the migration safety test. | TODO | | 1 migration, 1 test | |
 | D4 | EMR | D3 | Migration: source artefact id, version and checksum on element set versions and pathway versions; `entry_form` and `contexts` on pathway versions, immutable once published. | TODO | | 1 migration, 1 test | |
 | D5 | EMR | D2, C16 | Pure `package-import.js` (like `bundle-import.js`): package to draft set definitions, pathway proposal, concept map and blocker report (a concept already owned by another imported element is a blocker); hostile-text checks. | TODO | | 1 module, 1 test | |
