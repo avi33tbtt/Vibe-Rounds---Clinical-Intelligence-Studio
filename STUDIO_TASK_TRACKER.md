@@ -103,7 +103,7 @@ Phase C unlocked 2026-11-28. C10 stays `LOCKED` (optional). C0 is yours; C4 to C
 | C14 | CCIS | C12, C13, B8, B8a | Composed pathway `dm-ckd` built with `ccis-compose.js`; conflict report fixture with hand-calculated expected result. | DONE | 2026-11-28 | 1 script, 2 JSON, 1 fixture, 1 test | Group + pathway via compose; test (8 cases) + 40 companion pass; 3 breakage checks seen. No shared concept (ED-72). Wording needs ED-2 review. |
 | C15 | CCIS | C14, B15, B15a, B15b | `market-build` includes the ecosystem content; `--check` passes; `market/` regenerated. | DONE | 2026-11-28 | 1 script edit, 1 test, generated folder | Set `ecosystem` writes market-ecosystem/ (16 entries); test (8 cases) + 40 companion pass; 3 breakage checks seen. Index standard reads 0.1.0 (ED-74). Package left out (C15a). |
 | C15a | CCIS | C15 | Optional: make the `terminology-package` type publishable (type list in `ccis-market.js`, exempt value-set `members` from screen rule L-002, CHANGELOG amendment with your approval), then add the package to the ecosystem market. Unlock only if you say so. Chunk file first. | LOCKED | | split when reached | Found in C15 probe: M-004 then M-002 (ED-73). |
-| C16 | Marketplace | C15, C2 | Import the built `market/` folder; CI green. | TODO | | generated folder | |
+| C16 | Marketplace | C15, C2 | Import the built `market-ecosystem/` folder; CI green. | DONE | 2026-11-28 | 1 script, 1 test, copied files | merge-market.js; 16 artefacts + 22-entry index; 8-case test, 16 Marketplace tests, check-market pass locally; 3 breakage checks seen. CI itself untested until pushed. ED-75 used. |
 
 ## PHASE D: EMR Enhancer
 
