@@ -30,3 +30,4 @@
 - Wired the pathway composer into the page: template section, one workspace shared with the element editor, Save to workspace for pathways, rebuilt `index.html`, built-page jsdom test (row F16c).
 - Composition model: source pathways, owner choice per second-owner concept and the composed element group through the vendored CCIS `composeGroup`; pure, not wired (row F17).
 - Composed pathway in the composition model: `composeAll` builds the pathway through CCIS `composePathway` from a ready group only; new text names and pathway exclusions; pure, not on the page (row F17a).
+- Composition view, inputs: texts, exclusions and picked pathways with add and remove; jsdom test; not on the page (row F18a).
