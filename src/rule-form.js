@@ -14,9 +14,13 @@ export const RULE_FORM_REFUSALS = Object.freeze([
   { code: 'R-002', sentence: 'Only a data-quality rule pack can be edited here.' },
   { code: 'R-003', sentence: 'That name or position is not part of the form.' },
   { code: 'R-004', sentence: 'That is not a pathway, or it is already in the scope.' },
-  { code: 'R-005', sentence: 'A rule reads that input, so it cannot be removed.' },
-  { code: 'R-006', sentence: 'A rule or a test uses that parameter, so it cannot be removed.' },
+  { code: 'R-005', sentence: 'A rule reads that input, so it cannot be removed or renamed.' },
+  { code: 'R-006', sentence: 'A rule or a test uses that parameter, so it cannot be removed or renamed.' },
   { code: 'R-007', sentence: 'Only a draft can be edited.' },
+  { code: 'R-008', sentence: 'That rule is not one the form can edit.' },
+  { code: 'R-009', sentence: 'A test names that rule, so it cannot be removed or renamed.' },
+  { code: 'R-010', sentence: 'That input is not declared.' },
+  { code: 'R-011', sentence: 'A pack holds at most 20 rules.' },
 ]);
 export const RULE_TEXT_NAMES = Object.freeze(['id', 'name', 'version', 'publisherName', 'sourceNote', 'origin', 'basis']);
 export const INPUT_NAMES = Object.freeze(['id', 'concept', 'element', 'read']);
@@ -99,6 +103,8 @@ export function rulePackFromForm(form) {
   }
 }
 
+const inputRead = (form, id) => form.rules.some((r) => reads(r?.when, 'input', id));
+const paramUsed = (form, id) => form.rules.some((r) => reads(r?.when, 'parameter', id)) || form.tests.some((t) => Array.isArray(t?.enables) && t.enables.some((e) => e?.parameter === id));
 const draftOnly = (form, fn) => (form.editable === true ? fn() : refuse(form, 6));
 
 export function setText(form, name, value) {
@@ -121,13 +127,14 @@ export const addInput = (form) => draftOnly(form, () => done({ ...copy(form), in
 export function setInput(form, i, name, value) {
   return draftOnly(form, () => {
     if (!inList(form.inputs, i) || !INPUT_NAMES.includes(name) || typeof value !== 'string') return refuse(form, 2);
+    if (name === 'id' && value !== form.inputs[i].id && inputRead(form, form.inputs[i].id)) return refuse(form, 4);
     const c = copy(form); c.inputs[i][name] = value; return done(c);
   });
 }
 export function removeInput(form, i) {
   return draftOnly(form, () => {
     if (!inList(form.inputs, i)) return refuse(form, 2);
-    if (form.rules.some((r) => reads(r?.when, 'input', form.inputs[i].id))) return refuse(form, 4);
+    if (inputRead(form, form.inputs[i].id)) return refuse(form, 4);
     return done({ ...copy(form), inputs: form.inputs.filter((_, j) => j !== i) });
   });
 }
@@ -138,14 +145,13 @@ export function setParameter(form, i, name, value) {
   return draftOnly(form, () => {
     if (!inList(form.parameters, i) || !PARAMETER_NAMES.includes(name)) return refuse(form, 2);
     if (name === 'units' ? !strings(value) : typeof value !== 'string') return refuse(form, 2);
+    if (name === 'id' && value !== form.parameters[i].id && paramUsed(form, form.parameters[i].id)) return refuse(form, 5);
     const c = copy(form); c.parameters[i][name] = value; return done(c);
   });
 }
 export function removeParameter(form, i) {
   return draftOnly(form, () => {
     if (!inList(form.parameters, i)) return refuse(form, 2);
-    const id = form.parameters[i].id;
-    const used = form.rules.some((r) => reads(r?.when, 'parameter', id)) || form.tests.some((t) => Array.isArray(t?.enables) && t.enables.some((e) => e?.parameter === id));
-    return used ? refuse(form, 5) : done({ ...copy(form), parameters: form.parameters.filter((_, j) => j !== i) });
+    return paramUsed(form, form.parameters[i].id) ? refuse(form, 5) : done({ ...copy(form), parameters: form.parameters.filter((_, j) => j !== i) });
   });
 }
