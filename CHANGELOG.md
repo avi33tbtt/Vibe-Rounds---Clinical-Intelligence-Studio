@@ -42,3 +42,4 @@
 - Rule pack form model, rules: add, edit and remove `missing` and `conflicting` rules with fixed expressions over declared inputs; rename guards for inputs, parameters and rules; not wired (row F23a).
 - Rule pack form model, synthetic tests: add, edit and remove tests, enable declared parameters for a test only, and a coverage report of missing cases; not wired (row F23b).
 - Rule builder view, basics: texts, scope, inputs and declared parameters drawn with textContent and .value only, edits reported through one callback, errors marked at the named place, jsdom test; not wired (row F24a).
+- Rule builder view, rules: rule rows with id, severity, template and input selects, add and remove, kept-rule line, no condition or number control, edits reported only, jsdom test; not wired (row F24b).
