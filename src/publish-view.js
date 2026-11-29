@@ -1,0 +1,75 @@
+// PUBLISH VIEW (row F28): lists the files of a publish bundle and downloads them as real files. Not wired (F29 does that).
+// Prototype. Synthetic data only. Not for clinical use.
+// Text reaches the page only through textContent (vendored ccis-app-dom.js). Artefact text is untrusted: it is only file content.
+// Nothing is published here: a pull request on the Marketplace does that. A checksum proves bytes, not the publisher (signing is G4).
+import { makeDom } from '../vendor/ccis/ccis-app-dom.js';
+import { indexText } from '../vendor/ccis/ccis-market.js';
+import { checksumOf } from '../vendor/ccis/ccis-compile.js';
+import { BUNDLE_SENTENCES } from './publish-bundle.js';
+
+export const EMPTY_PUBLISH = 'Nothing has been built yet. Build a publish bundle first.';
+export const PACKAGE_FILE_NAME = 'ccis-package-bundle.json';
+const HEAD = ['File', 'Kind', 'Characters', 'Checksum'];
+
+// -> [{ name, path, text, kind }]: index.json, one file per new entry (entry order), then the EMR file when it was built.
+export function publishFiles(bundle, packageResult = null) {
+  if (!bundle || bundle.ok !== true || !Array.isArray(bundle.entries)) return [];
+  const files = [{ name: 'index.json', path: 'index.json', text: indexText({ index: { entries: bundle.entries } }), kind: 'market' }];
+  for (const e of bundle.entries) files.push({ name: e.path, path: e.path, text: bundle.files[e.path], kind: 'market' });
+  if (packageResult && packageResult.ok === true && typeof packageResult.text === 'string') files.push({ name: PACKAGE_FILE_NAME, path: PACKAGE_FILE_NAME, text: packageResult.text, kind: 'emr' });
+  return files;
+}
+
+// A download name holds no folder: the folder is rebuilt by hand from the path (see the pull request step, F29).
+export const downloadName = (file) => String(file.path).replace(/\//g, '__');
+
+export function defaultDownload(document) {
+  return (file) => {
+    const w = document.defaultView;
+    const url = w.URL.createObjectURL(new w.Blob([file.text], { type: 'application/json' }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = downloadName(file);
+    document.body.append(a);
+    a.click();
+    a.remove();
+    w.URL.revokeObjectURL(url);
+  };
+}
+
+export function renderPublishView(document, { result = null, packageResult = null, download = defaultDownload(document) } = {}) {
+  const { el } = makeDom(document);
+  const root = el('div');
+  if (!result) { root.append(el('p', EMPTY_PUBLISH)); return root; }
+  root.append(el('p', result.sentence ?? EMPTY_PUBLISH));
+  const files = publishFiles(result, packageResult);
+  if (files.length === 0) {
+    if (Array.isArray(result.results) && result.results.length) {
+      const ul = el('ul');
+      for (const r of result.results) ul.append(el('li', `${r.key}: ${r.outcome}${r.code ? ` (${r.code})` : ''}`));
+      root.append(ul);
+    }
+    return root;
+  }
+  root.append(el('p', `Manifest checksum ${result.manifestChecksum}.`));
+  const table = el('table');
+  const head = el('tr');
+  for (const t of [...HEAD, 'Download']) head.append(el('th', t));
+  table.append(el('thead'), el('tbody'));
+  table.tHead.append(head);
+  for (const f of files) {
+    const tr = el('tr');
+    for (const v of [f.name, f.kind, f.text.length, checksumOf(f.text)]) tr.append(el('td', v));
+    const b = el('button', 'Download');
+    b.addEventListener('click', () => download(f));
+    const td = el('td');
+    td.append(b);
+    tr.append(td);
+    table.tBodies[0].append(tr);
+  }
+  root.append(table);
+  const all = el('button', 'Download all');
+  all.addEventListener('click', () => { for (const f of files) download(f); });
+  root.append(all, el('p', BUNDLE_SENTENCES.published));
+  return root;
+}

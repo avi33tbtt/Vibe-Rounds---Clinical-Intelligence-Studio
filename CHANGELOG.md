@@ -51,3 +51,4 @@
 - Put the rule pack builder on the page: `#rules` section, one mount sharing the workspace, rebuilt `index.html`, built-page jsdom test (row F26c).
 - Publish bundle model: workspace artefacts through the CCIS publisher in dependency order, all or nothing; new canonical files, new index entries, sorted manifest with checksum; pure, no page (row F27).
 - EMR package bundle model: the publish bundle as `ccis-package-bundle/1`, pinned elements added from the catalogue, EMR limits applied; pure, not wired (row F27a).
+- Publish view: files of a publish bundle (`index.json`, artefact files, optional EMR package file) with per-file and all-file Blob downloads, `textContent` only, jsdom test; not wired (row F28).
