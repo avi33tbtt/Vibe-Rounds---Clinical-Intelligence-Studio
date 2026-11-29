@@ -29,9 +29,11 @@ const setup = () => {
   mountCatalogueView({ document, root: document.getElementById('r'), onState: (s) => states.push(s) });
   const input = document.querySelector('input');
   const pick = async (items, delay = 0) => {
+    const before = states.length;
     Object.defineProperty(input, 'files', { value: items.map((i) => fileOf(i.path, i.text, delay)), configurable: true });
     input.dispatchEvent(new dom.window.Event('change'));
-    await new Promise((r) => setTimeout(r, delay + 30));
+    for (let i = 0; i < 300 && states.length === before; i += 1) await new Promise((r) => setTimeout(r, 10)); // slow machines: wait for the state, not a fixed time
+    await new Promise((r) => setTimeout(r, 10));
   };
   return { dom, document, states, input, pick };
 };

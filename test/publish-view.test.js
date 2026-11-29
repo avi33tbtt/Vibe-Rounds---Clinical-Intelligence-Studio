@@ -83,6 +83,7 @@ test('7 the default download makes a Blob of the exact text and names the file f
   w.Blob = class { constructor(parts, opts) { made.push({ parts, opts }); } };
   w.URL.createObjectURL = () => 'blob:stub';
   w.URL.revokeObjectURL = (u) => revoked.push(u);
+  const timers = []; w.setTimeout = (f) => { timers.push(f); return 0; };
   w.HTMLAnchorElement.prototype.click = function () { clicked.push(this.download); };
   const n = renderPublishView(d, { result: b });
   buttons(n)[1].click();
@@ -91,6 +92,8 @@ test('7 the default download makes a Blob of the exact text and names the file f
   assert.deepEqual(clicked, [downloadName(f)]);
   assert.equal(clicked[0].includes('/'), false);
   assert.notEqual(downloadName(publishFiles(b)[1]), downloadName(publishFiles(b)[2]));
+  assert.deepEqual(revoked, []);
+  timers.forEach((f) => f());
   assert.deepEqual(revoked, ['blob:stub']);
   assert.equal(d.querySelectorAll('a').length, 0);
 });

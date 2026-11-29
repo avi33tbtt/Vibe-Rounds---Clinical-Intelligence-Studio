@@ -192,6 +192,7 @@ Screens follow the CCIS pattern: pure model, then view (jsdom test, not wired), 
 | F34 | Studio | F26 | Optional: AI-assisted drafting through the CCIS draft gate. Needs CCIS 4.3b rows DONE. Unlock only if you say so. | LOCKED | | split when reached | |
 | F35 | Studio | F33c | `docs/LIMITATIONS.md` (sourced lines) and README for 0.1.0. | DONE | 2026-11-30 | docs | New `docs/LIMITATIONS.md` (every line cites its ED or row); README rewritten for what is built. `package.json` still 0.0.0: F36 is yours. |
 | F36 | Studio (YOU) | F35 | Run the full `npm test`, then `git tag v0.1.0` and push. | TODO | | none | |
+| F36a | Studio | F35 | Fixes for the 6 failures in your first Windows `npm test` (2026-11-30): `vendor-ccis.test.js` path (`fileURLToPath`, folder name had a space); `catalogue-view` cases 2, 3, 7 waited a fixed 30 ms, now wait for the state; the two real-Chrome download cases: Blob URL revoked at once after click, now after 1 s. | DONE | 2026-11-30 | 2 src edits, 4 test edits, index.html rebuilt | 469 pass, 0 fail, 7 skipped here (no Chrome). Download fix is a likely cause, NOT seen in real Chrome: you run F36 again. ED-195. |
 
 ## PHASE G: Integration and hardening
 

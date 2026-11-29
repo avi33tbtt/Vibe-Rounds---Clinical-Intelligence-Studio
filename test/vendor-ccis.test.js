@@ -4,9 +4,10 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, posix } from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { buildPin, verifyPin, parseImports, sha256Hex, NOT_COPIED } from '../scripts/vendor-ccis.js';
 
-const ROOT = new URL('../', import.meta.url).pathname;
+const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const VENDOR = join(ROOT, 'vendor', 'ccis');
 const pin = JSON.parse(readFileSync(join(VENDOR, 'PIN.json'), 'utf8'));
 const walk = (dir, base = dir) => readdirSync(dir).sort().flatMap((n) => {

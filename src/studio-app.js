@@ -114,7 +114,7 @@ if (editorRoot) {
     a.href = url;
     a.download = d.name;
     a.click();
-    URL.revokeObjectURL(url);
+    setTimeout(() => URL.revokeObjectURL(url), 1000); // revoking at once can cancel the download in Chrome
     say(`Downloaded ${d.name} (${d.count} artefacts). Nothing has been published.`);
   });
   openFile.addEventListener('change', async () => {

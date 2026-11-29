@@ -12,6 +12,7 @@ const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const open = () => {
   const downloads = [];
   const revoked = [];
+  const timers = [];
   const dom = new JSDOM(html, {
     runScripts: 'dangerously',
     beforeParse(w) {
@@ -20,6 +21,7 @@ const open = () => {
       for (const k of ['localStorage', 'sessionStorage', 'indexedDB']) Object.defineProperty(w, k, { get: boom, configurable: true });
       w.URL.createObjectURL = (blob) => { downloads.push({ blob }); return 'blob:stub'; };
       w.URL.revokeObjectURL = (u) => revoked.push(u);
+      w.setTimeout = (f) => { timers.push(f); return 0; };
       w.HTMLAnchorElement.prototype.click = function click() { downloads[downloads.length - 1].name = this.download; };
     },
   });
@@ -38,7 +40,7 @@ const open = () => {
   const saveOne = () => { btn('New element').click(); fill(); btn('Check and build').click(); btn('Save to workspace').click(); };
   const fileInput = () => q('#editor input[type="file"]')[0];
   const give = async (text, name = 'w.json') => { Object.defineProperty(fileInput(), 'files', { value: [{ name, text: async () => text }], configurable: true }); fire(fileInput()); await tick(); };
-  return { dom, document, q, btn, saveOne, give, downloads, revoked, status: () => document.getElementById('status').textContent };
+  return { dom, document, q, btn, saveOne, give, downloads, revoked, timers, status: () => document.getElementById('status').textContent };
 };
 // A workspace text made through the real page flow, reused by cases 4 and 5.
 const tampered = (text) => { const f = JSON.parse(text); f.artefacts[0].checksum = `${f.artefacts[0].checksum.slice(0, -4)}0000`; return JSON.stringify(f); };
@@ -69,6 +71,8 @@ test('3 after Save to workspace, Save workspace downloads the F4 file and revoke
   assert.equal(p.downloads.length, 1);
   assert.equal(p.downloads[0].name, WORKSPACE_FILE_NAME);
   assert.equal(p.status(), 'Downloaded studio-workspace.json (1 artefacts). Nothing has been published.');
+  assert.deepEqual(p.revoked, []); // not at once: Chrome may still be reading the Blob
+  p.timers.forEach((f) => f());
   assert.deepEqual(p.revoked, ['blob:stub']);
   assert.equal(JSON.parse(await p.downloads[0].blob.text()).format, 'studio-workspace/1');
 });

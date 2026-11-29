@@ -33,7 +33,7 @@ export function defaultDownload(document) {
     document.body.append(a);
     a.click();
     a.remove();
-    w.URL.revokeObjectURL(url);
+    w.setTimeout(() => w.URL.revokeObjectURL(url), 1000); // revoking at once can cancel the download in Chrome
   };
 }
 
