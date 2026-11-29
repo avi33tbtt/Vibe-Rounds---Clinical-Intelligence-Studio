@@ -17,6 +17,7 @@ export const PATHWAY_FORM_REFUSALS = Object.freeze([
   { code: 'P-006', sentence: 'That is not a contextual element the composer can use.' },
   { code: 'P-007', sentence: 'That is not a known context tag.' },
   { code: 'P-008', sentence: 'That context is already in the pathway.' },
+  { code: 'P-009', sentence: 'That section is already in the pathway.' },
 ]);
 export const PATHWAY_TEXT_NAMES = Object.freeze(['id', 'name', 'version', 'publisherName', 'scope', 'intendedUse']);
 export const PLACEHOLDER_STAGE = Object.freeze({ id: 'entry', label: 'Entry', kind: 'report', entry: Object.freeze(['Pathway started.']), exit: Object.freeze(['Pathway ended.']) });
@@ -84,7 +85,8 @@ export function pathwayFromForm(form) {
     stages: copy(form.stages),
   };
   if (form.contexts.length > 0) spec.contexts = copy(form.contexts);
-  if (form.sections.length > 0) spec.entryForm = { sections: copy(form.sections) };
+  const filled = form.sections.filter((s) => s.items.length > 0); // the SDK refuses an empty section (ED-165)
+  if (filled.length > 0) spec.entryForm = { sections: copy(filled) };
   try {
     return { ok: true, artefact: pathway(spec) };
   } catch (e) {

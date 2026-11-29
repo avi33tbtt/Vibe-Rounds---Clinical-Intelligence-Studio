@@ -21,3 +21,4 @@
 - Wired the validate panel: Check button after Build, known elements from the catalogue and workspace, ownership report and second-owner and skipped-owner sentences, `src/check-panel.js`; rebuilt `index.html` (row F13a).
 - Pathway composer model: new form, pick elements by reference (exact pin), build the pathway through the SDK, open a draft and write it back with kept members; not wired (row F14).
 - Pathway contexts in the composer model: add, label, list elements, report against the CCIS agreement rule, additive proposals; `src/pathway-contexts.js`, form carries `contexts`; not wired (row F14a).
+- Section editing in the composer model: add, rename, remove (items move), move sections and items, add and remove known section items; `src/pathway-sections.js`; empty sections left out at build; not wired (row F14b).
