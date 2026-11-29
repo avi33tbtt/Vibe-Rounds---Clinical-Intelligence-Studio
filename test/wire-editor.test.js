@@ -89,7 +89,7 @@ test('4 an edit after a build clears it, so Save is refused again', () => {
 test('5 a picked market fills the Open list; opening a draft shows its fields and values, editable', async () => {
   const { document, q, btn, where, loadMarket, status } = open();
   await loadMarket();
-  assert.deepEqual(q('#editor select option').map((o) => o.value), ['dm.core@0.1.0', 'dm.core@0.2.0']);
+  assert.deepEqual([...q('#editor select')[0].querySelectorAll('option')].map((o) => o.value), ['dm.core@0.1.0', 'dm.core@0.2.0']);
   q('#editor select')[0].value = 'dm.core@0.1.0';
   btn('Open').click();
   assert.equal(q('#editor details').length, 1);

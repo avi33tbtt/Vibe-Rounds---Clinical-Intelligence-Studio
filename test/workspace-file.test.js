@@ -52,7 +52,7 @@ const pageWorkspaceText = async () => {
 test('1 the page has Save workspace and the file input', () => {
   const { btn, q } = open();
   assert.ok(btn('Save workspace'));
-  assert.equal(q('#editor input[type="file"]').length, 1);
+  assert.equal(q('#editor input[aria-label="Open workspace"]').length, 1);
 });
 
 test('2 Save workspace with an empty workspace says so and downloads nothing', () => {

@@ -1,4 +1,4 @@
-// Studio page entry (rows F7, F10, F10a): the catalogue and the element editor. Prototype. Synthetic data only. Not for clinical use.
+// Studio page entry (rows F7, F10, F10a, F11b): the catalogue and the element editor. Prototype. Synthetic data only. Not for clinical use.
 // Nothing is stored in the browser. Memory only: the loaded catalogue, the form being edited, the last good build and the workspace.
 import { makeDom } from '../vendor/ccis/ccis-app-dom.js';
 import { mountCatalogueView, READY } from './catalogue-view.js';
@@ -7,6 +7,7 @@ import { mountElementEditor } from './element-form-view.js';
 import { newForm, elementFromForm } from './element-form.js';
 import { applyEdit, openFromCatalogue } from './editor-state.js';
 import { emptyWorkspace, putArtefact, listArtefacts } from './workspace.js';
+import { mountFieldConcepts } from './field-concepts.js';
 import { workspaceDownload, workspaceFromFileText } from './workspace-file.js';
 
 let current = null;
@@ -48,8 +49,9 @@ if (editorRoot) {
   openFile.accept = '.json';
   openFile.setAttribute('aria-label', 'Open workspace');
   fileBar.append(saveFileBtn, text(' Open workspace: '), openFile);
+  const conceptRoot = el('div');
   const viewRoot = el('div');
-  editorRoot.append(bar, fileBar, viewRoot);
+  editorRoot.append(bar, fileBar, conceptRoot, viewRoot);
 
   const view = mountElementEditor({
     document,
@@ -67,10 +69,12 @@ if (editorRoot) {
       if (!a.ok) return;
       form = a.form;
       built = null;
-      if (a.redraw) view.setForm(form);
+      if (a.redraw) { view.setForm(form); concepts.refresh(); }
+      if (edit.kind === 'field' && edit.name === 'key') concepts.refresh();
     },
   });
-  const show = (f) => { form = f; built = null; view.setForm(f); };
+  const concepts = mountFieldConcepts({ document, root: conceptRoot, getForm: () => form, onChange: (f) => { form = f; built = null; }, say });
+  const show = (f) => { form = f; built = null; view.setForm(f); concepts.refresh(); };
 
   refill = () => {
     const rows = current ? listByType(current).filter((g) => g.type === 'contextual-element').flatMap((g) => g.rows) : [];
