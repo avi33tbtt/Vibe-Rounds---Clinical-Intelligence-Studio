@@ -150,7 +150,9 @@ Screens follow the CCIS pattern: pure model, then view (jsdom test, not wired), 
 | F18 | Studio | F18a, F18b | Composition view, in two parts (inputs; owner choices and results). Split because one view was over the size guard. | SPLIT | 2026-11-29 | | Split into F18a, F18b. Both DONE 2026-11-29. |
 | F18a | Studio | F17a | Composition view, inputs: texts, exclusions, picked pathways, add and remove; jsdom test, not wired. Chunk file: `plan-chunks/chunk-F18a-composition-view-inputs.md`. | DONE | 2026-11-29 | 1 module (59 lines), 1 test | 8-case test pass; 3 breakage checks seen; 232 tests pass (1 skipped); build:check ok. Not wired: F19. index.html unchanged. |
 | F18b | Studio | F18a | Composition view, choices and results: owner choice per shared concept, group and pathway results, blockers, revisions, notes; jsdom test, not wired. Chunk file: `plan-chunks/chunk-F18b-composition-view-results.md`. | DONE | 2026-11-29 | 1 module (72 lines), 1 test | 8-case test pass; 3 breakage checks seen; 240 tests pass (1 skipped); build:check ok. Not wired: F19. index.html unchanged. |
-| F19 | Studio | F18b, F17a | Wire composition; rebuild. | TODO | | small edits, 1 test | |
+| F19 | Studio | F19a, F19b | Wire composition, in two parts (mount; on the page). Split because the mount is a new module plus the page edit. | SPLIT | 2026-11-29 | | Split into F19a, F19b. Done when both are DONE. |
+| F19a | Studio | F18b, F17a | Composition mount: inputs and results views joined to the F17 model; New, Compose, Save to workspace; jsdom test, not on the page. Chunk file: `plan-chunks/chunk-F19a-composition-mount.md`. | IN PROGRESS | 2026-11-29 | 1 module, 1 test | Chunk file written, awaiting your approval; next "do next" builds it. Split from F19. |
+| F19b | Studio | F19a | Put the composition on the page (template section, `studio-app.js` edit); rebuild; built-page test. Chunk file first. | TODO | | small edits, 1 test | Split from F19. |
 | F20 | Studio | F16c, E1 | Analytics attach model: static compatibility of a chosen analytics package with the pathway; required or optional. | TODO | | 1 module, 1 test | |
 | F21 | Studio | F20 | Analytics attach view; jsdom test, not wired. | TODO | | 1 module, 1 test | |
 | F22 | Studio | F21 | Wire analytics attach; rebuild. | TODO | | small edits, 1 test | |
@@ -158,7 +160,7 @@ Screens follow the CCIS pattern: pure model, then view (jsdom test, not wired), 
 | F24 | Studio | F23 | Rule builder view; jsdom test, not wired. | TODO | | 1 module, 1 test | |
 | F25 | Studio | F24, B14 | Rule tester: run the rule on a synthetic sample context, show the trace and the prompts. | TODO | | 1 module, 1 test | |
 | F26 | Studio | F25 | Wire the rule builder and tester; rebuild. | TODO | | small edits, 1 test | |
-| F27 | Studio | F13, F19 | Publish bundle model: artefacts, market index fragment and checksum manifest; no clock; pure. | TODO | | 1 module, 1 test | |
+| F27 | Studio | F13, F19b | Publish bundle model: artefacts, market index fragment and checksum manifest; no clock; pure. | TODO | | 1 module, 1 test | |
 | F28 | Studio | F27 | Publish view with a real Blob download; jsdom test. | TODO | | 1 module, 1 test | |
 | F29 | Studio | F28 | Wire publish; document the pull request step; rebuild. | TODO | | small edits, docs, 1 test | |
 | F30 | Studio | F29 | Hostile-string sweep over every model-fed view. | TODO | | 1 test | |
