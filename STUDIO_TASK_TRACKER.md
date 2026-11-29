@@ -116,7 +116,8 @@ Phase E unlocked 2026-11-29 ("start phase E"). E11 stays `LOCKED` (optional). Ro
 | E2 | CCIS | E1, B15 | Catalogue model: filter analytics by pathway using the market `requires` lookup; test. | DONE | 2026-11-29 | 1 module edit, 1 test | ccis-app-catalogue.js 139 lines; 8-case test pass; 3 breakage checks seen; 34 app tests fail on missing jsdom/esbuild, same as baseline. ED-131, ED-132. |
 | E3 | CCIS | E2 | Catalogue view shows pathway filter and compatibility reasons; jsdom test, not wired. | DONE | 2026-11-29 | 1 new module, 1 test | ccis-app-pathway-filter-view.js 85 lines; 8-case jsdom test pass; 3 breakage checks seen; hostile-sweep COVERED table +1 line; app and compat tests 368 pass. ED-133. |
 | E4 | CCIS | E3 | Wire into the page, rebuild `index.html`. | DONE | 2026-11-29 | small edits, 1 test, 1 regenerated file | `#pathfilter` section wired; 8-case page test pass; `--check` passes; app and compat tests 376 pass; 3 breakage checks seen. State not on window (ED-135), so no pin edits. ED-134, ED-135. |
-| E5 | CCIS | C6 | Analytics `core.vitals-documentation-completeness` (SDK, hand-calculated fixtures, validator passes, no threshold). | IN PROGRESS | 2026-11-29 | 1 JSON, fixtures, 1 test | Chunk file written (under 5 KB), awaiting your approval. Probe first: quantity `temp` input and repeating records. |
+| E5 | CCIS | C6 | Analytics `core.vitals-documentation-completeness` (SDK, hand-calculated fixtures, validator passes, no threshold). | DONE | 2026-11-29 | 1 JSON, 1 fixture file, 1 test | 8-case test pass, 3 breakage checks seen; 8 layers pass (3 unit warnings). Single present integer record refused by binder B-005: row E5a. 4 sweep tests fail on jsdom, as baseline. ED-136, ED-137. |
+| E5a | CCIS | E5 | Binder: read a single present `integer` and `quantity` record (today refused as B-005), so vitals and values run from an envelope; flip the pinned gap case in the E5 test. Chunk file first; may touch `ccis-bind.js` and need a CHANGELOG amendment with your approval. | TODO | | 1 module edit, 1 test | Split from E5 (ED-137). E6 to E10 may also need it. |
 | E6 | CCIS | C7 | Analytics `dm.glycaemic-monitoring-gap`: the interval is a disabled parameter. | TODO | | 1 JSON, fixtures, 1 test | |
 | E7 | CCIS | C7 | Analytics `dm.glycaemic-documentation-completeness`. | TODO | | 1 JSON, fixtures, 1 test | |
 | E8 | CCIS | C8 | Analytics `ckd.kidney-function-monitoring-gap`: the interval is a disabled parameter. | TODO | | 1 JSON, fixtures, 1 test | |
@@ -125,7 +126,7 @@ Phase E unlocked 2026-11-29 ("start phase E"). E11 stays `LOCKED` (optional). Ro
 | E11 | CCIS | B9, B9a, E6 | Optional: generic trend-direction analytics for one repeating numeric concept (latest against previous, no threshold). Unlock only if you say so. | LOCKED | | 1 JSON, fixtures, 1 test | |
 | E12 | CCIS | E10 | Pathway packages `basic-emr`, `dm`, `ckd`, `dm-ckd` list their analytics; compatibility tests re-run. | TODO | | 4 JSON edits, 1 test | |
 | E13 | CCIS | E12 | `market-build` includes the analytics; docs for the Marketplace address in the distribution build. | TODO | | 1 script edit, docs | |
-| E14 | CCIS | E12, D17 | Acceptance: an EMR-exported DM+CKD envelope fixture with hand-calculated results through `npm run accept`. | TODO | | fixtures, 1 test | |
+| E14 | CCIS | E12, D17, E5a | Acceptance: an EMR-exported DM+CKD envelope fixture with hand-calculated results through `npm run accept`. | TODO | | fixtures, 1 test | |
 | E15 | CCIS | E14 | Docs: LIMITATIONS updates and README ecosystem section. | TODO | | docs | |
 
 ## PHASE F: Clinical Intelligence Studio (this repo)
