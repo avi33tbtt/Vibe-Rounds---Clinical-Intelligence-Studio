@@ -4,6 +4,7 @@
 import { setText, setExclusions, pickElement, removeElement, formFromPathway, PATHWAY_FORM_REFUSALS } from './pathway-form.js';
 import { addSection, renameSection, removeSection, moveSection, moveItem, addSectionItem, removeSectionItem } from './pathway-sections.js';
 import { addContext, setContextLabel, setContextElement, removeContext, proposeContexts } from './pathway-contexts.js';
+import { attachAnalytics, setRequirement, detachAnalytics } from './analytics-attach.js';
 import { artefactOf } from './catalogue.js';
 
 const NO_REDRAW = ['text', 'exclusions', 'rename-section', 'context-label'];
@@ -37,7 +38,7 @@ export function availableFor(form, elements) {
 }
 
 // -> { ok, form, redraw, code?, sentence? }
-export function applyPathwayEdit(form, edit, elements) {
+export function applyPathwayEdit(form, edit, elements, packages = []) {
   const k = edit?.kind;
   let r;
   if (k === 'text') r = setText(form, edit.name, edit.value);
@@ -57,6 +58,11 @@ export function applyPathwayEdit(form, edit, elements) {
   else if (k === 'context-element') r = setContextElement(form, edit.index, edit.id, edit.on);
   else if (k === 'remove-context') r = removeContext(form, edit.index);
   else if (k === 'add-context') r = addContext(form, edit.tag);
+  else if (k === 'attach') {
+    const a = latestElements(packages).find((x) => idOf(x) === edit.id);
+    r = a ? attachAnalytics(form, a, edit.requirement) : { ok: false, code: 'P-011', sentence: PATHWAY_FORM_REFUSALS.find((x) => x.code === 'P-011').sentence, form };
+  } else if (k === 'requirement') r = setRequirement(form, edit.id, edit.requirement);
+  else if (k === 'detach') r = detachAnalytics(form, edit.id);
   else if (k === 'propose') r = { ok: true, form: proposeContexts(form, latestElements(elements)) };
   else return { ok: false, form, redraw: false };
   if (r.ok !== true) return { ok: false, form, redraw: false, code: r.code, sentence: r.sentence };

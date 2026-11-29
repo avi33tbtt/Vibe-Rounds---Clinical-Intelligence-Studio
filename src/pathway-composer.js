@@ -5,6 +5,9 @@ import { makeDom } from '../vendor/ccis/ccis-app-dom.js';
 import { mountPathwayBasics } from './pathway-form-view.js';
 import { mountPathwaySections } from './pathway-sections-view.js';
 import { mountPathwayContexts } from './pathway-contexts-view.js';
+import { mountAnalyticsAttach } from './analytics-attach-view.js';
+import { attachReport } from './analytics-attach.js';
+import { packagesFrom, STUDIO_RUNTIME } from './analytics-sources.js';
 import { mountCheckPanel } from './check-panel.js';
 import { newPathwayForm, pathwayFromForm } from './pathway-form.js';
 import { contextReport } from './pathway-contexts.js';
@@ -21,7 +24,7 @@ export const CANNOT_SAVE = 'Only a draft can be edited. Nothing was saved.';
 export const PICK_FIRST = 'Choose a pathway from the loaded catalogue first.';
 
 // Build errors go to the view that owns the control they name; `form` and the rest go to the basics.
-const partOf = (e) => (/^sections(\.|$)/.test(e?.where) ? 1 : /^contexts(\.|$)/.test(e?.where) ? 2 : 0);
+export const partOf = (e) => (/^sections(\.|$)/.test(e?.where) ? 1 : /^contexts(\.|$)/.test(e?.where) ? 2 : /^analytics(\.|$)/.test(e?.where) ? 3 : 0);
 
 export function mountPathwayComposer({ document, root, getCatalogue, getWorkspace, onSave, say }) {
   const { el, text } = makeDom(document);
@@ -31,36 +34,44 @@ export function mountPathwayComposer({ document, root, getCatalogue, getWorkspac
   pick.setAttribute('aria-label', 'Pathway in the loaded catalogue');
   const bar = el('div');
   bar.append(newBtn, text(' '), pick, text(' '), openBtn, text(' '), saveBtn);
-  const [basicsRoot, sectionsRoot, contextsRoot, buildRoot, checkRoot] = [el('div'), el('div'), el('div'), el('div'), el('div')];
+  const [basicsRoot, sectionsRoot, contextsRoot, analyticsRoot, buildRoot, checkRoot] = [el('div'), el('div'), el('div'), el('div'), el('div'), el('div')];
   buildRoot.append(buildBtn);
-  root.append(bar, basicsRoot, sectionsRoot, contextsRoot, buildRoot, checkRoot);
+  root.append(bar, basicsRoot, sectionsRoot, contextsRoot, analyticsRoot, buildRoot, checkRoot);
 
   let form = null;
   let built = null;
+  let report = null; // the static analytics report of the last Build, cleared by any edit
   const elements = () => elementsFrom({ catalogue: getCatalogue(), workspace: getWorkspace() });
+  const packages = () => packagesFrom({ catalogue: getCatalogue(), workspace: getWorkspace() });
   const check = mountCheckPanel({ document, root: checkRoot, getBuilt: () => built, getKnown: elements, say });
   const views = [
     mountPathwayBasics({ document, root: basicsRoot, onEdit: (e) => onEdit(e) }),
     mountPathwaySections({ document, root: sectionsRoot, onEdit: (e) => onEdit(e) }),
     mountPathwayContexts({ document, root: contextsRoot, onEdit: (e) => onEdit(e) }),
+    mountAnalyticsAttach({ document, root: analyticsRoot, onEdit: (e) => onEdit(e) }),
   ];
   const showErrors = (errors) => views.forEach((v, i) => v.showErrors(errors.filter((e) => partOf(e) === i)));
+  const drawAnalytics = () => views[3].setForm(form, { available: availableFor(form, packages()), report });
   const redrawAll = () => {
     const known = elements();
     views[0].setForm(form, { available: availableFor(form, known) });
     views[1].setForm(form);
     views[2].setForm(form, { report: contextReport(form, known) });
+    drawAnalytics();
   };
-  const show = (f) => { form = f; built = null; check.clear(); redrawAll(); };
+  const show = (f) => { form = f; built = null; report = null; check.clear(); redrawAll(); };
 
   function onEdit(edit) {
     if (form === null) return;
-    const a = applyPathwayEdit(form, edit, elements());
+    const a = applyPathwayEdit(form, edit, elements(), packages());
     if (!a.ok) { say(a.sentence ?? NOT_APPLIED); return; }
     form = a.form;
     built = null;
     check.clear();
+    const had = report !== null;
+    report = null;
     if (a.redraw) redrawAll();
+    else if (had) drawAnalytics();
   }
 
   const refill = () => {
@@ -82,6 +93,8 @@ export function mountPathwayComposer({ document, root, getCatalogue, getWorkspac
     const r = pathwayFromForm(form);
     built = r.ok ? r.artefact : null;
     check.clear();
+    report = r.ok && form.analytics.length > 0 ? attachReport(form, [...elements(), ...packages()], STUDIO_RUNTIME) : null;
+    drawAnalytics();
     showErrors(r.ok ? [] : r.errors);
     say(r.ok ? NOT_CHECKED : BUILD_FAILED);
   });
