@@ -104,7 +104,7 @@ Migrations use the next free number. Every new route updates the permission matr
 | D22 | EMR | D21, D22a | Page: prompts panel with rule id, version and the records read; dismiss with a reason. Split: the dismiss storage and route are D22a (ED-127). Chunk file: `plan-chunks/chunk-D22-emr-rule-prompts-panel.md`. | DONE | 2026-11-29 | 1 page module, 1 test | 83-rule-prompts.js 43 lines; 8-case page test pass; 3 breakage checks seen; 2 module-order tests edited by one line; 2 safety fails same as baseline. ED-128. |
 | D23 | EMR | D22 | Local enabling of rule parameters by a clinician, recorded. Unlock only if ED-6 allows clinical prompts and ED-2 names an owner. | LOCKED | | 1 migration, 1 routes file, tests | |
 | D24 | EMR | D16, D22 | Real-browser acceptance: import, review, publish, apply DM and CKD, composed form, values, trajectory, rule prompt; hook into R8a. Chunk file: `plan-chunks/chunk-D24-emr-browser-acceptance.md`. | DONE | 2026-11-29 | 1 test file | pathway-rules-browser.test.js 120 lines, 1 long case pass in Chrome; 2 of 3 breakage checks seen; 1 safety fail same as baseline; full suite not run. ED-129. |
-| D25 | EMR | D24 | Docs: README, go-live checklist, and the R8d safety case gain the import and rule hazards. | TODO | | docs | |
+| D25 | EMR | D24 | Docs: README, go-live checklist, and the R8d safety case gain the import and rule hazards. | DONE | 2026-11-29 | docs | docs/IMPORT-RULE-HAZARDS.md (13 hazards); README, checklist, R8d row edited. Docs only; R8d stays LOCKED. |
 
 ## PHASE E: CCIS analytics by pathway
 
