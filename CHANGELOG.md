@@ -10,3 +10,4 @@
 - Catalogue view: folder picker and grouped tables, refusal box, ticketed loads, jsdom test; vendored `ccis-app-dom.js`; jsdom 31.0.1 devDependency (row F6).
 - Wired the catalogue view into the page: real mount in `studio-app.js`, catalogue section, table and refusal styles, rebuilt `index.html`, built-page jsdom test (row F7).
 - Element editor model: form state to a contextual element through the SDK and back, kept members preserved, fixed-sentence errors (row F8).
+- Element editor view: form drawn with `textContent` and `.value` only, edits reported through one callback, build errors marked on the named controls, jsdom test; not wired (row F9).
