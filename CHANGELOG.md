@@ -24,3 +24,4 @@
 - Section editing in the composer model: add, rename, remove (items move), move sections and items, add and remove known section items; `src/pathway-sections.js`; empty sections left out at build; not wired (row F14b).
 - Pathway composer view, basics: texts, exclusions, picked elements with add and remove, errors by place, read-only state, `textContent` only, jsdom test; not wired (row F15a).
 - Pathway composer view, sections: sections and items with rename, move, add and remove controls reported through one callback, `textContent` only, jsdom test; not wired (row F15b).
+- Pathway composer view, contexts: contexts with element checkboxes, add and remove, agreement report table, Propose button, reported through one callback, `textContent` only, jsdom test; not wired (row F15c).
