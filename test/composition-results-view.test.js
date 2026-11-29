@@ -83,3 +83,21 @@ test('8 the module source has no inline handler, innerHTML or browser storage', 
   const src = readFileSync(new URL('../src/composition-results-view.js', import.meta.url), 'utf8');
   assert.ok(!/innerHTML|insertAdjacentHTML|onclick|localStorage|sessionStorage|indexedDB/.test(src));
 });
+
+test('9 an ok group with a choice shows the chosen owner and a Clear choice that reports; no choice shows neither', () => {
+  const a = setup({ result: { group: ok(), pathway: null }, choices: { glucose: { element: 'e.one', key: 'a' } } });
+  assert.ok(a.text().includes('Chosen owner: e.one.a'));
+  a.click(btn(a.q, 'Clear choice'));
+  assert.deepEqual(a.events, [{ kind: 'clear-choice', concept: 'glucose' }]);
+  const b = setup({ result: { group: ok(), pathway: null } });
+  assert.ok(!b.text().includes('Chosen owner') && !btn(b.q, 'Clear choice'));
+});
+
+test('10 a choice for a concept that is not a row is listed as not used with Clear choice; hostile code stays text', () => {
+  const bad = '<img src=x onerror=1>';
+  const { q, text, events, click, document } = setup({ result: { group: ok(), pathway: null }, choices: { [bad]: { element: 'e.x', key: 'k' } } });
+  assert.ok(text().includes(`Choice for ${bad} is not used.`));
+  assert.equal(document.querySelectorAll('img, b').length, 0);
+  click(btn(q, 'Clear choice'));
+  assert.deepEqual(events, [{ kind: 'clear-choice', concept: bad }]);
+});

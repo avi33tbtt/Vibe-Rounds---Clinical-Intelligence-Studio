@@ -26,7 +26,8 @@ export function mountCompositionResults({ document, root, onEdit = () => {} }) {
     if (!result || !result.group) { area.replaceChildren(el('p', 'Nothing composed yet.', 'muted')); return; }
     const { group, pathway, pathwayNote } = result;
     const tbody = el('tbody');
-    for (const r of rowsOf(group)) {
+    const rows = rowsOf(group);
+    for (const r of rows) {
       const tr = el('tr', undefined, r.status === 'possible-duplicate' ? 'hint' : undefined);
       const users = arr(r.users).map(ref).join(', ');
       tr.append(el('td', r.concept), el('td', r.status), el('td', ref(r.owner)), el('td', users), el('td', r.unit ?? ''));
@@ -38,6 +39,7 @@ export function mountCompositionResults({ document, root, onEdit = () => {} }) {
         if (cur) select.value = `${cur.element}\u0000${cur.key}`;
         act.append(select, button('Choose', 'choose', r.concept), button('Clear choice', 'clear-choice', r.concept));
       } else if (r.status === 'possible-duplicate') act.append(el('span', HINT_NOTE));
+      else if (choices[r.concept]) act.append(el('span', `Chosen owner: ${ref(choices[r.concept])} `), button('Clear choice', 'clear-choice', r.concept));
       tr.append(act);
       tbody.append(tr);
     }
@@ -53,7 +55,10 @@ export function mountCompositionResults({ document, root, onEdit = () => {} }) {
     const pathLine = pathway === null || pathway === undefined ? (pathwayNote?.sentence ?? 'Not built') : (pathway.ok ? 'Built' : 'Blocked');
     const kids = [el('p', `Group: ${groupLine}`), el('p', `Pathway: ${pathLine}`)];
     if (group.ok === false && group.sentence) kids.push(el('p', group.sentence, 'error'));
-    kids.push(table, list(blockers, 'error'), list(revisions), list(notes, 'muted'));
+    kids.push(table);
+    const seen = new Set(rows.map((r) => r.concept));
+    for (const concept of Object.keys(choices).filter((k) => !seen.has(k))) { const p = el('p', `Choice for ${concept} is not used. `); p.append(button('Clear choice', 'clear-choice', concept)); kids.push(p); }
+    kids.push(list(blockers, 'error'), list(revisions), list(notes, 'muted'));
     area.replaceChildren(...kids);
   }
 
