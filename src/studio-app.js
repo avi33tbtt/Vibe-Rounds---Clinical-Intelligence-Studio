@@ -11,16 +11,12 @@ import { mountFieldConcepts } from './field-concepts.js';
 import { mountCheckPanel } from './check-panel.js';
 import { elementsFrom } from './concept-report.js';
 import { workspaceDownload, workspaceFromFileText } from './workspace-file.js';
-import { mountPathwayComposer } from './pathway-composer.js';
-import { mountComposition } from './composition-mount.js';
-import { mountRuleBuilder } from './rule-composer.js';
+import { mountPageSections } from './page-mounts.js';
 
 let current = null;
 let workspace = emptyWorkspace(); // one workspace shared by the element editor and the pathway composer
 let refill = () => {};
-let refillComposer = () => {};
-let refillComposition = () => {};
-let refillRules = () => {};
+let refillSections = () => {};
 const status = document.getElementById('status');
 const say = (message) => { if (status) status.textContent = message; };
 const root = document.getElementById('catalogue');
@@ -33,9 +29,7 @@ if (!root) {
     onState: (state) => {
       current = state.catalogue ?? null;
       refill();
-      refillComposer();
-      refillComposition();
-      refillRules();
+      refillSections();
       say(state.message);
     },
   });
@@ -134,26 +128,6 @@ if (editorRoot) {
     say(`Opened a workspace with ${r.count} artefacts.${replaced ? ' Your earlier workspace was replaced.' : ''}`);
   });
 }
-// One save used by the composer and the composition: put in the shared workspace, keep the new workspace, say the count.
-const saveToWorkspace = (artefact) => {
-  const r = putArtefact(workspace, artefact);
-  if (!r.ok) return { ok: false, sentence: r.sentence };
-  workspace = r.workspace;
-  return { ok: true, sentence: `Saved ${artefact.manifest.id}@${artefact.manifest.version} to the workspace (${listArtefacts(workspace).length} artefacts). Nothing has been published.` };
-};
-const composerRoot = document.getElementById('composer');
-if (composerRoot) {
-  const composer = mountPathwayComposer({ document, root: composerRoot, getCatalogue: () => current, getWorkspace: () => workspace, say, onSave: saveToWorkspace });
-  refillComposer = composer.refill;
-}
-const compositionRoot = document.getElementById('composition');
-if (compositionRoot) {
-  const composition = mountComposition({ document, root: compositionRoot, getCatalogue: () => current, getWorkspace: () => workspace, say, onSave: saveToWorkspace });
-  refillComposition = composition.refill;
-}
-const rulesRoot = document.getElementById('rules');
-if (rulesRoot) {
-  const rules = mountRuleBuilder({ document, root: rulesRoot, getCatalogue: () => current, getWorkspace: () => workspace, say, onSave: saveToWorkspace });
-  refillRules = rules.refill;
-}
+const sections = mountPageSections({ document, getCatalogue: () => current, getWorkspace: () => workspace, setWorkspace: (w) => { workspace = w; }, say });
+refillSections = sections.refill;
 export const currentCatalogue = () => current;
