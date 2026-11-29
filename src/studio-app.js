@@ -1,4 +1,4 @@
-// Studio page entry (rows F7, F10, F10a, F11b): the catalogue and the element editor. Prototype. Synthetic data only. Not for clinical use.
+// Studio page entry (rows F7, F10, F10a, F11b, F16c): the catalogue, the element editor and the pathway composer. Prototype. Synthetic data only. Not for clinical use.
 // Nothing is stored in the browser. Memory only: the loaded catalogue, the form being edited, the last good build and the workspace.
 import { makeDom } from '../vendor/ccis/ccis-app-dom.js';
 import { mountCatalogueView, READY } from './catalogue-view.js';
@@ -11,9 +11,12 @@ import { mountFieldConcepts } from './field-concepts.js';
 import { mountCheckPanel } from './check-panel.js';
 import { elementsFrom } from './concept-report.js';
 import { workspaceDownload, workspaceFromFileText } from './workspace-file.js';
+import { mountPathwayComposer } from './pathway-composer.js';
 
 let current = null;
+let workspace = emptyWorkspace(); // one workspace shared by the element editor and the pathway composer
 let refill = () => {};
+let refillComposer = () => {};
 const status = document.getElementById('status');
 const say = (message) => { if (status) status.textContent = message; };
 const root = document.getElementById('catalogue');
@@ -26,6 +29,7 @@ if (!root) {
     onState: (state) => {
       current = state.catalogue ?? null;
       refill();
+      refillComposer();
       say(state.message);
     },
   });
@@ -37,7 +41,6 @@ if (editorRoot) {
   const { el, text } = makeDom(document);
   let form = null;
   let built = null;
-  let workspace = emptyWorkspace();
   const button = (title) => { const b = el('button', title); b.type = 'button'; return b; };
   const [newBtn, openBtn, saveBtn] = [button('New element'), button('Open'), button('Save to workspace')];
   const pick = el('select');
@@ -124,5 +127,22 @@ if (editorRoot) {
     workspace = r.workspace;
     say(`Opened a workspace with ${r.count} artefacts.${replaced ? ' Your earlier workspace was replaced.' : ''}`);
   });
+}
+const composerRoot = document.getElementById('composer');
+if (composerRoot) {
+  const composer = mountPathwayComposer({
+    document,
+    root: composerRoot,
+    getCatalogue: () => current,
+    getWorkspace: () => workspace,
+    say,
+    onSave: (built) => {
+      const r = putArtefact(workspace, built);
+      if (!r.ok) return { ok: false, sentence: r.sentence };
+      workspace = r.workspace;
+      return { ok: true, sentence: `Saved ${built.manifest.id}@${built.manifest.version} to the workspace (${listArtefacts(workspace).length} artefacts). Nothing has been published.` };
+    },
+  });
+  refillComposer = composer.refill;
 }
 export const currentCatalogue = () => current;
