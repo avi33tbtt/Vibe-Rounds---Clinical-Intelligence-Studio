@@ -8,3 +8,4 @@
 - Workspace model: in-memory artefacts, saved and loaded as one checksummed file (row F4).
 - Catalogue model: a picked market folder loaded through the CCIS loader and listed by type and version; vendored `ccis-app-market.js` at the same pin (row F5).
 - Catalogue view: folder picker and grouped tables, refusal box, ticketed loads, jsdom test; vendored `ccis-app-dom.js`; jsdom 31.0.1 devDependency (row F6).
+- Wired the catalogue view into the page: real mount in `studio-app.js`, catalogue section, table and refusal styles, rebuilt `index.html`, built-page jsdom test (row F7).
