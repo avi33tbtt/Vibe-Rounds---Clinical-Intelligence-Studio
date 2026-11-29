@@ -19,3 +19,4 @@
 - Validate panel model: eight layers, diagnostics grouped by rule id, compile and checksum through the vendored CCIS, fixed sentences; pure, not wired (row F12).
 - Validate panel view: eight-layer table, diagnostics by rule id, compile and checksum drawn with `textContent` only, nothing interactive, jsdom test; not wired (row F13).
 - Wired the validate panel: Check button after Build, known elements from the catalogue and workspace, ownership report and second-owner and skipped-owner sentences, `src/check-panel.js`; rebuilt `index.html` (row F13a).
+- Pathway composer model: new form, pick elements by reference (exact pin), build the pathway through the SDK, open a draft and write it back with kept members; not wired (row F14).
