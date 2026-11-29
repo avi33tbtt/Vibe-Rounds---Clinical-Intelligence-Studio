@@ -18,6 +18,8 @@ export const PATHWAY_FORM_REFUSALS = Object.freeze([
   { code: 'P-007', sentence: 'That is not a known context tag.' },
   { code: 'P-008', sentence: 'That context is already in the pathway.' },
   { code: 'P-009', sentence: 'That section is already in the pathway.' },
+  { code: 'P-010', sentence: 'That analytics package is already attached.' },
+  { code: 'P-011', sentence: 'That is not an analytics package.' },
 ]);
 export const PATHWAY_TEXT_NAMES = Object.freeze(['id', 'name', 'version', 'publisherName', 'scope', 'intendedUse']);
 export const PLACEHOLDER_STAGE = Object.freeze({ id: 'entry', label: 'Entry', kind: 'report', entry: Object.freeze(['Pathway started.']), exit: Object.freeze(['Pathway ended.']) });
@@ -38,6 +40,7 @@ export function newPathwayForm() {
     exclusions: [],
     elements: [],
     contexts: [],
+    analytics: [],
     sections: [],
     stages: [copy(PLACEHOLDER_STAGE)],
     kept: { root: {}, manifest: { type: 'pathway', status: 'draft', standard: { version: STANDARD_VERSION } }, publisher: {} },
@@ -55,9 +58,10 @@ export function formFromPathway(a) {
       exclusions: x.exclusions ?? [],
       elements: x.elements.map((r) => ({ id: r.id, range: r.range, kept: omit(r, ['type', 'id', 'range']) })),
       contexts: x.contexts ?? [],
+      analytics: (x.analytics ?? []).map((a) => ({ ref: a.ref, requirement: a.requirement, kept: omit(a, ['ref', 'requirement']) })),
       sections: x.entryForm?.sections ?? [],
       stages: x.stages,
-      kept: { root: omit(x, ['manifest', 'scope', 'intendedUse', 'exclusions', 'elements', 'stages', 'entryForm', 'contexts']), manifest: omit(m, ['id', 'name', 'version', 'publisher']), publisher: omit(m.publisher, ['name']) },
+      kept: { root: omit(x, ['manifest', 'scope', 'intendedUse', 'exclusions', 'elements', 'stages', 'entryForm', 'contexts', 'analytics']), manifest: omit(m, ['id', 'name', 'version', 'publisher']), publisher: omit(m.publisher, ['name']) },
     }),
   };
 }
@@ -85,6 +89,7 @@ export function pathwayFromForm(form) {
     stages: copy(form.stages),
   };
   if (form.contexts.length > 0) spec.contexts = copy(form.contexts);
+  if ((form.analytics ?? []).length > 0) spec.analytics = form.analytics.map((a) => ({ ...copy(a.kept), ref: copy(a.ref), requirement: a.requirement }));
   const filled = form.sections.filter((s) => s.items.length > 0); // the SDK refuses an empty section (ED-165)
   if (filled.length > 0) spec.entryForm = { sections: copy(filled) };
   try {
