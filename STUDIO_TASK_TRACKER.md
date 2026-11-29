@@ -107,7 +107,7 @@ Phase E unlocked 2026-11-29 ("start phase E"). E11 stays `LOCKED` (optional). Ro
 |----|------|-------|------|--------|------|------|-------|
 | E11 | CCIS | B9, B9a, E6 | Optional: generic trend-direction analytics for one repeating numeric concept (latest against previous, no threshold). Unlock only if you say so. | LOCKED | | 1 JSON, fixtures, 1 test | |
 | E14 | CCIS | E12, D17, E5a | Acceptance: an EMR-exported DM+CKD envelope fixture with hand-calculated results through `npm run accept`. Chunk file: `plan-chunks/chunk-E14-ccis-acceptance-dm-ckd-envelope.md`. | DONE | 2026-11-29 | 1 script edit, 2 fixtures, 1 test | 8-case test pass; 3 breakage checks seen; 44 related tests pass. Envelope hand-written, not a real EMR export (ED-150); G1 and G3 compare. |
-| E15 | CCIS | E14 | Docs: LIMITATIONS updates and README ecosystem section. | TODO | | docs | |
+| E15 | CCIS | E14 | Docs: LIMITATIONS updates and README ecosystem section. | DONE | 2026-11-29 | docs | New `docs/LIMITATIONS-ECOSYSTEM.md`: the 0.1.0 file is frozen and approved, so it is not edited. Phase E is complete except optional E11. |
 
 ## PHASE F: Clinical Intelligence Studio (this repo)
 
