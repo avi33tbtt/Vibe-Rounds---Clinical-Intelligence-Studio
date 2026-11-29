@@ -84,10 +84,13 @@ const clickButton = (page, scope, label) => page.evaluate((s, l) => {
   b.click();
 }, scope, label);
 // Real downloads go to a folder we choose; wait until exactly one finished file is there.
+const downloadLog = []; // what Chrome itself reports about downloads, shown when no file appears (F36b)
 async function downloadsTo(dir) { // a browser-level session: Browser.* commands are not served to a page session
-  const client = await browser.target().createCDPSession();
-  await client.send('Browser.setDownloadBehavior', { behavior: 'allow', downloadPath: dir });
-  await client.detach();
+  const client = await browser.target().createCDPSession(); // kept open on purpose: closing it can end the download events
+  downloadLog.length = 0;
+  client.on('Browser.downloadWillBegin', (e) => downloadLog.push(`begin ${e.suggestedFilename}`));
+  client.on('Browser.downloadProgress', (e) => downloadLog.push(`${e.state} ${e.receivedBytes}/${e.totalBytes}`));
+  await client.send('Browser.setDownloadBehavior', { behavior: 'allow', downloadPath: dir, eventsEnabled: true });
 }
 async function savedFiles(dir, count = 1) {
   for (let i = 0; i < 50; i += 1) {
@@ -95,7 +98,7 @@ async function savedFiles(dir, count = 1) {
     if (names.length >= count && readdirSync(dir).every((n) => !n.endsWith('.crdownload'))) return names.sort();
     await new Promise((r) => setTimeout(r, 100));
   }
-  throw new Error(`no download appeared in ${dir}`);
+  throw new Error(`no download appeared in ${dir}; folder holds [${readdirSync(dir).join(', ')}]; Chrome events [${downloadLog.join(' | ') || 'none'}]`);
 }
 const onlyFileRequests = (seen) => seen.requests.every((u) => u.startsWith('file:'));
 const pageIsClean = (page) => page.evaluate(() => ({
