@@ -26,3 +26,4 @@
 - Pathway composer view, sections: sections and items with rename, move, add and remove controls reported through one callback, `textContent` only, jsdom test; not wired (row F15b).
 - Pathway composer view, contexts: contexts with element checkboxes, add and remove, agreement report table, Propose button, reported through one callback, `textContent` only, jsdom test; not wired (row F15c).
 - Pathway edit state: composer view events mapped to the form model (redraw flag), latest element per id, available list, open a pathway from the catalogue; pure `src/pathway-state.js`; not on the page (row F16a).
+- Pathway composer mount: the three composer views joined to the pathway edit state, with New, Open from the catalogue, Build, Check and Save to workspace; jsdom test; not on the page (row F16b).
