@@ -112,6 +112,6 @@ test('8 hostile strings appear only as text; nothing is stored or sent', () => {
   w.fetch = () => { throw new Error('network'); };
   t.build();
   const tags = new Set([...t.document.querySelectorAll('#r *')].map((x) => x.tagName));
-  assert.deepEqual([...tags].sort(), ['BUTTON', 'DIV', 'P', 'TABLE', 'TBODY', 'TD', 'TH', 'THEAD', 'TR']);
+  assert.deepEqual([...tags].sort(), ['BUTTON', 'DIV', 'INPUT', 'P', 'SPAN', 'TABLE', 'TBODY', 'TD', 'TH', 'THEAD', 'TR']);
   assert.equal(w.localStorage.length + w.sessionStorage.length, 0);
 });

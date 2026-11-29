@@ -21,6 +21,8 @@ Split on `__`. This is safe: an artefact id is lower case letters, digits, hyphe
 
 `ccis-package-bundle.json` is for the EMR import only. Do not put it in the folder and do not send it to the Marketplace.
 
+The EMR file also needs the CCIS terminology package (`ccis/examples/ecosystem/ecosystem.local-terms.terminology-package.json` in the CCIS repo). Choose it with the file input on the publish screen before you click Build; without it the EMR lists blockers for code fields. It goes only into `ccis-package-bundle.json`: it is not published to the Marketplace (CCIS C15a stays locked).
+
 ## 3. Merge, check, pull request
 Follow the Marketplace `docs/PUBLISHING.md` from its step 2: `node scripts/merge-market.js --ccis <ccis-dir> --from <folder>`, then `node scripts/check-market.js --ccis <ccis-dir> --base origin/main`, then open a pull request. A reviewer who is not the author reads it, and the repo owner merges. Do not write artefact files or index entries by hand.
 
