@@ -207,7 +207,7 @@ Phase G unlocked 2026-11-30 ("unlock phase g"). G0a and G0b come first: the Mark
 | G4 | CCIS | G1 | Unlock CCIS 6.2 (signing) for Marketplace artefacts; its own chunk file first. | TODO | | per CCIS split | |
 | G5 | Studio | G4 | Governance: `CONTRIBUTING.md` with the independence rule (an author is never the reviewer) and a release checklist; mirror in the Marketplace repo. | TODO | | docs | |
 | G6 | Studio | G1 | Security review checklist for Marketplace content: text injection in displayed fields, checksum and pin checks, replay of old versions. Review is yours. | TODO | | docs | |
-| G7 | EMR | D25 | Unlock R7c, R7d, R8a to R8d in the EMR tracker with the import and rule paths added to each. | TODO | | per EMR rows | |
+| G7 | EMR | D25 | Unlock R7c, R7d, R8a to R8d in the EMR tracker with the import and rule paths added to each. | DONE | 2026-11-30 | per EMR rows | EMR tracker only: six rows now TODO with import and rule paths; R8e stays LOCKED; mirror row ECO-G7. No code. |
 | G8 | Studio (YOU) | G6 | Clinician review of all demo content; name the clinical owner (ED-2); decide whether clinical prompts may start (ED-6). | TODO | | none | |
 | G9 | Studio | G8, ED-8 | Release coordination: version table, tags in every repo built (EMR, CCIS, Studio, Marketplace; CIP and PHR when phases J and K ran), CHANGELOG entries, final name decision. | TODO | | docs | |
 
