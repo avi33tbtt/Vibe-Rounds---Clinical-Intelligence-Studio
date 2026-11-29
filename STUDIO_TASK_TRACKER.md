@@ -195,17 +195,21 @@ Screens follow the CCIS pattern: pure model, then view (jsdom test, not wired), 
 
 ## PHASE G: Integration and hardening
 
+Phase G unlocked 2026-11-30 ("unlock phase g"). G0a and G0b come first: the Marketplace holds stale `basic-emr`, `dm`, `ckd` and `dm-ckd` (0.1.0) and lacks six analytics packages, so G1 would run on content that differs from what the Studio builds. You chose to overwrite the drafts (ED-192). G1 also needs F36 (yours).
+
 | ID | Repo | Needs | Task | Status | Date | Size | Notes |
 |----|------|-------|------|--------|------|------|-------|
-| G1 | Studio | F36, D24, E15 | `docs/E2E-RUNBOOK.md`: Studio bundle, Marketplace, EMR import, apply, envelope, CCIS run, run record back into the EMR. Native path only; no FHIR anywhere in it (ED-20). | LOCKED | | docs | |
-| G2 | Studio | G1 | Script that runs a Studio bundle through the CCIS command line with no EMR; checked against expected outputs. | LOCKED | | 1 script, 1 test | |
-| G3 | EMR | G1 | Script and test for the EMR half: import a Studio bundle from file, export an envelope, import a CCIS run record. Test that no FHIR resource is read or written on this path (ED-20). | LOCKED | | 1 script, 1 test | |
-| G4 | CCIS | G1 | Unlock CCIS 6.2 (signing) for Marketplace artefacts; its own chunk file first. | LOCKED | | per CCIS split | |
-| G5 | Studio | G4 | Governance: `CONTRIBUTING.md` with the independence rule (an author is never the reviewer) and a release checklist; mirror in the Marketplace repo. | LOCKED | | docs | |
-| G6 | Studio | G1 | Security review checklist for Marketplace content: text injection in displayed fields, checksum and pin checks, replay of old versions. Review is yours. | LOCKED | | docs | |
-| G7 | EMR | D25 | Unlock R7c, R7d, R8a to R8d in the EMR tracker with the import and rule paths added to each. | LOCKED | | per EMR rows | |
-| G8 | Studio (YOU) | G6 | Clinician review of all demo content; name the clinical owner (ED-2); decide whether clinical prompts may start (ED-6). | LOCKED | | none | |
-| G9 | Studio | G8, ED-8 | Release coordination: version table, tags in every repo built (EMR, CCIS, Studio, Marketplace; CIP and PHR when phases J and K ran), CHANGELOG entries, final name decision. | LOCKED | | docs | |
+| G0a | Marketplace | C16 | CI allowlist for refreshing draft files: `refresh.json` of exact `from` and `to` checksums, draft entries only, nothing else relaxed; test; `docs/PUBLISHING.md` paragraph. Chunk file: `plan-chunks/chunk-G0a-marketplace-refresh-allowlist.md`. | TODO | | 1 script edit, 1 test, 2 doc edits | Chunk file written 2026-11-30; awaiting your approval. ED-192. |
+| G0b | Marketplace | G0a | Refresh from the current CCIS `market-ecosystem/`: replace the four draft pathways, add the six analytics packages, write `refresh.json` and the index; check-market and tests pass. Chunk file first. | TODO | | 1 script, 1 test, data files | Fixes stale content (ED-192). A CCIS checkout is needed (the one other repo). |
+| G1 | Studio | F36, D24, E15, G0b | `docs/E2E-RUNBOOK.md`: Studio bundle, Marketplace, EMR import, apply, envelope, CCIS run, run record back into the EMR. Native path only; no FHIR anywhere in it (ED-20). | TODO | | docs | |
+| G2 | Studio | G1 | Script that runs a Studio bundle through the CCIS command line with no EMR; checked against expected outputs. | TODO | | 1 script, 1 test | |
+| G3 | EMR | G1 | Script and test for the EMR half: import a Studio bundle from file, export an envelope, import a CCIS run record. Test that no FHIR resource is read or written on this path (ED-20). | TODO | | 1 script, 1 test | |
+| G4 | CCIS | G1 | Unlock CCIS 6.2 (signing) for Marketplace artefacts; its own chunk file first. | TODO | | per CCIS split | |
+| G5 | Studio | G4 | Governance: `CONTRIBUTING.md` with the independence rule (an author is never the reviewer) and a release checklist; mirror in the Marketplace repo. | TODO | | docs | |
+| G6 | Studio | G1 | Security review checklist for Marketplace content: text injection in displayed fields, checksum and pin checks, replay of old versions. Review is yours. | TODO | | docs | |
+| G7 | EMR | D25 | Unlock R7c, R7d, R8a to R8d in the EMR tracker with the import and rule paths added to each. | TODO | | per EMR rows | |
+| G8 | Studio (YOU) | G6 | Clinician review of all demo content; name the clinical owner (ED-2); decide whether clinical prompts may start (ED-6). | TODO | | none | |
+| G9 | Studio | G8, ED-8 | Release coordination: version table, tags in every repo built (EMR, CCIS, Studio, Marketplace; CIP and PHR when phases J and K ran), CHANGELOG entries, final name decision. | TODO | | docs | |
 
 ## PHASE H: External FHIR export (LATE, optional for 0.1.0)
 
