@@ -58,3 +58,4 @@
 - Source sweep test: no unsafe sink, network or storage in `src`, `createElement` and href limited to the download links, every view draws through `makeDom`, hostile-test coverage audit with an `UNCOVERED` list (row F30a).
 - Field concepts hostile test: hostile field key, package and file text shown as text only, no-form guard, select fallback; the F30a audit list is now empty (row F30b).
 - File-fed hostile test: hostile folder paths, tampered and odd market files, markup and bad-id workspace files through the built page, whole page checked after each step (row F31).
+- Real-browser smoke test: headless Chrome loads `index.html` over `file://`; CSP, no outside requests, real file choosers, workspace and publish downloads, one hostile file; `puppeteer-core` 25.18.1 devDependency (row F32, not yet run in Chrome).

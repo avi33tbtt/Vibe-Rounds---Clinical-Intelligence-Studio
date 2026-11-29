@@ -12,6 +12,8 @@ Needs Node 22 or newer. No network, no database, no server.
 npm test
 ```
 
+The real-browser test (`test/studio-browser.test.js`) needs Chrome. It is skipped when none is found; set `CHROME_PATH` to point at one. In CI it is required and fails without Chrome.
+
 ## Build the page
 
 Run `npm ci` once, then `npm run build` writes `index.html` (one inline script, strict content security policy); `npm run build:check` fails if it is out of date. Source is in `src/`; `index.html` is generated, do not edit it.
