@@ -1,4 +1,4 @@
-// Studio page entry (rows F7, F10): the catalogue and the element editor. Prototype. Synthetic data only. Not for clinical use.
+// Studio page entry (rows F7, F10, F10a): the catalogue and the element editor. Prototype. Synthetic data only. Not for clinical use.
 // Nothing is stored in the browser. Memory only: the loaded catalogue, the form being edited, the last good build and the workspace.
 import { makeDom } from '../vendor/ccis/ccis-app-dom.js';
 import { mountCatalogueView, READY } from './catalogue-view.js';
@@ -7,6 +7,7 @@ import { mountElementEditor } from './element-form-view.js';
 import { newForm, elementFromForm } from './element-form.js';
 import { applyEdit, openFromCatalogue } from './editor-state.js';
 import { emptyWorkspace, putArtefact, listArtefacts } from './workspace.js';
+import { workspaceDownload, workspaceFromFileText } from './workspace-file.js';
 
 let current = null;
 let refill = () => {};
@@ -40,8 +41,15 @@ if (editorRoot) {
   pick.setAttribute('aria-label', 'Element in the loaded catalogue');
   const bar = el('div');
   bar.append(newBtn, text(' '), pick, text(' '), openBtn, text(' '), saveBtn);
+  const fileBar = el('div');
+  const saveFileBtn = button('Save workspace');
+  const openFile = el('input');
+  openFile.type = 'file';
+  openFile.accept = '.json';
+  openFile.setAttribute('aria-label', 'Open workspace');
+  fileBar.append(saveFileBtn, text(' Open workspace: '), openFile);
   const viewRoot = el('div');
-  editorRoot.append(bar, viewRoot);
+  editorRoot.append(bar, fileBar, viewRoot);
 
   const view = mountElementEditor({
     document,
@@ -84,6 +92,27 @@ if (editorRoot) {
     if (!r.ok) { say(r.sentence); return; }
     workspace = r.workspace;
     say(`Saved ${built.manifest.id}@${built.manifest.version} to the workspace (${listArtefacts(workspace).length} artefacts). Nothing has been published.`);
+  });
+  saveFileBtn.addEventListener('click', () => {
+    const d = workspaceDownload(workspace);
+    if (!d.ok) { say(d.sentence); return; }
+    const url = URL.createObjectURL(new Blob([d.text], { type: 'application/json' }));
+    const a = el('a');
+    a.href = url;
+    a.download = d.name;
+    a.click();
+    URL.revokeObjectURL(url);
+    say(`Downloaded ${d.name} (${d.count} artefacts). Nothing has been published.`);
+  });
+  openFile.addEventListener('change', async () => {
+    const f = (openFile.files ?? [])[0];
+    if (!f) return;
+    let r;
+    try { r = workspaceFromFileText(await f.text()); } catch { r = { ok: false, sentence: 'The file could not be read.' }; }
+    if (!r.ok) { say(`${r.sentence} The workspace was not changed.`); return; }
+    const replaced = listArtefacts(workspace).length > 0;
+    workspace = r.workspace;
+    say(`Opened a workspace with ${r.count} artefacts.${replaced ? ' Your earlier workspace was replaced.' : ''}`);
   });
 }
 export const currentCatalogue = () => current;

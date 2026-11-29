@@ -39,7 +39,7 @@ const open = () => {
 test('1 the built page runs its script: one directory input, a Clear button and the catalogue section', () => {
   const { document } = open();
   const input = document.querySelector('#catalogue input');
-  assert.equal(document.querySelectorAll('input').length, 1);
+  assert.equal(document.querySelectorAll('#catalogue input').length, 1);
   assert.equal(input.type, 'file');
   assert.equal(input.hasAttribute('webkitdirectory'), true);
   assert.ok([...document.querySelectorAll('#catalogue button')].some((b) => b.textContent === 'Clear'));

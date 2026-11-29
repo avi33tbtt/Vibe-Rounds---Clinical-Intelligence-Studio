@@ -12,3 +12,4 @@
 - Element editor model: form state to a contextual element through the SDK and back, kept members preserved, fixed-sentence errors (row F8).
 - Element editor view: form drawn with `textContent` and `.value` only, edits reported through one callback, build errors marked on the named controls, jsdom test; not wired (row F9).
 - Wired the element editor into the page: New, Open from the catalogue, edit, Check and build, Save to the in-memory workspace; `editor-state.js`; rebuilt `index.html` (row F10).
+- Workspace file buttons: Save workspace (Blob download) and Open workspace (file input, all or nothing), pure `src/workspace-file.js`, jsdom test (row F10a).
