@@ -12,6 +12,10 @@ Needs Node 22 or newer. No network, no database, no server.
 npm test
 ```
 
+## Build the page
+
+Run `npm ci` once, then `npm run build` writes `index.html` (one inline script, strict content security policy); `npm run build:check` fails if it is out of date. Source is in `src/`; `index.html` is generated, do not edit it.
+
 ## Rules the Studio follows
 
 - Static and serverless, like CCIS: one hashed inline script and a strict content security policy (ED-4).

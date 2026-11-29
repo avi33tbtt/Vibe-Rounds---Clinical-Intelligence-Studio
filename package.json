@@ -7,6 +7,11 @@
     "node": ">=22"
   },
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "build": "node scripts/build-app.js",
+    "build:check": "node scripts/build-app.js --check"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
   }
 }

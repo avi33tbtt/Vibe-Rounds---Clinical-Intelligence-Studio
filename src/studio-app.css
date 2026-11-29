@@ -1,0 +1,4 @@
+body { font-family: system-ui, sans-serif; margin: 0; color: #1a1a1a; background: #fff; }
+.banner { margin: 0; padding: 0.5rem 1rem; background: #fff3cd; border-bottom: 1px solid #d9b94a; font-weight: 600; }
+main { max-width: 60rem; margin: 0 auto; padding: 1rem; }
+.muted { color: #555; }

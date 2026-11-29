@@ -20,14 +20,16 @@ test('2 the test script is node --test', () => {
   assert.equal(pkg().scripts.test, 'node --test');
 });
 
-test('3 no dependency of any kind yet (esbuild is F3, puppeteer-core is F32)', () => {
+test('3 only the pinned esbuild devDependency (puppeteer-core is F32)', () => {
   const p = pkg();
-  for (const k of ['dependencies', 'devDependencies', 'optionalDependencies', 'peerDependencies']) assert.equal(p[k], undefined, k);
+  for (const k of ['dependencies', 'optionalDependencies', 'peerDependencies']) assert.equal(p[k], undefined, k);
+  assert.deepEqual(p.devDependencies, { esbuild: '0.28.2' });
 });
 
 test('4 CI runs npm test on Node 22 with read-only permissions', () => {
   const ci = rd('.github/workflows/ci.yml');
   assert.match(ci, /node-version: 22/);
+  assert.match(ci, /run: npm ci/);
   assert.match(ci, /run: npm test/);
   assert.match(ci, /permissions:\n  contents: read/);
   assert.doesNotMatch(ci, /secrets\.|deploy/i);
