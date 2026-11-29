@@ -17,3 +17,4 @@
 - Wired the concept picker into the element editor: field select, concept package file input, pick sets `concept` on the form (row F11b); `src/field-concepts.js`; rebuilt `index.html`.
 - Concept ownership report: elements from the catalogue and workspace, per-concept owner and users with flags, a warning before a second owner, table view, jsdom test; not wired (row F11a).
 - Validate panel model: eight layers, diagnostics grouped by rule id, compile and checksum through the vendored CCIS, fixed sentences; pure, not wired (row F12).
+- Validate panel view: eight-layer table, diagnostics by rule id, compile and checksum drawn with `textContent` only, nothing interactive, jsdom test; not wired (row F13).
