@@ -44,3 +44,4 @@
 - Rule builder view, basics: texts, scope, inputs and declared parameters drawn with textContent and .value only, edits reported through one callback, errors marked at the named place, jsdom test; not wired (row F24a).
 - Rule builder view, rules: rule rows with id, severity, template and input selects, add and remove, kept-rule line, no condition or number control, edits reported only, jsdom test; not wired (row F24b).
 - Rule builder view, tests and coverage: test rows with rule, fixture, expect and test-only parameter checkboxes, add and remove, coverage report drawn from the caller's data, jsdom test; not wired (row F24c).
+- Rule tester model: pack built from the form, sample context bound, rules run with every parameter disabled, trace rows and prompts, fixed refusal sentences; not wired (row F25a).
