@@ -32,3 +32,4 @@
 - Composed pathway in the composition model: `composeAll` builds the pathway through CCIS `composePathway` from a ready group only; new text names and pathway exclusions; pure, not on the page (row F17a).
 - Composition view, inputs: texts, exclusions and picked pathways with add and remove; jsdom test; not on the page (row F18a).
 - Composition view, choices and results: shared-concept table, owner choice per second-owner concept, blockers, revisions, notes and the group and pathway outcomes; jsdom test; not on the page (row F18b).
+- Composition mount: inputs and results views joined to the composition model, with New, Compose (recompose after an owner choice) and Save of the group then the pathway; jsdom test; not on the page (row F19a).
