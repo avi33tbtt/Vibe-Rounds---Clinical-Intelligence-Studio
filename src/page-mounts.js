@@ -1,12 +1,13 @@
-// PAGE MOUNTS (row F29b): the pathway composer, the composition and the rule builder on the page, with the one shared save.
+// PAGE MOUNTS (rows F29b, F29c): the pathway composer, the composition, the rule builder and publish on the page, with the one shared save.
 // Moved out of studio-app.js with no change in behaviour. Prototype. Synthetic data only. Not for clinical use.
 // Each section is mounted only if its place on the page exists. Nothing is stored, sent or published.
 import { putArtefact, listArtefacts } from './workspace.js';
 import { mountPathwayComposer } from './pathway-composer.js';
 import { mountComposition } from './composition-mount.js';
 import { mountRuleBuilder } from './rule-composer.js';
+import { mountPublish } from './publish-mount.js';
 
-const SECTIONS = [['composer', mountPathwayComposer], ['composition', mountComposition], ['rules', mountRuleBuilder]];
+const SECTIONS = [['composer', mountPathwayComposer], ['composition', mountComposition], ['rules', mountRuleBuilder], ['publish', mountPublish]];
 
 export function mountPageSections({ document, getCatalogue, getWorkspace, setWorkspace, say }) {
   // One save: put in the shared workspace, keep the new workspace, say the count.

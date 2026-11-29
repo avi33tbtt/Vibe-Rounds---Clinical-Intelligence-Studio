@@ -54,3 +54,4 @@
 - Publish view: files of a publish bundle (`index.json`, artefact files, optional EMR package file) with per-file and all-file Blob downloads, `textContent` only, jsdom test; not wired (row F28).
 - Publish mount: Build publish bundle over the shared workspace and catalogue, the EMR package file and the publish view; jsdom test; not on the page (row F29a).
 - Page mounts moved out of the page entry into `src/page-mounts.js` (composer, composition, rule builder, one shared save); no behaviour change; rebuilt `index.html` (row F29b).
+- Publish on the page: `#publish` section, mounted through `page-mounts.js`; `docs/PUBLISH-TO-MARKETPLACE.md` (files to folder, then the Marketplace pull request); README link; rebuilt `index.html`; built-page jsdom test (row F29c).

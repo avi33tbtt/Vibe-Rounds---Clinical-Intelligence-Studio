@@ -29,4 +29,5 @@ Run `npm ci` once, then `npm run build` writes `index.html` (one inline script, 
 - [`plan-chunks/01-core.md`](plan-chunks/01-core.md): conventions.
 - [`DECISIONS.md`](DECISIONS.md): decisions.
 - [`docs/ECOSYSTEM-PLAN.html`](docs/ECOSYSTEM-PLAN.html): the ecosystem plan.
+- [`docs/PUBLISH-TO-MARKETPLACE.md`](docs/PUBLISH-TO-MARKETPLACE.md): from a publish bundle to a Marketplace pull request.
 - CCIS, the source of the contract: https://github.com/avi33tbtt/Vibe-Rounds---CCIS
