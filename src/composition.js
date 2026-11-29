@@ -3,6 +3,8 @@
 // Prototype. Synthetic data only. Not for clinical use. Composition is by reference and matching is by concept key, never by label.
 // Ids and CCIS blocker messages are untrusted data: refusals here use fixed sentences and never quote a value.
 import { composeGroup } from '../vendor/ccis/ccis-compose-group.js';
+import { composePathway } from '../vendor/ccis/ccis-compose-pathway.js';
+import { PLACEHOLDER_STAGE } from './pathway-form.js';
 import { STANDARD_VERSION } from '../vendor/ccis/ccis-validation-record.js';
 import { elementsFrom } from './concept-report.js';
 import { listByType, artefactOf } from './catalogue.js';
@@ -12,8 +14,9 @@ export const COMPOSITION_REFUSALS = Object.freeze([
   { code: 'C-001', sentence: 'Pick at least two available pathways first.' },
   { code: 'C-002', sentence: 'That name or value is not part of the composition.' },
   { code: 'C-003', sentence: 'That pathway is not available, or is already picked.' },
+  { code: 'C-004', sentence: 'Resolve the owner revisions and build the group first.' },
 ]);
-export const COMPOSITION_TEXT_NAMES = Object.freeze(['id', 'name', 'version', 'publisherName', 'purpose', 'setting', 'population', 'rationale', 'origin', 'basis']);
+export const COMPOSITION_TEXT_NAMES = Object.freeze(['id', 'name', 'version', 'publisherName', 'purpose', 'setting', 'population', 'rationale', 'origin', 'basis', 'pathwayId', 'pathwayName', 'pathwayVersion', 'scope', 'intendedUse']);
 
 const isObj = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
 const copy = (x) => JSON.parse(JSON.stringify(x));
@@ -23,7 +26,7 @@ const done = (c) => ({ ok: true, composition: freeze(c) });
 const isPathway = (a) => isObj(a) && a.manifest?.type === 'pathway';
 
 export function newComposition() {
-  return freeze({ pathways: [], choices: {}, text: { ...Object.fromEntries(COMPOSITION_TEXT_NAMES.map((n) => [n, ''])), exclusions: [] } });
+  return freeze({ pathways: [], choices: {}, text: { ...Object.fromEntries(COMPOSITION_TEXT_NAMES.map((n) => [n, ''])), exclusions: [], pathwayExclusions: [] } });
 }
 
 // -> [{ key, artefact }] of type `pathway`, the workspace winning over the catalogue, sorted by key.
@@ -48,6 +51,10 @@ export function setCompositionExclusions(c, lines) {
   if (!Array.isArray(lines) || !lines.every((s) => typeof s === 'string')) return refuse(c, 1);
   return done({ ...copy(c), text: { ...copy(c.text), exclusions: [...lines] } });
 }
+export function setPathwayExclusions(c, lines) {
+  if (!Array.isArray(lines) || !lines.every((s) => typeof s === 'string')) return refuse(c, 1);
+  return done({ ...copy(c), text: { ...copy(c.text), pathwayExclusions: [...lines] } });
+}
 export function pickPathway(c, key, available) {
   const ok = typeof key === 'string' && Array.isArray(available) && available.some((p) => p?.key === key) && !c.pathways.includes(key);
   return ok ? done({ ...copy(c), pathways: [...c.pathways, key] }) : refuse(c, 2);
@@ -68,9 +75,12 @@ export function clearChoice(c, concept) {
 }
 
 // -> CCIS result, deep-frozen: { ok, report, blockers } or { ok, ready, group, bytes, revisions, notes }; or a C-001 refusal.
-export function compose(c, sources) {
+const pickedFrom = (c, sources) => {
   const have = new Map(pathwaysFrom(sources).map((p) => [p.key, p.artefact]));
-  const picked = c.pathways.filter((k) => have.has(k)).map((k) => copy(have.get(k)));
+  return c.pathways.filter((k) => have.has(k)).map((k) => copy(have.get(k)));
+};
+export function compose(c, sources) {
+  const picked = pickedFrom(c, sources);
   if (picked.length < 2) return freeze({ ok: false, code: COMPOSITION_REFUSALS[0].code, sentence: COMPOSITION_REFUSALS[0].sentence });
   const t = c.text;
   const r = composeGroup({
@@ -82,4 +92,22 @@ export function compose(c, sources) {
     choices: copy(c.choices),
   });
   return freeze(copy(r));
+}
+
+// -> { group, pathway } deep-frozen. The pathway is built only from a ready group (ED-167); otherwise pathway is null with pathwayNote.
+export function composeAll(c, sources) {
+  const group = compose(c, sources);
+  if (!(group.ok === true && group.ready === true)) return freeze({ group: copy(group), pathway: null, pathwayNote: { code: COMPOSITION_REFUSALS[3].code, sentence: COMPOSITION_REFUSALS[3].sentence } });
+  const t = c.text;
+  const r = composePathway({
+    manifest: { id: t.pathwayId, name: t.pathwayName, version: t.pathwayVersion, publisher: { name: t.publisherName }, standardVersion: STANDARD_VERSION },
+    group: copy(group.group),
+    pathways: pickedFrom(c, sources),
+    elements: copy(elementsFrom(sources)),
+    scope: t.scope,
+    intendedUse: t.intendedUse,
+    exclusions: [...t.pathwayExclusions],
+    stages: [copy(PLACEHOLDER_STAGE)],
+  });
+  return freeze({ group: copy(group), pathway: copy(r) });
 }
