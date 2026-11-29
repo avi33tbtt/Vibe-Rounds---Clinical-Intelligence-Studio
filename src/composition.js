@@ -26,7 +26,7 @@ const done = (c) => ({ ok: true, composition: freeze(c) });
 const isPathway = (a) => isObj(a) && a.manifest?.type === 'pathway';
 
 export function newComposition() {
-  return freeze({ pathways: [], choices: {}, text: { ...Object.fromEntries(COMPOSITION_TEXT_NAMES.map((n) => [n, ''])), exclusions: [], pathwayExclusions: [] } });
+  return freeze({ pathways: [], stagesFrom: null, choices: {}, text: { ...Object.fromEntries(COMPOSITION_TEXT_NAMES.map((n) => [n, ''])), exclusions: [], pathwayExclusions: [] } });
 }
 
 // -> [{ key, artefact }] of type `pathway`, the workspace winning over the catalogue, sorted by key.
@@ -60,7 +60,11 @@ export function pickPathway(c, key, available) {
   return ok ? done({ ...copy(c), pathways: [...c.pathways, key] }) : refuse(c, 2);
 }
 export function removePathway(c, key) {
-  return c.pathways.includes(key) ? done({ ...copy(c), pathways: c.pathways.filter((k) => k !== key) }) : refuse(c, 2);
+  return c.pathways.includes(key) ? done({ ...copy(c), pathways: c.pathways.filter((k) => k !== key), stagesFrom: c.stagesFrom === key ? null : (c.stagesFrom ?? null) }) : refuse(c, 2);
+}
+// The pathway whose stages the composed pathway keeps (ED-189): a picked key, or null for the placeholder stage.
+export function chooseStages(c, key) {
+  return key === null || (typeof key === 'string' && c.pathways.includes(key)) ? done({ ...copy(c), stagesFrom: key }) : refuse(c, 1);
 }
 // Whether the field is a real owner field is decided by CCIS at compose time (a `bad-choice` blocker).
 export function chooseOwner(c, concept, element, key) {
@@ -99,6 +103,12 @@ export function composeAll(c, sources) {
   const group = compose(c, sources);
   if (!(group.ok === true && group.ready === true)) return freeze({ group: copy(group), pathway: null, pathwayNote: { code: COMPOSITION_REFUSALS[3].code, sentence: COMPOSITION_REFUSALS[3].sentence } });
   const t = c.text;
+  let stages = [copy(PLACEHOLDER_STAGE)];
+  if (c.stagesFrom) {
+    const src = pathwaysFrom(sources).find((p) => p.key === c.stagesFrom)?.artefact;
+    if (!Array.isArray(src?.stages) || src.stages.length === 0) return freeze({ group: copy(group), pathway: null, pathwayNote: { code: COMPOSITION_REFUSALS[3].code, sentence: COMPOSITION_REFUSALS[3].sentence } });
+    stages = copy(src.stages);
+  }
   const r = composePathway({
     manifest: { id: t.pathwayId, name: t.pathwayName, version: t.pathwayVersion, publisher: { name: t.publisherName }, standardVersion: STANDARD_VERSION },
     group: copy(group.group),
@@ -107,7 +117,7 @@ export function composeAll(c, sources) {
     scope: t.scope,
     intendedUse: t.intendedUse,
     exclusions: [...t.pathwayExclusions],
-    stages: [copy(PLACEHOLDER_STAGE)],
+    stages,
   });
   return freeze({ group: copy(group), pathway: copy(r) });
 }
