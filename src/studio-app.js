@@ -8,6 +8,8 @@ import { newForm, elementFromForm } from './element-form.js';
 import { applyEdit, openFromCatalogue } from './editor-state.js';
 import { emptyWorkspace, putArtefact, listArtefacts } from './workspace.js';
 import { mountFieldConcepts } from './field-concepts.js';
+import { mountCheckPanel } from './check-panel.js';
+import { elementsFrom } from './concept-report.js';
 import { workspaceDownload, workspaceFromFileText } from './workspace-file.js';
 
 let current = null;
@@ -51,7 +53,8 @@ if (editorRoot) {
   fileBar.append(saveFileBtn, text(' Open workspace: '), openFile);
   const conceptRoot = el('div');
   const viewRoot = el('div');
-  editorRoot.append(bar, fileBar, conceptRoot, viewRoot);
+  const checkRoot = el('div');
+  editorRoot.append(bar, fileBar, conceptRoot, viewRoot, checkRoot);
 
   const view = mountElementEditor({
     document,
@@ -61,6 +64,7 @@ if (editorRoot) {
       if (edit.kind === 'build') {
         const r = elementFromForm(form);
         built = r.ok ? r.artefact : null;
+        check.clear();
         view.showResult(r);
         say(r.ok ? 'Built the element. It has not been checked against the CCIS layers yet.' : 'The form could not be built.');
         return;
@@ -69,12 +73,14 @@ if (editorRoot) {
       if (!a.ok) return;
       form = a.form;
       built = null;
+      check.clear();
       if (a.redraw) { view.setForm(form); concepts.refresh(); }
       if (edit.kind === 'field' && edit.name === 'key') concepts.refresh();
     },
   });
-  const concepts = mountFieldConcepts({ document, root: conceptRoot, getForm: () => form, onChange: (f) => { form = f; built = null; }, say });
-  const show = (f) => { form = f; built = null; view.setForm(f); concepts.refresh(); };
+  const concepts = mountFieldConcepts({ document, root: conceptRoot, getForm: () => form, onChange: (f) => { form = f; built = null; check.clear(); }, say });
+  const check = mountCheckPanel({ document, root: checkRoot, getBuilt: () => built, getKnown: () => elementsFrom({ catalogue: current, workspace }), say });
+  const show = (f) => { form = f; built = null; check.clear(); view.setForm(f); concepts.refresh(); };
 
   refill = () => {
     const rows = current ? listByType(current).filter((g) => g.type === 'contextual-element').flatMap((g) => g.rows) : [];

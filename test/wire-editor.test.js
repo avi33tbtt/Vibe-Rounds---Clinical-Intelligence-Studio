@@ -92,7 +92,7 @@ test('5 a picked market fills the Open list; opening a draft shows its fields an
   assert.deepEqual([...q('#editor select')[0].querySelectorAll('option')].map((o) => o.value), ['dm.core@0.1.0', 'dm.core@0.2.0']);
   q('#editor select')[0].value = 'dm.core@0.1.0';
   btn('Open').click();
-  assert.equal(q('#editor details').length, 1);
+  assert.equal(q('#editor details').filter((d) => d.querySelector('summary')?.textContent !== 'Concept ownership').length, 1);
   assert.equal(where('text.id').value, 'dm.core');
   assert.equal(where('fields.0.key').value, 'demoKey');
   assert.equal(where('text.id').disabled, false);

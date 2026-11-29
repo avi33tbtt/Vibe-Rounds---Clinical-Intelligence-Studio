@@ -18,3 +18,4 @@
 - Concept ownership report: elements from the catalogue and workspace, per-concept owner and users with flags, a warning before a second owner, table view, jsdom test; not wired (row F11a).
 - Validate panel model: eight layers, diagnostics grouped by rule id, compile and checksum through the vendored CCIS, fixed sentences; pure, not wired (row F12).
 - Validate panel view: eight-layer table, diagnostics by rule id, compile and checksum drawn with `textContent` only, nothing interactive, jsdom test; not wired (row F13).
+- Wired the validate panel: Check button after Build, known elements from the catalogue and workspace, ownership report and second-owner and skipped-owner sentences, `src/check-panel.js`; rebuilt `index.html` (row F13a).
