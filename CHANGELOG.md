@@ -57,3 +57,4 @@
 - Publish on the page: `#publish` section, mounted through `page-mounts.js`; `docs/PUBLISH-TO-MARKETPLACE.md` (files to folder, then the Marketplace pull request); README link; rebuilt `index.html`; built-page jsdom test (row F29c).
 - Source sweep test: no unsafe sink, network or storage in `src`, `createElement` and href limited to the download links, every view draws through `makeDom`, hostile-test coverage audit with an `UNCOVERED` list (row F30a).
 - Field concepts hostile test: hostile field key, package and file text shown as text only, no-form guard, select fallback; the F30a audit list is now empty (row F30b).
+- File-fed hostile test: hostile folder paths, tampered and odd market files, markup and bad-id workspace files through the built page, whole page checked after each step (row F31).
