@@ -6,7 +6,7 @@ import { readFileSync, mkdtempSync, writeFileSync, rmSync, existsSync } from 'no
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { unpackDownloads, mergeFolders, compareResults, main } from '../scripts/run-bundle.js';
-import { emptyWorkspace, putArtefact, listArtefacts } from '../src/workspace.js';
+import { emptyWorkspace, putArtefact } from '../src/workspace.js';
 import { newComposition, setCompositionText, setCompositionExclusions, setPathwayExclusions, pickPathway, chooseStages, chooseStandard, addExtraAnalytics, composeAll } from '../src/composition.js';
 import { buildPublishBundle } from '../src/publish-bundle.js';
 import { publishFiles, downloadName, PACKAGE_FILE_NAME } from '../src/publish-view.js';
@@ -20,7 +20,7 @@ const ELEMENTS = ['core.presentation', 'core.examination', 'core.assessment-plan
 const entry = (checksum) => ({ id: 'a', type: 'pathway', version: '1.0.0', path: 'artefacts/a/1.0.0.json', checksum });
 const idx = (...es) => JSON.stringify({ entries: es });
 
-// The F33c flow (author text of CCIS scripts/build-ecosystem-dm-ckd.js), then publish. dm-ckd names the dm and ckd pathways, so they go first (ED-196).
+// The F33c flow (author text of CCIS scripts/build-ecosystem-dm-ckd.js), then publish.  One bundle: dm-ckd follows the dm and ckd pathways it names (F27b).
 function downloads() {
   const DM = rd('dm.pathway.json');
   let w = emptyWorkspace();
@@ -37,13 +37,11 @@ function downloads() {
   put(r.group.group); put(r.pathway.pathway);
   const base = JSON.parse(readFileSync(join(CCIS, 'market-ecosystem/index.json'), 'utf8')).entries.filter((e) => e.type === 'analytics-package');
   const files = Object.fromEntries(base.map((e) => [e.path, readFileSync(join(CCIS, 'market-ecosystem', e.path), 'utf8')]));
-  const cat = (extra = []) => ({ market: loadMarket({ indexText: indexText({ index: { entries: [...base, ...extra.map((b) => b.entries).flat()] } }), files: { ...files, ...Object.assign({}, ...extra.map((b) => b.files)) } }).market });
-  const keys = listArtefacts(w).map((x) => x.key);
-  const one = buildPublishBundle({ workspace: w, catalogue: cat(), keys: keys.filter((k) => k !== 'dm-ckd@0.1.0') });
-  const two = buildPublishBundle({ workspace: w, catalogue: cat([one]), keys: ['dm-ckd@0.1.0'] });
-  assert.ok(one.ok && two.ok, JSON.stringify([one.results, two.results]));
-  const out = { 'index.json': indexText({ index: { entries: [...one.entries, ...two.entries] } }), [PACKAGE_FILE_NAME]: '{}' };
-  for (const b of [one, two]) for (const f of publishFiles(b).filter((x) => x.kind === 'market' && x.path !== 'index.json')) out[downloadName(f)] = f.text;
+  const catalogue = { market: loadMarket({ indexText: indexText({ index: { entries: base } }), files }).market };
+  const bundle = buildPublishBundle({ workspace: w, catalogue });
+  assert.ok(bundle.ok, JSON.stringify(bundle.results));
+  const out = {};
+  for (const f of publishFiles(bundle, { ok: true, text: '{}' })) out[downloadName(f)] = f.text;
   return out;
 }
 const withFolder = (files, fn) => {

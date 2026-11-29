@@ -19,6 +19,21 @@ export const BUNDLE_SENTENCES = Object.freeze({
 const RANK = Object.fromEntries(['contextual-element', 'element-group', 'analytics-package', 'pathway', 'rule-pack'].map((t, i) => [t, i]));
 const isMarketLike = (m) => m && typeof m === 'object' && m.index && Array.isArray(m.index.entries) && m.files && typeof m.files === 'object';
 
+// Inside one type, an artefact follows the same-type artefacts of this set that it references (stable; a cycle keeps the current order).
+function byReference(list, workspace) {
+  const keys = new Set(list.map((r) => r.key));
+  const needs = new Map(list.map((r) => {
+    const refs = getArtefact(workspace, r.key)?.manifest?.references;
+    return [r.key, (Array.isArray(refs) ? refs : []).filter((x) => x && x.type === r.type).map((x) => `${x.id}@${x.version}`).filter((k) => keys.has(k) && k !== r.key)];
+  }));
+  const out = [], left = list.slice();
+  while (left.length) {
+    const i = left.findIndex((r) => needs.get(r.key).every((k) => out.some((o) => o.key === k)));
+    out.push(...left.splice(i < 0 ? 0 : i, 1));
+  }
+  return out;
+}
+
 const emptyResult = (outcome, results) => ({ ok: false, outcome, sentence: BUNDLE_SENTENCES[outcome], results, files: {}, entries: [], manifest: null, manifestChecksum: null });
 
 // -> { ok, outcome, sentence, results: [{ key, outcome, code?, sentence?, detail? }], files, entries, manifest, manifestChecksum }
@@ -29,7 +44,7 @@ export function buildPublishBundle({ workspace, catalogue = null, keys = null } 
   if (wanted) for (const k of wanted) if (!rows.some((r) => r.key === k)) results.push({ key: String(k), outcome: 'skipped', code: 'unknown-key' });
   const chosen = rows.filter((r) => wanted === null || wanted.includes(r.key));
   for (const r of chosen) if (!PUBLISHABLE_TYPES.includes(r.type)) results.push({ key: r.key, outcome: 'skipped', code: 'type-not-publishable' });
-  const todo = chosen.filter((r) => PUBLISHABLE_TYPES.includes(r.type)).sort((a, b) => (RANK[a.type] - RANK[b.type]) || (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
+  const todo = byReference(chosen.filter((r) => PUBLISHABLE_TYPES.includes(r.type)).sort((a, b) => (RANK[a.type] - RANK[b.type]) || (a.key < b.key ? -1 : a.key > b.key ? 1 : 0)), workspace);
   if (todo.length === 0) return emptyResult('empty', results);
 
   const base = catalogue && isMarketLike(catalogue.market) ? catalogue.market : emptyMarket();
