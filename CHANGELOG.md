@@ -40,3 +40,4 @@
 - Wired analytics attach into the pathway composer: packages from catalogue and workspace, static compatibility report after Build, rebuilt `index.html` (row F22).
 - Rule pack form model, basics: pack text, pathway scope, inputs and declared parameters through the SDK `rulePack`; data-quality only, parameters never valued; rules, tests and governance copied through; not wired (row F23).
 - Rule pack form model, rules: add, edit and remove `missing` and `conflicting` rules with fixed expressions over declared inputs; rename guards for inputs, parameters and rules; not wired (row F23a).
+- Rule pack form model, synthetic tests: add, edit and remove tests, enable declared parameters for a test only, and a coverage report of missing cases; not wired (row F23b).
