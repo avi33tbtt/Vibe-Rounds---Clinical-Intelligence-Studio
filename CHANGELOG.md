@@ -36,3 +36,4 @@
 - Composition results view keeps Clear choice visible for a chosen owner and lists unused choices (row F18c).
 - Composition is on the page: New, Compose and Save of the group then the pathway, sharing the workspace and catalogue with the composer; one shared save (row F19b).
 - Analytics attach model: attach, detach and set required or optional on a pathway form; static compatibility report with data readiness not assessed; pathway form holds `analytics` (row F20).
+- Analytics attach view: attached packages, add control and static compatibility report, jsdom test, not wired (row F21).
