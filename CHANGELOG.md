@@ -49,3 +49,4 @@
 - Rule edit state: rule builder view events to the form model with a redraw flag and a `where` for errors, latest pathway per id, open a rule pack from the catalogue; pure (row F26a).
 - Rule builder mount: the three rule views and the tester over the rule state, with New, Open, Build, Check and Save; jsdom test; not on the page (row F26b).
 - Put the rule pack builder on the page: `#rules` section, one mount sharing the workspace, rebuilt `index.html`, built-page jsdom test (row F26c).
+- Publish bundle model: workspace artefacts through the CCIS publisher in dependency order, all or nothing; new canonical files, new index entries, sorted manifest with checksum; pure, no page (row F27).
