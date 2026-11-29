@@ -2,7 +2,7 @@
 
 Prototype. Synthetic data only. Not for clinical use. Nothing here has had clinical review.
 
-The Studio is the planned authoring tool for the Vibe Rounds ecosystem: elements, pathways, analytics and rule packs, written as checksummed CCIS artefacts that the Marketplace, the EMR Enhancer and CCIS can use. It is not built yet: this repository holds the plan and the scaffold (phase F of the tracker). The contract it follows comes from CCIS and will be vendored with a pinned commit in row F2.
+The Studio is the planned authoring tool for the Vibe Rounds ecosystem: elements, pathways, analytics and rule packs, written as checksummed CCIS artefacts that the Marketplace, the EMR Enhancer and CCIS can use. It is not built yet: this repository holds the plan and the scaffold (phase F of the tracker). The contract it follows comes from CCIS and is vendored into `vendor/ccis/` with a pinned commit (row F2).
 
 ## Run the tests
 
@@ -20,6 +20,7 @@ npm test
 
 ## Where things are
 
+- [`vendor/ccis/`](vendor/ccis/README.md): copied CCIS code, pinned in `PIN.json`; do not edit, regenerate with `scripts/vendor-ccis.js`.
 - [`STUDIO_TASK_TRACKER.md`](STUDIO_TASK_TRACKER.md): the master task list and the agent protocol.
 - [`plan-chunks/01-core.md`](plan-chunks/01-core.md): conventions.
 - [`DECISIONS.md`](DECISIONS.md): decisions.
