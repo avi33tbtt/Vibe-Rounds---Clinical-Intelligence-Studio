@@ -22,3 +22,4 @@
 - Pathway composer model: new form, pick elements by reference (exact pin), build the pathway through the SDK, open a draft and write it back with kept members; not wired (row F14).
 - Pathway contexts in the composer model: add, label, list elements, report against the CCIS agreement rule, additive proposals; `src/pathway-contexts.js`, form carries `contexts`; not wired (row F14a).
 - Section editing in the composer model: add, rename, remove (items move), move sections and items, add and remove known section items; `src/pathway-sections.js`; empty sections left out at build; not wired (row F14b).
+- Pathway composer view, basics: texts, exclusions, picked elements with add and remove, errors by place, read-only state, `textContent` only, jsdom test; not wired (row F15a).
