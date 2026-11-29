@@ -55,3 +55,4 @@
 - Publish mount: Build publish bundle over the shared workspace and catalogue, the EMR package file and the publish view; jsdom test; not on the page (row F29a).
 - Page mounts moved out of the page entry into `src/page-mounts.js` (composer, composition, rule builder, one shared save); no behaviour change; rebuilt `index.html` (row F29b).
 - Publish on the page: `#publish` section, mounted through `page-mounts.js`; `docs/PUBLISH-TO-MARKETPLACE.md` (files to folder, then the Marketplace pull request); README link; rebuilt `index.html`; built-page jsdom test (row F29c).
+- Source sweep test: no unsafe sink, network or storage in `src`, `createElement` and href limited to the download links, every view draws through `makeDom`, hostile-test coverage audit with an `UNCOVERED` list (row F30a).
