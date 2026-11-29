@@ -117,7 +117,7 @@ Screens follow the CCIS pattern: pure model, then view (jsdom test, not wired), 
 
 | ID | Repo | Needs | Task | Status | Date | Size | Notes |
 |----|------|-------|------|--------|------|------|-------|
-| F1 | Studio | B21, ED-4 | Scaffold: `package.json`, CI, README with banners, conventions copied from CCIS (check its `package.json` for the test runner). Chunk file: `plan-chunks/chunk-F1-studio-scaffold.md`. | TODO | | 6 small files, 1 test | Chunk written 2026-11-29, awaiting approval. |
+| F1 | Studio | B21, ED-4 | Scaffold: `package.json`, CI, README with banners, conventions copied from CCIS (check its `package.json` for the test runner). Chunk file: `plan-chunks/chunk-F1-studio-scaffold.md`. | DONE | 2026-11-29 | 6 small files, 1 test | 8-case test pass; 3 breakage checks seen. Test runner `node --test`; CI has no `npm ci` until F3 adds a lockfile. |
 | F2 | Studio | F1 | `scripts/vendor-ccis.js` pins CCIS v0.2.0 into `vendor/ccis/`; staleness test. | TODO | | 1 script, 1 test | |
 | F3 | Studio | F2 | Pure SHA-256, esbuild pipeline to one hashed inline script, strict CSP shell page with banners, `--check`. One pinned dependency (esbuild), your OK first. | TODO | | 2 modules, 1 script, 1 test | |
 | F4 | Studio | F3 | Workspace model: in-memory set of artefacts; save and load as one JSON file; no storage. | TODO | | 1 module, 1 test | |

@@ -1,0 +1,27 @@
+# Clinical Intelligence Studio (prototype)
+
+Prototype. Synthetic data only. Not for clinical use. Nothing here has had clinical review.
+
+The Studio is the planned authoring tool for the Vibe Rounds ecosystem: elements, pathways, analytics and rule packs, written as checksummed CCIS artefacts that the Marketplace, the EMR Enhancer and CCIS can use. It is not built yet: this repository holds the plan and the scaffold (phase F of the tracker). The contract it follows comes from CCIS and will be vendored with a pinned commit in row F2.
+
+## Run the tests
+
+Needs Node 22 or newer. No network, no database, no server.
+
+```
+npm test
+```
+
+## Rules the Studio follows
+
+- Static and serverless, like CCIS: one hashed inline script and a strict content security policy (ED-4).
+- Nothing is kept in the browser. Work is saved and loaded as one file.
+- Synthetic data only. No patient data in any artefact.
+
+## Where things are
+
+- [`STUDIO_TASK_TRACKER.md`](STUDIO_TASK_TRACKER.md): the master task list and the agent protocol.
+- [`plan-chunks/01-core.md`](plan-chunks/01-core.md): conventions.
+- [`DECISIONS.md`](DECISIONS.md): decisions.
+- [`docs/ECOSYSTEM-PLAN.html`](docs/ECOSYSTEM-PLAN.html): the ecosystem plan.
+- CCIS, the source of the contract: https://github.com/avi33tbtt/Vibe-Rounds---CCIS
