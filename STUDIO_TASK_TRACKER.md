@@ -113,7 +113,7 @@ Phase E unlocked 2026-11-29 ("start phase E"). E11 stays `LOCKED` (optional). Ro
 | ID | Repo | Needs | Task | Status | Date | Size | Notes |
 |----|------|-------|------|--------|------|------|-------|
 | E1 | CCIS | B21 | Static pathway compatibility `resolveStaticCompat`: the existing checks without data readiness; pure; test. | DONE | 2026-11-29 | 1 module edit, 1 test | ccis-compat.js 604 lines; 8-case test pass; 3 breakage checks seen; 2 catalogue tests fail on missing jsdom, same as baseline. ED-130. |
-| E2 | CCIS | E1, B15 | Catalogue model: filter analytics by pathway using the market `requires` lookup; test. | IN PROGRESS | 2026-11-29 | 1 module edit, 1 test | Chunk file written (under 5 KB), awaiting your approval. Wording changed: analytics `requires` is empty, so concepts come from the files (ED-131, ED-132). |
+| E2 | CCIS | E1, B15 | Catalogue model: filter analytics by pathway using the market `requires` lookup; test. | DONE | 2026-11-29 | 1 module edit, 1 test | ccis-app-catalogue.js 139 lines; 8-case test pass; 3 breakage checks seen; 34 app tests fail on missing jsdom/esbuild, same as baseline. ED-131, ED-132. |
 | E3 | CCIS | E2 | Catalogue view shows pathway filter and compatibility reasons; jsdom test, not wired. | TODO | | 1 module edit, 1 test | |
 | E4 | CCIS | E3 | Wire into the page, rebuild `index.html`. | TODO | | small edits, 1 test | |
 | E5 | CCIS | C6 | Analytics `core.vitals-documentation-completeness` (SDK, hand-calculated fixtures, validator passes, no threshold). | TODO | | 1 JSON, fixtures, 1 test | |
