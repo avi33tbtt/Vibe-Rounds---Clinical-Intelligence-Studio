@@ -16,3 +16,4 @@
 - Concept picker: the concepts of a `local` terminology package, a field's `concept` binding set or cleared on a form copy, jsdom test; not wired (row F11).
 - Wired the concept picker into the element editor: field select, concept package file input, pick sets `concept` on the form (row F11b); `src/field-concepts.js`; rebuilt `index.html`.
 - Concept ownership report: elements from the catalogue and workspace, per-concept owner and users with flags, a warning before a second owner, table view, jsdom test; not wired (row F11a).
+- Validate panel model: eight layers, diagnostics grouped by rule id, compile and checksum through the vendored CCIS, fixed sentences; pure, not wired (row F12).
