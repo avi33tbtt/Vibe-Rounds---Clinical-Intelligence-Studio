@@ -60,5 +60,6 @@
 - Composition stages: `chooseStages` keeps the stages of one picked pathway in the composed pathway; unset keeps the placeholder (row F33a, ED-189).
 - Composition extra analytics: `addExtraAnalytics` and `removeExtraAnalytics` keep references to analytics packages no source pathway lists; `composeAll` passes them to CCIS (row F33b, ED-190).
 - Composition standard: `chooseStandard` sets `0.1.0` or `0.2.0` for the composed group and pathway; unset keeps `0.1.0` (row F33d, ED-191).
+- Acceptance `dm-ckd`: the Studio composition flow rebuilds the CCIS-authored group and pathway byte for byte, checksums equal the CCIS market index (row F33c, ED-187); fixtures in `test/fixtures/ecosystem/`.
 - File-fed hostile test: hostile folder paths, tampered and odd market files, markup and bad-id workspace files through the built page, whole page checked after each step (row F31).
 - Real-browser smoke test: headless Chrome loads `index.html` over `file://`; CSP, no outside requests, real file choosers, workspace and publish downloads, one hostile file; `puppeteer-core` 25.18.1 devDependency (row F32, not yet run in Chrome).

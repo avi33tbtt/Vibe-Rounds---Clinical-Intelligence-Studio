@@ -1,0 +1,76 @@
+{
+  "note": "Prototype. Synthetic data only. Not for clinical use. Byte copies from CCIS ccis/examples/ecosystem/ (ED-187); indexEntries are the checksums from CCIS market-ecosystem/index.json.",
+  "ccisCommit": "97a9895105048d32d4a7e7c40ea52220a0cf8d7c",
+  "files": [
+    {
+      "name": "ckd.core.element.json",
+      "sha256": "59e02fdf9f911d3101014ac32eac483c24e95c45bd79a510c23a3eb9a965337b"
+    },
+    {
+      "name": "ckd.kidney-function.element.json",
+      "sha256": "ec8e4814e2cc804def79450dff01ffa4edb5084f1d69d8e209436fd53a53c94b"
+    },
+    {
+      "name": "ckd.pathway.json",
+      "sha256": "00eb315a15b7c537c88c3d58da5aa8c01cf62f84a607065efb41a2c8b734e1ae"
+    },
+    {
+      "name": "core.assessment-plan.element.json",
+      "sha256": "532edc4d73cd25f5d3d4e28fe40cdce2133b1f2acb6c9e8cfc07a7ec8333f5c6"
+    },
+    {
+      "name": "core.event-times.element.json",
+      "sha256": "8e523ec93e8c24e0d6ca478a2716ff7548cebf25590f19951e808e61bcde1e18"
+    },
+    {
+      "name": "core.examination.element.json",
+      "sha256": "34df23769fc442f57e73c5ca768335ed2a547fbe4e4822224603d240f568ed9c"
+    },
+    {
+      "name": "core.fluid-balance.element.json",
+      "sha256": "4fcc51bd42ceab4ba28e25e97104dca937c1f94696e9b0c5d18f0536cf54f166"
+    },
+    {
+      "name": "core.presentation.element.json",
+      "sha256": "11deb3e37bda82b708afcc8efb01ec4f0efbdb0946795c74e4cf1b94f2e1f9bd"
+    },
+    {
+      "name": "core.vitals.element.json",
+      "sha256": "453ff4f32c47f6ea4fc8fd1c9e4f451a2a464c63210234adb224dbf74c22a118"
+    },
+    {
+      "name": "dm-ckd.group.json",
+      "sha256": "30517de4c841e2087dc4c4dc4a14ca0c0f09efdb11f5747e9a531061964a05a6"
+    },
+    {
+      "name": "dm-ckd.paired-renal-glycaemic-documentation.analytics.json",
+      "sha256": "600a49737aab9be7ed2d2a486ca5030eaec121e96f1a5dd060917b675df9f44f"
+    },
+    {
+      "name": "dm-ckd.pathway.json",
+      "sha256": "2ba2d9df9586ca68e8c5649974be2c197daf06c3a9ef73779a2422f0b6bb93f9"
+    },
+    {
+      "name": "dm.core.element.json",
+      "sha256": "b4608707b203c63781fa813c33ac87aae586634602849c1e5216f53e62c78e70"
+    },
+    {
+      "name": "dm.glycaemic-monitoring.element.json",
+      "sha256": "cae864f222bec26c30c80661da387280efe381e8ca04762acd6ba8a609e9f3c2"
+    },
+    {
+      "name": "dm.pathway.json",
+      "sha256": "b65421dd7d47ea6687ea9b15ad918d41c904e2fa8f3ee881e76df95d1aab8717"
+    }
+  ],
+  "indexEntries": {
+    "dm-ckd": {
+      "version": "0.1.0",
+      "checksum": "sha256:14d25f6773552bc1282e045796a1ee680e1aadeab8f36b1bfba86b7a37ba0791"
+    },
+    "dm-ckd.group": {
+      "version": "0.1.0",
+      "checksum": "sha256:cea811b46fbad81fdbbbf501ee652a153ddbf374645cbec39a1f3569dd995fcd"
+    }
+  }
+}
