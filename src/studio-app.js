@@ -13,12 +13,14 @@ import { elementsFrom } from './concept-report.js';
 import { workspaceDownload, workspaceFromFileText } from './workspace-file.js';
 import { mountPathwayComposer } from './pathway-composer.js';
 import { mountComposition } from './composition-mount.js';
+import { mountRuleBuilder } from './rule-composer.js';
 
 let current = null;
 let workspace = emptyWorkspace(); // one workspace shared by the element editor and the pathway composer
 let refill = () => {};
 let refillComposer = () => {};
 let refillComposition = () => {};
+let refillRules = () => {};
 const status = document.getElementById('status');
 const say = (message) => { if (status) status.textContent = message; };
 const root = document.getElementById('catalogue');
@@ -33,6 +35,7 @@ if (!root) {
       refill();
       refillComposer();
       refillComposition();
+      refillRules();
       say(state.message);
     },
   });
@@ -147,5 +150,10 @@ const compositionRoot = document.getElementById('composition');
 if (compositionRoot) {
   const composition = mountComposition({ document, root: compositionRoot, getCatalogue: () => current, getWorkspace: () => workspace, say, onSave: saveToWorkspace });
   refillComposition = composition.refill;
+}
+const rulesRoot = document.getElementById('rules');
+if (rulesRoot) {
+  const rules = mountRuleBuilder({ document, root: rulesRoot, getCatalogue: () => current, getWorkspace: () => workspace, say, onSave: saveToWorkspace });
+  refillRules = rules.refill;
 }
 export const currentCatalogue = () => current;
