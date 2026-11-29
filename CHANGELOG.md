@@ -52,3 +52,4 @@
 - Publish bundle model: workspace artefacts through the CCIS publisher in dependency order, all or nothing; new canonical files, new index entries, sorted manifest with checksum; pure, no page (row F27).
 - EMR package bundle model: the publish bundle as `ccis-package-bundle/1`, pinned elements added from the catalogue, EMR limits applied; pure, not wired (row F27a).
 - Publish view: files of a publish bundle (`index.json`, artefact files, optional EMR package file) with per-file and all-file Blob downloads, `textContent` only, jsdom test; not wired (row F28).
+- Publish mount: Build publish bundle over the shared workspace and catalogue, the EMR package file and the publish view; jsdom test; not on the page (row F29a).
