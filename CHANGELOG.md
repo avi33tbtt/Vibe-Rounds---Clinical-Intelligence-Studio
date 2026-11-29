@@ -38,3 +38,4 @@
 - Analytics attach model: attach, detach and set required or optional on a pathway form; static compatibility report with data readiness not assessed; pathway form holds `analytics` (row F20).
 - Analytics attach view: attached packages, add control and static compatibility report, jsdom test, not wired (row F21).
 - Wired analytics attach into the pathway composer: packages from catalogue and workspace, static compatibility report after Build, rebuilt `index.html` (row F22).
+- Rule pack form model, basics: pack text, pathway scope, inputs and declared parameters through the SDK `rulePack`; data-quality only, parameters never valued; rules, tests and governance copied through; not wired (row F23).
