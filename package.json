@@ -12,6 +12,7 @@
     "build:check": "node scripts/build-app.js --check"
   },
   "devDependencies": {
-    "esbuild": "0.28.2"
+    "esbuild": "0.28.2",
+    "jsdom": "31.0.1"
   }
 }

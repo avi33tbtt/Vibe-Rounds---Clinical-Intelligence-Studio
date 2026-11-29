@@ -5,6 +5,11 @@
   "note": "Copied byte for byte. Do not edit. Regenerate with scripts/vendor-ccis.js.",
   "files": [
     {
+      "path": "ccis-app-dom.js",
+      "bytes": 1347,
+      "sha256": "4d51e27202cd5a6a9ae55e27dd2fbc4597a4f05aca64ff4ceabd511fbea374c2"
+    },
+    {
       "path": "ccis-app-market.js",
       "bytes": 4450,
       "sha256": "1cc18b7b757e18380af4147b1ff5802ec35ccf9ae51315d01759237e689b7967"

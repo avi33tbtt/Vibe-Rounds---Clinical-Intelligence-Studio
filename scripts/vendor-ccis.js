@@ -15,7 +15,7 @@ export const CCIS_REPO = 'https://github.com/avi33tbtt/Vibe-Rounds---CCIS';
 export const BANNER = 'Prototype. Synthetic data only. Not for clinical use.';
 export const FIXED_ROOTS = Object.freeze([
   'ccis-sdk.js', 'ccis-validator.js', 'ccis-compile.js', 'ccis-compose.js', 'ccis-compose-group.js',
-  'ccis-compose-pathway.js', 'ccis-market.js', 'ccis-app-market.js', 'ccis-compat.js', 'ccis-rules.js', 'ccis-rules-bind.js',
+  'ccis-compose-pathway.js', 'ccis-market.js', 'ccis-app-market.js', 'ccis-compat.js', 'ccis-rules.js', 'ccis-rules-bind.js', 'ccis-app-dom.js',
 ]);
 export const SDK_PART = /^ccis-sdk-[a-z0-9-]+\.js$/;
 export const NOT_COPIED = Object.freeze(['PIN.json', 'README.md']);

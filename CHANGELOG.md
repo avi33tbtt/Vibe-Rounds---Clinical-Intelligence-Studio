@@ -7,3 +7,4 @@
 - Pure SHA-256, esbuild 0.28.2 pipeline, strict-CSP shell page `index.html`, build test (row F3).
 - Workspace model: in-memory artefacts, saved and loaded as one checksummed file (row F4).
 - Catalogue model: a picked market folder loaded through the CCIS loader and listed by type and version; vendored `ccis-app-market.js` at the same pin (row F5).
+- Catalogue view: folder picker and grouped tables, refusal box, ticketed loads, jsdom test; vendored `ccis-app-dom.js`; jsdom 31.0.1 devDependency (row F6).

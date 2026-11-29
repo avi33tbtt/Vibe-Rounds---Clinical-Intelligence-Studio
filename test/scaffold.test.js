@@ -20,10 +20,10 @@ test('2 the test script is node --test', () => {
   assert.equal(pkg().scripts.test, 'node --test');
 });
 
-test('3 only the pinned esbuild devDependency (puppeteer-core is F32)', () => {
+test('3 only the pinned esbuild and jsdom devDependencies (puppeteer-core is F32)', () => {
   const p = pkg();
   for (const k of ['dependencies', 'optionalDependencies', 'peerDependencies']) assert.equal(p[k], undefined, k);
-  assert.deepEqual(p.devDependencies, { esbuild: '0.28.2' });
+  assert.deepEqual(p.devDependencies, { esbuild: '0.28.2', jsdom: '31.0.1' });
 });
 
 test('4 CI runs npm test on Node 22 with read-only permissions', () => {
