@@ -22,12 +22,12 @@ const VIEWS = files().filter((f) => /view|mount/.test(f) || ['pathway-composer.j
 // Module -> test files that exercise it. page-mounts only calls the mounts and builds no DOM itself.
 const TABLE = Object.fromEntries(VIEWS.filter((f) => f !== 'page-mounts.js').map((f) => {
   const m = f.replace(/\.js$/, '');
-  const own = { 'check-panel': ['wire-check'], 'field-concepts': ['wire-concepts'] }[m] ?? [m];
+  const own = { 'check-panel': ['wire-check'], 'field-concepts': ['wire-concepts', 'field-concepts'] }[m] ?? [m];
   return [m, own];
 }));
 const NAMES_HOSTILE = /hostile|markup|onerror/i;
 const covered = (tests) => tests.some((t) => existsSync(new URL(`${t}.test.js`, TESTS)) && NAMES_HOSTILE.test(readFileSync(new URL(`${t}.test.js`, TESTS), 'utf8')));
-const UNCOVERED = ['field-concepts'];
+const UNCOVERED = [];
 
 test('1 no unsafe sink in any source file', () => {
   assert.deepEqual(sweep(SINKS), []);

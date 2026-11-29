@@ -56,3 +56,4 @@
 - Page mounts moved out of the page entry into `src/page-mounts.js` (composer, composition, rule builder, one shared save); no behaviour change; rebuilt `index.html` (row F29b).
 - Publish on the page: `#publish` section, mounted through `page-mounts.js`; `docs/PUBLISH-TO-MARKETPLACE.md` (files to folder, then the Marketplace pull request); README link; rebuilt `index.html`; built-page jsdom test (row F29c).
 - Source sweep test: no unsafe sink, network or storage in `src`, `createElement` and href limited to the download links, every view draws through `makeDom`, hostile-test coverage audit with an `UNCOVERED` list (row F30a).
+- Field concepts hostile test: hostile field key, package and file text shown as text only, no-form guard, select fallback; the F30a audit list is now empty (row F30b).
