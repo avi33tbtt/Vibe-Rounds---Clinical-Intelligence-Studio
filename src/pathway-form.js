@@ -3,7 +3,7 @@
 //
 // Composition is by reference: the pathway holds element ids and pinned version (a bare version is an exact range)s, never copies of an element (rule 5).
 // `kept` and the item objects hold every member the form does not edit, copied untouched. Errors carry the SDK's fixed
-// sentence and a place in the form; they never quote a value (values are untrusted). Contexts are F14a.
+// sentence and a place in the form; they never quote a value (values are untrusted). Contexts are edited in `pathway-contexts.js` (F14a).
 import { pathway } from '../vendor/ccis/ccis-sdk-pathway.js';
 import { SDK_REFUSALS, SdkError } from '../vendor/ccis/ccis-sdk.js';
 import { STANDARD_VERSION } from '../vendor/ccis/ccis-validation-record.js';
@@ -15,6 +15,8 @@ export const PATHWAY_FORM_REFUSALS = Object.freeze([
   { code: 'P-004', sentence: 'That element is already in the pathway.' },
   { code: 'P-005', sentence: 'That is not a known section name.' },
   { code: 'P-006', sentence: 'That is not a contextual element the composer can use.' },
+  { code: 'P-007', sentence: 'That is not a known context tag.' },
+  { code: 'P-008', sentence: 'That context is already in the pathway.' },
 ]);
 export const PATHWAY_TEXT_NAMES = Object.freeze(['id', 'name', 'version', 'publisherName', 'scope', 'intendedUse']);
 export const PLACEHOLDER_STAGE = Object.freeze({ id: 'entry', label: 'Entry', kind: 'report', entry: Object.freeze(['Pathway started.']), exit: Object.freeze(['Pathway ended.']) });
@@ -34,6 +36,7 @@ export function newPathwayForm() {
     text: Object.fromEntries(PATHWAY_TEXT_NAMES.map((n) => [n, ''])),
     exclusions: [],
     elements: [],
+    contexts: [],
     sections: [],
     stages: [copy(PLACEHOLDER_STAGE)],
     kept: { root: {}, manifest: { type: 'pathway', status: 'draft', standard: { version: STANDARD_VERSION } }, publisher: {} },
@@ -50,9 +53,10 @@ export function formFromPathway(a) {
       text: { id: m.id, name: m.name, version: m.version, publisherName: m.publisher.name, scope: x.scope, intendedUse: x.intendedUse },
       exclusions: x.exclusions ?? [],
       elements: x.elements.map((r) => ({ id: r.id, range: r.range, kept: omit(r, ['type', 'id', 'range']) })),
+      contexts: x.contexts ?? [],
       sections: x.entryForm?.sections ?? [],
       stages: x.stages,
-      kept: { root: omit(x, ['manifest', 'scope', 'intendedUse', 'exclusions', 'elements', 'stages', 'entryForm']), manifest: omit(m, ['id', 'name', 'version', 'publisher']), publisher: omit(m.publisher, ['name']) },
+      kept: { root: omit(x, ['manifest', 'scope', 'intendedUse', 'exclusions', 'elements', 'stages', 'entryForm', 'contexts']), manifest: omit(m, ['id', 'name', 'version', 'publisher']), publisher: omit(m.publisher, ['name']) },
     }),
   };
 }
@@ -79,6 +83,7 @@ export function pathwayFromForm(form) {
     elements: form.elements.map((e) => ({ ...copy(e.kept), type: 'contextual-element', id: e.id, range: e.range })),
     stages: copy(form.stages),
   };
+  if (form.contexts.length > 0) spec.contexts = copy(form.contexts);
   if (form.sections.length > 0) spec.entryForm = { sections: copy(form.sections) };
   try {
     return { ok: true, artefact: pathway(spec) };
@@ -113,5 +118,7 @@ export function removeElement(form, id) {
   const c = copy(form);
   c.elements = c.elements.filter((e) => e.id !== id);
   for (const s of c.sections) s.items = s.items.filter((it) => !(it.kind === 'element' && it.element === id));
+  for (const x of c.contexts) x.elements = x.elements.filter((e) => e !== id);
+  c.contexts = c.contexts.filter((x) => x.elements.length > 0);
   return done(c);
 }
