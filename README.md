@@ -2,7 +2,17 @@
 
 Prototype. Synthetic data only. Not for clinical use. Nothing here has had clinical review.
 
-The Studio is the planned authoring tool for the Vibe Rounds ecosystem: elements, pathways, analytics and rule packs, written as checksummed CCIS artefacts that the Marketplace, the EMR Enhancer and CCIS can use. It is not built yet: this repository holds the plan and the scaffold (phase F of the tracker). The contract it follows comes from CCIS and is vendored into `vendor/ccis/` with a pinned commit (row F2).
+The Studio is an authoring tool for the Vibe Rounds ecosystem. It writes elements, pathways, analytics references and rule packs as checksummed CCIS artefacts that the Marketplace, the EMR Enhancer and CCIS can use. Everything runs in one static page with no server. The contract comes from CCIS and is vendored into `vendor/ccis/` with a pinned commit.
+
+## What it does
+
+- Open a market folder and browse its artefacts by type and version (catalogue).
+- Edit elements, pick concepts from the local vocabulary, see who owns each concept, and run the eight validation layers with checksums.
+- Compose a pathway from elements, sections and contexts; attach analytics; compose several pathways into an element group and a composed pathway, with an owner choice for each shared concept.
+- Build rule packs (`missing` and `conflicting` rules) and try them on a synthetic sample context.
+- Save and open the whole workspace as one file; build a publish bundle to download and take to a Marketplace pull request.
+
+What it does not do is in [`docs/LIMITATIONS.md`](docs/LIMITATIONS.md). Read it before relying on anything here.
 
 ## Run the tests
 
@@ -30,6 +40,7 @@ Run `npm ci` once, then `npm run build` writes `index.html` (one inline script, 
 - [`STUDIO_TASK_TRACKER.md`](STUDIO_TASK_TRACKER.md): the master task list and the agent protocol.
 - [`plan-chunks/01-core.md`](plan-chunks/01-core.md): conventions.
 - [`DECISIONS.md`](DECISIONS.md): decisions.
+- [`docs/LIMITATIONS.md`](docs/LIMITATIONS.md): what this version does not do, each line with its source.
 - [`docs/ECOSYSTEM-PLAN.html`](docs/ECOSYSTEM-PLAN.html): the ecosystem plan.
 - [`docs/PUBLISH-TO-MARKETPLACE.md`](docs/PUBLISH-TO-MARKETPLACE.md): from a publish bundle to a Marketplace pull request.
 - CCIS, the source of the contract: https://github.com/avi33tbtt/Vibe-Rounds---CCIS
