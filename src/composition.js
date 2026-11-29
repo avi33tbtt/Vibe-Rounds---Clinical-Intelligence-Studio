@@ -26,7 +26,7 @@ const done = (c) => ({ ok: true, composition: freeze(c) });
 const isPathway = (a) => isObj(a) && a.manifest?.type === 'pathway';
 
 export function newComposition() {
-  return freeze({ pathways: [], stagesFrom: null, extraAnalytics: [], choices: {}, text: { ...Object.fromEntries(COMPOSITION_TEXT_NAMES.map((n) => [n, ''])), exclusions: [], pathwayExclusions: [] } });
+  return freeze({ pathways: [], stagesFrom: null, extraAnalytics: [], standardVersion: null, choices: {}, text: { ...Object.fromEntries(COMPOSITION_TEXT_NAMES.map((n) => [n, ''])), exclusions: [], pathwayExclusions: [] } });
 }
 
 // -> [{ key, artefact }] of type `pathway`, the workspace winning over the catalogue, sorted by key.
@@ -61,6 +61,11 @@ export function pickPathway(c, key, available) {
 }
 export function removePathway(c, key) {
   return c.pathways.includes(key) ? done({ ...copy(c), pathways: c.pathways.filter((k) => k !== key), stagesFrom: c.stagesFrom === key ? null : (c.stagesFrom ?? null) }) : refuse(c, 2);
+}
+export const COMPOSITION_STANDARDS = Object.freeze(['0.1.0', '0.2.0']);
+// The standard version written into the group and pathway manifests; null keeps the vendored default (ED-191).
+export function chooseStandard(c, v) {
+  return v === null || COMPOSITION_STANDARDS.includes(v) ? done({ ...copy(c), standardVersion: v }) : refuse(c, 1);
 }
 // The pathway whose stages the composed pathway keeps (ED-189): a picked key, or null for the placeholder stage.
 export function chooseStages(c, key) {
@@ -103,7 +108,7 @@ export function compose(c, sources) {
   if (picked.length < 2) return freeze({ ok: false, code: COMPOSITION_REFUSALS[0].code, sentence: COMPOSITION_REFUSALS[0].sentence });
   const t = c.text;
   const r = composeGroup({
-    manifest: { id: t.id, name: t.name, version: t.version, publisher: { name: t.publisherName }, standardVersion: STANDARD_VERSION },
+    manifest: { id: t.id, name: t.name, version: t.version, publisher: { name: t.publisherName }, standardVersion: c.standardVersion ?? STANDARD_VERSION },
     intent: { purpose: t.purpose, setting: t.setting, population: t.population, exclusions: [...t.exclusions], rationale: t.rationale },
     provenance: { origin: t.origin, basis: t.basis },
     pathways: picked,
@@ -125,7 +130,7 @@ export function composeAll(c, sources) {
     stages = copy(src.stages);
   }
   const r = composePathway({
-    manifest: { id: t.pathwayId, name: t.pathwayName, version: t.pathwayVersion, publisher: { name: t.publisherName }, standardVersion: STANDARD_VERSION },
+    manifest: { id: t.pathwayId, name: t.pathwayName, version: t.pathwayVersion, publisher: { name: t.publisherName }, standardVersion: c.standardVersion ?? STANDARD_VERSION },
     group: copy(group.group),
     pathways: pickedFrom(c, sources),
     elements: copy(elementsFrom(sources)),
