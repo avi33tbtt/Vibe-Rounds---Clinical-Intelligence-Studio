@@ -111,47 +111,49 @@ Phase E unlocked 2026-11-29 ("start phase E"). E11 stays `LOCKED` (optional). Ro
 
 ## PHASE F: Clinical Intelligence Studio (this repo)
 
+Phase F unlocked 2026-11-29 ("start phase F"). F34 stays `LOCKED` (optional). F1 is first; F3 needs your OK for the `esbuild` pin and F32 for `puppeteer-core`. ED-4 (static, serverless, hashed script, strict CSP) is taken as accepted.
+
 Screens follow the CCIS pattern: pure model, then view (jsdom test, not wired), then wiring. Nothing is stored in the browser; work is saved and loaded as one file.
 
 | ID | Repo | Needs | Task | Status | Date | Size | Notes |
 |----|------|-------|------|--------|------|------|-------|
-| F1 | Studio | B21, ED-4 | Scaffold: `package.json`, CI, README with banners, conventions copied from CCIS (check its `package.json` for the test runner). | LOCKED | | small files | |
-| F2 | Studio | F1 | `scripts/vendor-ccis.js` pins CCIS v0.2.0 into `vendor/ccis/`; staleness test. | LOCKED | | 1 script, 1 test | |
-| F3 | Studio | F2 | Pure SHA-256, esbuild pipeline to one hashed inline script, strict CSP shell page with banners, `--check`. One pinned dependency (esbuild), your OK first. | LOCKED | | 2 modules, 1 script, 1 test | |
-| F4 | Studio | F3 | Workspace model: in-memory set of artefacts; save and load as one JSON file; no storage. | LOCKED | | 1 module, 1 test | |
-| F5 | Studio | F4 | Catalogue model: load a market folder through the CCIS loader, list artefacts by type and version. | LOCKED | | 1 module, 1 test | |
-| F6 | Studio | F5 | Catalogue view and file input; jsdom test, not wired. | LOCKED | | 1 module, 1 test | |
-| F7 | Studio | F6 | Wire the catalogue; rebuild the page. | LOCKED | | small edits, 1 test | |
-| F8 | Studio | F7 | Element editor model: form state to SDK `element()` and back; test. | LOCKED | | 1 module, 1 test | |
-| F9 | Studio | F8 | Element editor view; jsdom test, not wired. | LOCKED | | 1 module, 1 test | |
-| F10 | Studio | F9 | Wire the element editor; rebuild. | LOCKED | | small edits, 1 test | |
-| F11 | Studio | F10, C4 | Concept picker from the `local` bindings (model and view together); jsdom test. | LOCKED | | 1 module, 1 test | |
-| F11a | Studio | F11, B2a | Concept ownership report: per concept its owner element and users; duplicate owners and the same concept under different keys flagged; creating an element warns before a second owner is made; jsdom test. | LOCKED | | 1 module, 1 test | |
-| F12 | Studio | F10 | Validate panel model: eight layers, compile, checksum; diagnostics by rule id. | LOCKED | | 1 module, 1 test | |
-| F13 | Studio | F12, F11a | Validate panel view and wiring, plus the concept ownership report (F11a); rebuild. | LOCKED | | 1 module, small edits, 1 test | |
-| F14 | Studio | F13 | Pathway composer model: pick elements and `section` items, order, set contexts, build the pathway through the SDK. | LOCKED | | 1 module, 1 test | |
-| F15 | Studio | F14 | Pathway composer view; jsdom test, not wired. | LOCKED | | 1 module, 1 test | |
-| F16 | Studio | F15 | Wire the composer; rebuild. | LOCKED | | small edits, 1 test | |
-| F17 | Studio | F16, B8, B8a | Composition model: conflict report, owner choice per shared concept, composed result through `ccis-compose.js`. | LOCKED | | 1 module, 1 test | |
-| F18 | Studio | F17 | Composition view; jsdom test, not wired. | LOCKED | | 1 module, 1 test | |
-| F19 | Studio | F18 | Wire composition; rebuild. | LOCKED | | small edits, 1 test | |
-| F20 | Studio | F16, E1 | Analytics attach model: static compatibility of a chosen analytics package with the pathway; required or optional. | LOCKED | | 1 module, 1 test | |
-| F21 | Studio | F20 | Analytics attach view; jsdom test, not wired. | LOCKED | | 1 module, 1 test | |
-| F22 | Studio | F21 | Wire analytics attach; rebuild. | LOCKED | | small edits, 1 test | |
-| F23 | Studio | F16, B17, ED-6 | Rule builder model: a restricted form (inputs, missing, stale, conflicting, interval checks, parameters) to a rule pack through the SDK. | LOCKED | | 1 module, 1 test | |
-| F24 | Studio | F23 | Rule builder view; jsdom test, not wired. | LOCKED | | 1 module, 1 test | |
-| F25 | Studio | F24, B14 | Rule tester: run the rule on a synthetic sample context, show the trace and the prompts. | LOCKED | | 1 module, 1 test | |
-| F26 | Studio | F25 | Wire the rule builder and tester; rebuild. | LOCKED | | small edits, 1 test | |
-| F27 | Studio | F13, F19 | Publish bundle model: artefacts, market index fragment and checksum manifest; no clock; pure. | LOCKED | | 1 module, 1 test | |
-| F28 | Studio | F27 | Publish view with a real Blob download; jsdom test. | LOCKED | | 1 module, 1 test | |
-| F29 | Studio | F28 | Wire publish; document the pull request step; rebuild. | LOCKED | | small edits, docs, 1 test | |
-| F30 | Studio | F29 | Hostile-string sweep over every model-fed view. | LOCKED | | 1 test | |
-| F31 | Studio | F30 | Hostile-string sweep over the file-fed views (catalogue, workspace load). | LOCKED | | 1 test | |
-| F32 | Studio | F31 | One real-Chrome smoke test. Adds `puppeteer-core`, pinned as in CCIS; your OK first. | LOCKED | | 1 test, 1 dependency | |
-| F33 | Studio | F32, C16 | Acceptance: build `dm-ckd` in the Studio flow (jsdom) and compare bytes and checksums with the CCIS-authored content from phase C. | LOCKED | | 1 test | |
+| F1 | Studio | B21, ED-4 | Scaffold: `package.json`, CI, README with banners, conventions copied from CCIS (check its `package.json` for the test runner). | TODO | | small files | |
+| F2 | Studio | F1 | `scripts/vendor-ccis.js` pins CCIS v0.2.0 into `vendor/ccis/`; staleness test. | TODO | | 1 script, 1 test | |
+| F3 | Studio | F2 | Pure SHA-256, esbuild pipeline to one hashed inline script, strict CSP shell page with banners, `--check`. One pinned dependency (esbuild), your OK first. | TODO | | 2 modules, 1 script, 1 test | |
+| F4 | Studio | F3 | Workspace model: in-memory set of artefacts; save and load as one JSON file; no storage. | TODO | | 1 module, 1 test | |
+| F5 | Studio | F4 | Catalogue model: load a market folder through the CCIS loader, list artefacts by type and version. | TODO | | 1 module, 1 test | |
+| F6 | Studio | F5 | Catalogue view and file input; jsdom test, not wired. | TODO | | 1 module, 1 test | |
+| F7 | Studio | F6 | Wire the catalogue; rebuild the page. | TODO | | small edits, 1 test | |
+| F8 | Studio | F7 | Element editor model: form state to SDK `element()` and back; test. | TODO | | 1 module, 1 test | |
+| F9 | Studio | F8 | Element editor view; jsdom test, not wired. | TODO | | 1 module, 1 test | |
+| F10 | Studio | F9 | Wire the element editor; rebuild. | TODO | | small edits, 1 test | |
+| F11 | Studio | F10, C4 | Concept picker from the `local` bindings (model and view together); jsdom test. | TODO | | 1 module, 1 test | |
+| F11a | Studio | F11, B2a | Concept ownership report: per concept its owner element and users; duplicate owners and the same concept under different keys flagged; creating an element warns before a second owner is made; jsdom test. | TODO | | 1 module, 1 test | |
+| F12 | Studio | F10 | Validate panel model: eight layers, compile, checksum; diagnostics by rule id. | TODO | | 1 module, 1 test | |
+| F13 | Studio | F12, F11a | Validate panel view and wiring, plus the concept ownership report (F11a); rebuild. | TODO | | 1 module, small edits, 1 test | |
+| F14 | Studio | F13 | Pathway composer model: pick elements and `section` items, order, set contexts, build the pathway through the SDK. | TODO | | 1 module, 1 test | |
+| F15 | Studio | F14 | Pathway composer view; jsdom test, not wired. | TODO | | 1 module, 1 test | |
+| F16 | Studio | F15 | Wire the composer; rebuild. | TODO | | small edits, 1 test | |
+| F17 | Studio | F16, B8, B8a | Composition model: conflict report, owner choice per shared concept, composed result through `ccis-compose.js`. | TODO | | 1 module, 1 test | |
+| F18 | Studio | F17 | Composition view; jsdom test, not wired. | TODO | | 1 module, 1 test | |
+| F19 | Studio | F18 | Wire composition; rebuild. | TODO | | small edits, 1 test | |
+| F20 | Studio | F16, E1 | Analytics attach model: static compatibility of a chosen analytics package with the pathway; required or optional. | TODO | | 1 module, 1 test | |
+| F21 | Studio | F20 | Analytics attach view; jsdom test, not wired. | TODO | | 1 module, 1 test | |
+| F22 | Studio | F21 | Wire analytics attach; rebuild. | TODO | | small edits, 1 test | |
+| F23 | Studio | F16, B17, ED-6 | Rule builder model: a restricted form (inputs, missing, stale, conflicting, interval checks, parameters) to a rule pack through the SDK. | TODO | | 1 module, 1 test | |
+| F24 | Studio | F23 | Rule builder view; jsdom test, not wired. | TODO | | 1 module, 1 test | |
+| F25 | Studio | F24, B14 | Rule tester: run the rule on a synthetic sample context, show the trace and the prompts. | TODO | | 1 module, 1 test | |
+| F26 | Studio | F25 | Wire the rule builder and tester; rebuild. | TODO | | small edits, 1 test | |
+| F27 | Studio | F13, F19 | Publish bundle model: artefacts, market index fragment and checksum manifest; no clock; pure. | TODO | | 1 module, 1 test | |
+| F28 | Studio | F27 | Publish view with a real Blob download; jsdom test. | TODO | | 1 module, 1 test | |
+| F29 | Studio | F28 | Wire publish; document the pull request step; rebuild. | TODO | | small edits, docs, 1 test | |
+| F30 | Studio | F29 | Hostile-string sweep over every model-fed view. | TODO | | 1 test | |
+| F31 | Studio | F30 | Hostile-string sweep over the file-fed views (catalogue, workspace load). | TODO | | 1 test | |
+| F32 | Studio | F31 | One real-Chrome smoke test. Adds `puppeteer-core`, pinned as in CCIS; your OK first. | TODO | | 1 test, 1 dependency | |
+| F33 | Studio | F32, C16 | Acceptance: build `dm-ckd` in the Studio flow (jsdom) and compare bytes and checksums with the CCIS-authored content from phase C. | TODO | | 1 test | |
 | F34 | Studio | F26 | Optional: AI-assisted drafting through the CCIS draft gate. Needs CCIS 4.3b rows DONE. Unlock only if you say so. | LOCKED | | split when reached | |
-| F35 | Studio | F33 | `docs/LIMITATIONS.md` (sourced lines) and README for 0.1.0. | LOCKED | | docs | |
-| F36 | Studio (YOU) | F35 | Run the full `npm test`, then `git tag v0.1.0` and push. | LOCKED | | none | |
+| F35 | Studio | F33 | `docs/LIMITATIONS.md` (sourced lines) and README for 0.1.0. | TODO | | docs | |
+| F36 | Studio (YOU) | F35 | Run the full `npm test`, then `git tag v0.1.0` and push. | TODO | | none | |
 
 ## PHASE G: Integration and hardening
 
