@@ -141,14 +141,17 @@ Screens follow the CCIS pattern: pure model, then view (jsdom test, not wired), 
 | F15a | Studio | F14a, F14b | Composer view, basics: texts, exclusions, picked elements, add and remove, errors, read-only state; jsdom test, not wired. Chunk file: `plan-chunks/chunk-F15a-pathway-view-basics.md`. | DONE | 2026-11-29 | 1 module (86 lines), 1 test | 8-case test pass; 3 breakage checks seen; 168 tests pass (1 skipped); build:check ok. Add select takes `available` from F16. Not wired: index.html unchanged. |
 | F15b | Studio | F15a | Composer view, sections: sections and items, rename, move, add section item, remove; jsdom test, not wired. Chunk file: `plan-chunks/chunk-F15b-pathway-view-sections.md`. | DONE | 2026-11-29 | 1 module (101 lines), 1 test | 8-case test pass; 3 breakage checks seen; 176 tests pass (1 skipped); build:check ok. Chunk file was missing from the repo; added in this zip. Not wired: F16. |
 | F15c | Studio | F15b | Composer view, contexts: contexts, element membership, agreement report, Propose button; jsdom test, not wired. Chunk file: `plan-chunks/chunk-F15c-pathway-view-contexts.md`. | DONE | 2026-11-29 | 1 module (107 lines), 1 test | 8-case test pass; 3 breakage checks seen; 184 tests pass (1 skipped); build:check ok. F16 passes `report` (contextReport rows). Not wired: index.html unchanged. |
-| F16 | Studio | F15c | Wire the composer; rebuild. | TODO | | small edits, 1 test | |
-| F17 | Studio | F16, B8, B8a | Composition model: conflict report, owner choice per shared concept, composed result through `ccis-compose.js`. | TODO | | 1 module, 1 test | |
+| F16 | Studio | F16a, F16b, F16c | Wire the composer, in three parts (it was over the size guard). | SPLIT | 2026-11-29 | | Split into F16a, F16b, F16c. Done when all three are DONE. |
+| F16a | Studio | F15c | Pathway edit state: view events to the F14 model functions (redraw flag), latest element per id, available list, open a pathway from the catalogue; pure test. Chunk file: `plan-chunks/chunk-F16a-pathway-state.md`. | IN PROGRESS | 2026-11-29 | 1 module, 1 test | Chunk file written, awaiting your approval; next "do next" builds it. Split from F16. |
+| F16b | Studio | F16a | Composer mount: the three views, New, Open from the catalogue, Build, Check, Save to workspace; jsdom test, not on the page. Chunk file first. | TODO | | 1 module, 1 test | Split from F16. |
+| F16c | Studio | F16b | Put the composer on the page (template section, `studio-app.js` edit); rebuild; built-page test. Chunk file first. | TODO | | small edits, 1 test | Split from F16. |
+| F17 | Studio | F16c, B8, B8a | Composition model: conflict report, owner choice per shared concept, composed result through `ccis-compose.js`. | TODO | | 1 module, 1 test | |
 | F18 | Studio | F17 | Composition view; jsdom test, not wired. | TODO | | 1 module, 1 test | |
 | F19 | Studio | F18 | Wire composition; rebuild. | TODO | | small edits, 1 test | |
-| F20 | Studio | F16, E1 | Analytics attach model: static compatibility of a chosen analytics package with the pathway; required or optional. | TODO | | 1 module, 1 test | |
+| F20 | Studio | F16c, E1 | Analytics attach model: static compatibility of a chosen analytics package with the pathway; required or optional. | TODO | | 1 module, 1 test | |
 | F21 | Studio | F20 | Analytics attach view; jsdom test, not wired. | TODO | | 1 module, 1 test | |
 | F22 | Studio | F21 | Wire analytics attach; rebuild. | TODO | | small edits, 1 test | |
-| F23 | Studio | F16, B17, ED-6 | Rule builder model: a restricted form (inputs, missing, stale, conflicting, interval checks, parameters) to a rule pack through the SDK. | TODO | | 1 module, 1 test | |
+| F23 | Studio | F16c, B17, ED-6 | Rule builder model: a restricted form (inputs, missing, stale, conflicting, interval checks, parameters) to a rule pack through the SDK. | TODO | | 1 module, 1 test | |
 | F24 | Studio | F23 | Rule builder view; jsdom test, not wired. | TODO | | 1 module, 1 test | |
 | F25 | Studio | F24, B14 | Rule tester: run the rule on a synthetic sample context, show the trace and the prompts. | TODO | | 1 module, 1 test | |
 | F26 | Studio | F25 | Wire the rule builder and tester; rebuild. | TODO | | small edits, 1 test | |
