@@ -26,7 +26,7 @@ const done = (c) => ({ ok: true, composition: freeze(c) });
 const isPathway = (a) => isObj(a) && a.manifest?.type === 'pathway';
 
 export function newComposition() {
-  return freeze({ pathways: [], stagesFrom: null, choices: {}, text: { ...Object.fromEntries(COMPOSITION_TEXT_NAMES.map((n) => [n, ''])), exclusions: [], pathwayExclusions: [] } });
+  return freeze({ pathways: [], stagesFrom: null, extraAnalytics: [], choices: {}, text: { ...Object.fromEntries(COMPOSITION_TEXT_NAMES.map((n) => [n, ''])), exclusions: [], pathwayExclusions: [] } });
 }
 
 // -> [{ key, artefact }] of type `pathway`, the workspace winning over the catalogue, sorted by key.
@@ -78,6 +78,21 @@ export function clearChoice(c, concept) {
   return done({ ...copy(c), choices });
 }
 
+// Extra analytics are held as references only (ED-190): the body is never copied.
+export function addExtraAnalytics(c, doc, requirement = 'optional', range) {
+  const m = doc?.manifest;
+  const text = (x) => typeof x === 'string' && x !== '';
+  const have = c.extraAnalytics ?? [];
+  const r = range === undefined ? m?.version : range;
+  if (m?.type !== 'analytics-package' || !text(m.id) || !text(m.version) || !['optional', 'required'].includes(requirement) || !text(r) || have.some((x) => x.ref.id === m.id)) return refuse(c, 1);
+  const extraAnalytics = [...copy(have), { ref: { id: m.id, range: r }, requirement, version: m.version }].sort((a, b) => (a.ref.id < b.ref.id ? -1 : 1));
+  return done({ ...copy(c), extraAnalytics });
+}
+export function removeExtraAnalytics(c, id) {
+  const have = c.extraAnalytics ?? [];
+  return have.some((x) => x.ref.id === id) ? done({ ...copy(c), extraAnalytics: copy(have.filter((x) => x.ref.id !== id)) }) : refuse(c, 1);
+}
+
 // -> CCIS result, deep-frozen: { ok, report, blockers } or { ok, ready, group, bytes, revisions, notes }; or a C-001 refusal.
 const pickedFrom = (c, sources) => {
   const have = new Map(pathwaysFrom(sources).map((p) => [p.key, p.artefact]));
@@ -118,6 +133,7 @@ export function composeAll(c, sources) {
     intendedUse: t.intendedUse,
     exclusions: [...t.pathwayExclusions],
     stages,
+    extraAnalytics: (c.extraAnalytics ?? []).map((x) => ({ ref: { id: x.ref.id, range: x.ref.range, type: 'analytics-package' }, requirement: x.requirement, version: x.version })),
   });
   return freeze({ group: copy(group), pathway: copy(r) });
 }
