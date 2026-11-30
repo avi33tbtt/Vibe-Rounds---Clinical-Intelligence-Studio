@@ -41,6 +41,16 @@ node scripts/stack.js stop      # stop the database (data is kept)
 
 `setup` creates the EMR `.env` with random demo secrets if there is none, and never edits one that exists. It prints the addresses and the demo user names; the password is the `SEED_PASSWORD` line in that `.env` (never printed). Options: `--root`, `--emr`, `--ccis`, `--marketplace`, `--bundle <file>`, `--no-start`, `--reinstall`. Task U1.1 in [`INTEGRATION_UX_PLAN.md`](INTEGRATION_UX_PLAN.md).
 
+## Prove the whole path in one command
+
+With the EMR running (`node scripts/stack.js setup` or `start`):
+
+```
+node scripts/e2e.js
+```
+
+It builds the Studio files from code, merges them into a scratch market with the Marketplace script, imports the package into the EMR through the real import and review routes, records a synthetic case, exports the real envelope, runs the real CCIS command line, imports the run record back, and checks 15 of 15 results against the hand-calculated file. It prints one `ok` line per step, stops at the first failure with a plain sentence, and is safe to run again. Options: `--root`, `--emr`, `--ccis`, `--marketplace`, `--base <EMR url>`, `--out <folder>`. The files it writes (including [`E14-COMPARISON.md`](docs/E14-COMPARISON.md) for that run) go to the `--out` folder. Task U1.3 in [`INTEGRATION_UX_PLAN.md`](INTEGRATION_UX_PLAN.md).
+
 ## Rules the Studio follows
 
 - Static and serverless, like CCIS: one hashed inline script and a strict content security policy (ED-4).

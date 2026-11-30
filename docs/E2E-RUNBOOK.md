@@ -2,10 +2,17 @@
 
 **Prototype. Synthetic data only. Not for clinical use.**
 
-Row G1. One path, native files only: no FHIR anywhere on it (ED-20). Every step names the file that moves. Nothing here was run end to end in one go: G2 (Studio bundle through the CCIS command line) and G3 (EMR half) turn it into scripts and tests. Where a step is not proven, it says so.
+Row G1. One path, native files only: no FHIR anywhere on it (ED-20). Every step names the file that moves. G2 (Studio bundle through the CCIS command line) and G3 (EMR half) turned it into scripts and tests, and since task U1.3 `node scripts/e2e.js` runs steps 1 to 7 in one go on a running stack (see "Scripted run"). Where a step is not proven, it says so.
 
 ## The path in one line
 Studio bundle (market files + package bundle) -> Marketplace pull request -> EMR imports the package bundle -> a clinician records a case -> EMR exports the context envelope -> CCIS runs the pathway on it -> CCIS writes a run record -> EMR imports the run record.
+
+## Scripted run (task U1.3)
+With the EMR running (`node scripts/stack.js setup`, or `start` the next time), from the Studio repo:
+```
+node scripts/e2e.js
+```
+Ten steps, one `ok` line each: `check`, `build` (Studio files from code), `market` (Marketplace `merge-market --from-file` into a scratch market, then the Marketplace check), `import` (real EMR import and review routes), `case`, `export` (real envelope), `run` (real CCIS command line), `record` (run record back into the EMR), `compare` (15 of 15 results), `e14` (real export against the hand-written envelope, written to `E14-COMPARISON.md`). It stops at the first failure and says what to do. It is safe to run again. The two Marketplace steps in step 2 below are done on a scratch folder, not by a pull request, so no git comparison (`--base`) is made there.
 
 ## What you need
 - Node 22 or newer (Studio, CCIS, Marketplace); Node 20 or newer and Docker for PostgreSQL (EMR).
@@ -39,7 +46,7 @@ Not proven here: the demo case from `npm run demo:seed` uses built-in demo sets,
 ## 5. EMR to CCIS: export the envelope
 `GET /api/cases/<id>/context` (permission `context:read`; the export is audited and logged). `npm run demo:run` does this through the demo bridge, which maps demo ids; for the ecosystem pathways write the response bytes to a file unchanged.
 Check: the file's SHA-256 equals the hash in the EMR `context_exports` log.
-Open gap (G3): the E14 acceptance envelope was written by hand, not exported. Compare it with a real export.
+Gap G3 (the E14 acceptance envelope was written by hand) is closed by the comparison in `docs/E14-COMPARISON.md`: a real export agrees with it on every observation and differs only in members that are expected to differ.
 
 ## 6. CCIS: run the pathway
 In the CCIS repo, with the Marketplace (or `market-ecosystem/`) as the market folder and an explicit time (nothing reads the clock):
@@ -68,7 +75,7 @@ Check: `GET /api/cases/<id>/ccis-runs` lists it.
 | Same id and version, different bytes | refused everywhere by design (M-006); fix = new version | 2, 3 |
 
 ## What this runbook does not prove
-- It was not run as one script (G2, G3).
+- The one-script run (U1.3) was proven in a sandbox with PostgreSQL 16 installed directly, not with Docker and not on a clean machine. Run `node scripts/e2e.js` on yours and report any failing step.
 - A green check proves bytes, checksums and validation. A signed release proves that a trusted key approved those index bytes, not that the content is right. Nothing is clinically reviewed (ED-2, G8).
 - Analytics results are documentation and data-quality checks. They are not clinical advice.
 - Prompts and run records are only as good as the synthetic data entered.
