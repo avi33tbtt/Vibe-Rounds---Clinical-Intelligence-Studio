@@ -1,7 +1,7 @@
-Studio changes for task U1.5a (plan bookkeeping only), 2026-12-01
+Studio changes for task U1.5b (plan bookkeeping only), 2026-12-01
 Paths are relative to the Studio repo root.
 
-changed  INTEGRATION_UX_PLAN.md   (U1.5 split into U1.5a done and U1.5b open; progress log row)
+changed  INTEGRATION_UX_PLAN.md   (U1.5b ticked, U1.5c added, progress log row)
 changed  CHANGES.txt
 
 Deleted: none.
