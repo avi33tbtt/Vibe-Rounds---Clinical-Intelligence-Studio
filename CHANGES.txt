@@ -1,6 +1,6 @@
-Studio changes for U0.1, U0.2, U0.3 ticks, 2026-12-01
+Studio changes, 2026-12-01 (U0.5 ticked, U0.6 findings)
 Paths are relative to the Studio repo root.
 
-changed  INTEGRATION_UX_PLAN.md   (cumulative: includes the U0.4 and U0.5 edits from the earlier zips; apply this one over them)
+changed  INTEGRATION_UX_PLAN.md   (cumulative: replaces the one from earlier zips)
 
 deleted  (none)
