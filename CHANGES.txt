@@ -1,6 +1,11 @@
-Studio changes, 2026-12-01 (U1.1)
-new      scripts/stack.js
-new      test/stack.test.js
-changed  README.md
+Studio changes, 2026-12-01 (U1.2; U0.6 and U1.1 ticked)
+new      src/publish-share.js
+new      test/publish-share.test.js
+changed  src/publish-view.js
+changed  scripts/run-bundle.js
+changed  test/publish-view.test.js
+changed  test/wire-publish.test.js
+changed  docs/PUBLISH-TO-MARKETPLACE.md
+changed  index.html   (generated: npm run build)
 changed  INTEGRATION_UX_PLAN.md   (cumulative)
 deleted  (none)

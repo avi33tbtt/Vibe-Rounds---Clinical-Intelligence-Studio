@@ -12,6 +12,7 @@ import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
 import { indexText } from '../vendor/ccis/ccis-market.js';
+import { SHARE_FILE_NAME, parseShare } from '../src/publish-share.js';
 
 export const PACKAGE_FILE = 'ccis-package-bundle.json';
 const ARTEFACT = /^artefacts__([a-z0-9][a-z0-9.-]*)__([0-9][0-9A-Za-z.+-]*)\.json$/;
@@ -23,8 +24,12 @@ export function unpackDownloads(files) {
   for (const [name, text] of Object.entries(files)) {
     if (name === PACKAGE_FILE) continue; // EMR only
     const m = ARTEFACT.exec(name);
-    if (name === 'index.json') out[name] = text;
-    else if (m) out[`artefacts/${m[1]}/${m[2]}.json`] = text;
+    if (name === SHARE_FILE_NAME) {   // U1.2: the one-file download holds the whole folder
+      const s = parseShare(text);
+      if (!s.ok) throw new Error(`G2-SHARE ${s.id}`);
+      for (const [p, t] of Object.entries(s.files)) { if (p in out && out[p] !== t) throw new Error(`G2-DIFF ${p}`); out[p] = t; }
+    } else if (name === 'index.json') { if ('index.json' in out && out[name] !== text) throw new Error('G2-DIFF index.json'); out[name] = text; }
+    else if (m) { const p = `artefacts/${m[1]}/${m[2]}.json`; if (p in out && out[p] !== text) throw new Error(`G2-DIFF ${p}`); out[p] = text; }
     else throw new Error(`G2-NAME ${name}`);
   }
   return out;

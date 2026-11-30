@@ -155,7 +155,8 @@ test('7 hostile strings from a loaded catalogue create no node and no storage or
 test('8 the doc starts with the banner and names the merge command, the __ rule and that the package file is EMR only', () => {
   const doc = readFileSync(new URL('../docs/PUBLISH-TO-MARKETPLACE.md', import.meta.url), 'utf8');
   assert.match(doc.split('\n').slice(0, 5).join('\n'), /Prototype\. Synthetic data only\. Not for clinical use\./);
-  assert.ok(doc.includes('merge-market.js --ccis <ccis-dir> --from <folder>'));
+  assert.ok(doc.includes('merge-market.js --ccis <ccis-dir> --from-file <studio-market-files.json>'));   // U1.2: the one-file route
+  assert.ok(doc.includes('--from <folder>'));   // the older separate-files route
   assert.ok(doc.includes('`__`') && doc.includes('artefacts/<id>/<version>.json'));
   assert.match(doc, /ccis-package-bundle\.json` is for the EMR import only/);
 });

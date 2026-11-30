@@ -7,10 +7,21 @@ The Studio builds the files. It does not publish anything. A pull request on the
 ## 1. Build and download
 1. Save the artefacts you want to publish to the workspace (element editor, pathway composer, composition, rule builder).
 2. In the Publish bundle section press **Build publish bundle**. Read the sentence and the file table. If an artefact was refused, nothing is built: fix it and build again.
-3. Press **Download** for each file, or **Download all**. The files are a snapshot of the moment you pressed Build. After any change, build again.
+3. Press **Download one file for the Marketplace**. You get `studio-market-files.json`: the index and every artefact file, with their paths, in one file. The file is a snapshot of the moment you pressed Build. After any change, build again.
+4. The EMR file `ccis-package-bundle.json` has its own **Download** button in the table (EMR only, see below).
 
-## 2. Put the files in a folder
-A browser cannot download a folder, so each file name holds its path with `/` written as `__`. Make an empty folder and put the files back like this:
+## 2. Merge, check, pull request (two commands)
+In a branch of the Marketplace repo:
+
+```
+node scripts/merge-market.js --ccis <ccis-dir> --from-file <studio-market-files.json>
+node scripts/check-market.js --ccis <ccis-dir> --base origin/main
+```
+
+No renaming and no folder to make. The merge adds only new files, refuses a repeat of an id and version, and refuses a file that is not a `studio-market-files/1` file (rule id only, never file text). Then open a pull request: a reviewer who is not the author reads it, and the repo owner merges. Do not write artefact files or index entries by hand.
+
+### The older route (separate files)
+**Download all as separate files** still works. A browser cannot download a folder, so each name holds its path with `/` written as `__`. Put the files back like this and use `--from <folder>` instead of `--from-file`:
 
 | Downloaded file | Place it as |
 |---|---|
@@ -23,10 +34,7 @@ Split on `__`. This is safe: an artefact id is lower case letters, digits, hyphe
 
 The EMR file also needs the CCIS terminology package (`ccis/examples/ecosystem/ecosystem.local-terms.terminology-package.json` in the CCIS repo). Choose it with the file input on the publish screen before you click Build; without it the EMR lists blockers for code fields. It goes only into `ccis-package-bundle.json`: it is not published to the Marketplace (CCIS C15a stays locked).
 
-## 3. Merge, check, pull request
-Follow the Marketplace `docs/PUBLISHING.md` from its step 2: `node scripts/merge-market.js --ccis <ccis-dir> --from <folder>`, then `node scripts/check-market.js --ccis <ccis-dir> --base origin/main`, then open a pull request. A reviewer who is not the author reads it, and the repo owner merges. Do not write artefact files or index entries by hand.
-
-## 4. Release and sign (owner only)
+## 3. Release and sign (owner only)
 Pull requests are not signed: contributors have no key, and any index change makes an old signature stale. A release is signed by the key holder, offline (ED-205 to ED-207):
 1. Pull the merged Marketplace `main`.
 2. From a CCIS checkout: `node ccis-sign-cli.js sign --market <marketplace-dir> --key <private.pem> --at <UTC time, for example 2026-11-30T06:00:00Z>`. The key is kept outside every git work tree; the command refuses a key inside one.

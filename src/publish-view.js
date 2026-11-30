@@ -6,7 +6,10 @@ import { makeDom } from '../vendor/ccis/ccis-app-dom.js';
 import { indexText } from '../vendor/ccis/ccis-market.js';
 import { checksumOf } from '../vendor/ccis/ccis-compile.js';
 import { BUNDLE_SENTENCES } from './publish-bundle.js';
+import { shareFile } from './publish-share.js';
 
+export const SHARE_BUTTON = 'Download one file for the Marketplace';
+export const ALL_BUTTON = 'Download all as separate files';
 export const EMPTY_PUBLISH = 'Nothing has been built yet. Build a publish bundle first.';
 export const PACKAGE_FILE_NAME = 'ccis-package-bundle.json';
 const HEAD = ['File', 'Kind', 'Characters', 'Checksum'];
@@ -68,8 +71,11 @@ export function renderPublishView(document, { result = null, packageResult = nul
     table.tBodies[0].append(tr);
   }
   root.append(table);
-  const all = el('button', 'Download all');
+  const share = shareFile(result);
+  const one = el('button', SHARE_BUTTON);
+  one.addEventListener('click', () => download(share));
+  const all = el('button', ALL_BUTTON);
   all.addEventListener('click', () => { for (const f of files) download(f); });
-  root.append(all, el('p', BUNDLE_SENTENCES.published));
+  root.append(one, all, el('p', BUNDLE_SENTENCES.published));
   return root;
 }

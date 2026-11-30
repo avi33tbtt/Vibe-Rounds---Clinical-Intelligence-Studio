@@ -69,7 +69,7 @@ test('6 Download sends that file; Download all sends every file once, in order',
   const got = [];
   const n = renderPublishView(doc(), { result: b, download: (f) => got.push(f.name) });
   const bs = buttons(n);
-  assert.equal(bs.length, 4);
+  assert.equal(bs.length, 5);   // three file rows, the one-file button, Download all
   bs[1].click();
   assert.deepEqual(got, [publishFiles(b)[1].name]);
   got.length = 0;
