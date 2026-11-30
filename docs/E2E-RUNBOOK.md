@@ -21,6 +21,7 @@ Check: the file table lists the checksums. The files are a snapshot of the click
 ## 2. Studio to Marketplace
 Follow `docs/PUBLISH-TO-MARKETPLACE.md`: put the files back in a folder (`__` becomes `/`), then in the Marketplace repo run `node scripts/merge-market.js --ccis <ccis-dir> --from <folder>` and `node scripts/check-market.js --ccis <ccis-dir> --base origin/main`, and open a pull request. A reviewer who is not the author reads it; the owner merges.
 Do not send `ccis-package-bundle.json` to the Marketplace: it is for the EMR only.
+A release is signed by the key holder on tag day (`docs/PUBLISH-TO-MARKETPLACE.md`, section 4); a pull request is not signed.
 Refreshing a draft already published needs the reviewed `refresh.json` list (Marketplace `docs/PUBLISHING.md`, G0a and G0b); a released file is never changed.
 Check: `check-market` prints `market check passed`.
 
@@ -63,10 +64,11 @@ Check: `GET /api/cases/<id>/ccis-runs` lists it.
 | 503 `context_not_configured` | `CONTEXT_REF_SECRET` missing or short | 5, 7 |
 | CCIS exit 1, nothing written | envelope and pathway are not compatible; read `compat` first | 6 |
 | 422 `run_record_invalid` | file is not a CCIS run record | 7 |
+| Marketplace CI `C2-SIG-INVALID` (`CCIS-S-007`) or `C2-SIG-MISSING` on a tag | the index changed after signing, or no `index.sig.json`; sign again | 2 |
 | Same id and version, different bytes | refused everywhere by design (M-006); fix = new version | 2, 3 |
 
 ## What this runbook does not prove
 - It was not run as one script (G2, G3).
-- A green check proves bytes, checksums and validation. It does not prove who published content, and nothing is clinically reviewed (ED-2, G8).
+- A green check proves bytes, checksums and validation. A signed release proves that a trusted key approved those index bytes, not that the content is right. Nothing is clinically reviewed (ED-2, G8).
 - Analytics results are documentation and data-quality checks. They are not clinical advice.
 - Prompts and run records are only as good as the synthetic data entered.

@@ -24,7 +24,7 @@ Every line names the decision, row or file it comes from. A line with no source 
 
 ## Publishing
 - The publish step makes files to download. A person puts them in a folder and opens a pull request on the Marketplace by hand (ED-182, `docs/PUBLISH-TO-MARKETPLACE.md`). Nothing is sent anywhere.
-- A checksum proves the bytes, not who published them. Signing is not built (row G4, locked).
+- A checksum proves the bytes, not who published them. A release tag can carry a detached Ed25519 signature that proves a key in `trusted-keys.json` approved those index bytes (G4a to G4c, ED-205 to ED-207). Pull requests are unsigned, the key is held offline by you, and a signature says nothing about clinical safety or who the key holder is.
 - The Marketplace `docs/PUBLISHING.md` is still out of date about this flow (row G5).
 
 ## Browser page

@@ -26,5 +26,13 @@ The EMR file also needs the CCIS terminology package (`ccis/examples/ecosystem/e
 ## 3. Merge, check, pull request
 Follow the Marketplace `docs/PUBLISHING.md` from its step 2: `node scripts/merge-market.js --ccis <ccis-dir> --from <folder>`, then `node scripts/check-market.js --ccis <ccis-dir> --base origin/main`, then open a pull request. A reviewer who is not the author reads it, and the repo owner merges. Do not write artefact files or index entries by hand.
 
+## 4. Release and sign (owner only)
+Pull requests are not signed: contributors have no key, and any index change makes an old signature stale. A release is signed by the key holder, offline (ED-205 to ED-207):
+1. Pull the merged Marketplace `main`.
+2. From a CCIS checkout: `node ccis-sign-cli.js sign --market <marketplace-dir> --key <private.pem> --at <UTC time, for example 2026-11-30T06:00:00Z>`. The key is kept outside every git work tree; the command refuses a key inside one.
+3. Check: `node ccis-sign-cli.js verify --market <marketplace-dir> --trusted <marketplace-dir>/trusted-keys.json`.
+4. Commit `index.sig.json`, tag `v...`, push. CI runs `check-market.js --signature require` on the tag. A merge after signing makes the signature stale (`CCIS-S-007`): sign again for the next tag.
+The private key never goes into a repo, a zip, CI or a chat. Details: Marketplace `docs/PUBLISHING.md`.
+
 ## What a green check does not prove
-It proves bytes, checksums and validation. It does not prove who published an artefact (signing is later work) and it does not prove the content is clinically safe. All clinical wording is demo content until a named clinician owner reviews it.
+It proves bytes, checksums and validation. A signature on a release tag proves that the holder of a key in `trusted-keys.json` approved exactly those index bytes; it does not say who that person is beyond the list. Neither proves the content is clinically safe. All clinical wording is demo content until a named clinician owner reviews it.
