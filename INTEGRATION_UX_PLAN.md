@@ -134,10 +134,12 @@ Order matters: **Phase 0 -> 1 -> 2 -> 3 -> 4 -> 5 -> 6**. Phases 2 to 4 can over
   - *Needs:* U0.1. *Done when:* CCIS `npm test` and `npm run accept` pass with **no** "known baseline" excuses; update CCIS tracker notes.
 - [ ] **U0.3 (YOU, S)** Run Studio real-Chrome download cases 4 and 5 on your machine and report.
   - *Done when:* pass, or a fix row exists.
-- [ ] **U0.4 (M)** **Pin agreement check.** One script (in Studio `scripts/`) that reads Studio `vendor/ccis/PIN.json`, EMR `contracts/SOURCE.json`, Marketplace CI pin, and CCIS HEAD, and prints a table; fails if they disagree. Add a "compatibility table" doc: which version of each app works with which.
+- [x] **U0.4 (M)** **Pin agreement check.** One script (in Studio `scripts/`) that reads Studio `vendor/ccis/PIN.json`, EMR `contracts/SOURCE.json`, Marketplace CI pin, and CCIS HEAD, and prints a table; fails if they disagree. Add a "compatibility table" doc: which version of each app works with which.
   - *Done when:* script runs on the four checkouts and the table is in `docs/COMPATIBILITY.md`.
+  - *Done 2026-12-01:* `scripts/check-pins.js` (tests: `test/check-pins.test.js`), table in `docs/COMPATIBILITY.md`. First run says **DISAGREE**: four different CCIS commits are in use (see that page). Moving the pins is a separate decision; no task for it yet.
 - [ ] **U0.5 (S)** Marketplace: confirm and enable Pages; record the real address (tracker C0); fix `docs/PUBLISHING.md` to match the actual Studio flow (G5).
   - *Done when:* `https://avi33tbtt.github.io/Vibe-Rounds---Marketplace/index.json` loads and docs match reality.
+  - *Part done 2026-12-01:* docs half (G5) done: Marketplace `docs/PUBLISHING.md` step 1 now describes the real Studio flow and step 5 points at `CONTRIBUTING.md`. **Still open, (YOU):** in the Marketplace repo go to Settings > Pages, publish from branch `main`, folder `/ (root)`; then open the address above in a browser and tell me what you see. I could not check it from the sandbox (no access to github.io). Box stays unticked until you confirm.
 - [ ] **U0.6 (S)** Repo hygiene: move the `v1.zip` files out of CCIS and EMR (to Releases); merge or delete the duplicate EMR hazards doc; remove `publish-button.patch` / `UPDATE-README.txt` / `TERMS-README.txt` if obsolete (ask first for each).
   - *Done when:* no binary zips tracked; one hazards doc; README links valid.
 
@@ -286,3 +288,12 @@ Display only. Ids, file names and checksums do not change.
 2. U1.1, U1.2, then U1.3 (the biggest single proof of integration).
 3. U2.1 and U2.2 in parallel with U1.4.
 4. Only then U3.x and U4.x. Starting UI before U1.3 passes will mean restyling screens that still change.
+
+---
+
+## Progress log
+
+| Date | Task | What was done | Files | Notes |
+|---|---|---|---|---|
+| 2026-12-01 | U0.4 | Pin agreement check script, tests, compatibility page. | Studio: `scripts/check-pins.js`, `test/check-pins.test.js`, `docs/COMPATIBILITY.md`, `INTEGRATION_UX_PLAN.md` | Studio `npm test`: 514 pass, 0 fail, 9 skipped (skips are not from this change). Real run on the four checkouts exits 1 (DISAGREE): Studio 97a9895, EMR ccf6420 (two pins), Marketplace 590dd54, CCIS HEAD 46abddc. Not done here: moving any pin; CI wiring (that is U1.8). |
+| 2026-12-01 | U0.5 (part) | Marketplace `docs/PUBLISHING.md` brought in line with the real Studio flow (G5). Pages address not confirmed. | Marketplace: `docs/PUBLISHING.md`. Studio: `INTEGRATION_UX_PLAN.md` | Marketplace tests: 40 pass, 0 fail (run with `CCIS_DIR` set to a CCIS checkout; without it 23 are skipped). Waiting on (YOU): enable Pages and confirm the address. |

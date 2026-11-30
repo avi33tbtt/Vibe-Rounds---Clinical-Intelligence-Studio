@@ -1,0 +1,7 @@
+Studio changes for task U0.5 (part), 2026-12-01
+Paths are relative to the Studio repo root.
+
+changed  INTEGRATION_UX_PLAN.md   (U0.5 note, Progress log row)
+
+deleted  (none)
+This zip replaces the INTEGRATION_UX_PLAN.md in the earlier studio-changes.zip. If you have not applied that one yet, apply this one instead plus the other three files from it.
