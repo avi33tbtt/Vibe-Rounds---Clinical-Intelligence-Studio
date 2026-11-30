@@ -28,6 +28,19 @@ The real-browser test (`test/studio-browser.test.js`) needs Chrome. It is skippe
 
 Run `npm ci` once, then `npm run build` writes `index.html` (one inline script, strict content security policy); `npm run build:check` fails if it is out of date. Source is in `src/`; `index.html` is generated, do not edit it.
 
+## Run the whole stack on one machine
+
+Put the Studio, CCIS, EMR and Marketplace checkouts side by side in one folder, install Node 22 or newer and Docker, then:
+
+```
+node scripts/stack.js check     # look only: what is missing
+node scripts/stack.js setup     # install, database, migrate, demo users, sample package, start the EMR
+node scripts/stack.js start     # next time
+node scripts/stack.js stop      # stop the database (data is kept)
+```
+
+`setup` creates the EMR `.env` with random demo secrets if there is none, and never edits one that exists. It prints the addresses and the demo user names; the password is the `SEED_PASSWORD` line in that `.env` (never printed). Options: `--root`, `--emr`, `--ccis`, `--marketplace`, `--bundle <file>`, `--no-start`, `--reinstall`. Task U1.1 in [`INTEGRATION_UX_PLAN.md`](INTEGRATION_UX_PLAN.md).
+
 ## Rules the Studio follows
 
 - Static and serverless, like CCIS: one hashed inline script and a strict content security policy (ED-4).

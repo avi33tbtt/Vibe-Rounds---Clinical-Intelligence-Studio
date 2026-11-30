@@ -1,3 +1,6 @@
-Studio changes, 2026-12-01 (U0.6 part)
+Studio changes, 2026-12-01 (U1.1)
+new      scripts/stack.js
+new      test/stack.test.js
+changed  README.md
 changed  INTEGRATION_UX_PLAN.md   (cumulative)
 deleted  (none)
