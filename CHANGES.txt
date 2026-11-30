@@ -1,11 +1,7 @@
-Studio changes, 2026-12-01 (U1.3 and U1.4 together; apply this one zip, it replaces the earlier U1.3 zip)
-new      scripts/e2e.js
-new      scripts/e2e-build.js
-new      scripts/e2e-e14.js
-new      scripts/e2e-panel.js
-new      test/e2e.test.js
-new      docs/E14-COMPARISON.md
-changed  README.md
-changed  docs/E2E-RUNBOOK.md
-changed  INTEGRATION_UX_PLAN.md   (cumulative)
-deleted  (none)
+Studio changes for task U1.5a (plan bookkeeping only), 2026-12-01
+Paths are relative to the Studio repo root.
+
+changed  INTEGRATION_UX_PLAN.md   (U1.5 split into U1.5a done and U1.5b open; progress log row)
+changed  CHANGES.txt
+
+Deleted: none.
