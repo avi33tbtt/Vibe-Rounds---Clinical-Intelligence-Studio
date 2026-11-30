@@ -1,7 +1,7 @@
 // Task U1.3: one scripted run of the whole path, on a running stack. Synthetic data only. Not for clinical use.
 //
 //   node scripts/e2e.js [--root <folder holding the checkouts>] [--emr <dir>] [--ccis <dir>] [--marketplace <dir>]
-//                       [--base <EMR url>] [--out <folder for the files it writes>]
+//                       [--pathway dm-ckd] [--base <EMR url>] [--out <folder for the files it writes>]
 //
 // Needs the EMR running (`node scripts/stack.js setup`, or `start`), with the demo users and SEED_PASSWORD in the EMR .env.
 // Steps (each prints `ok  <name>` or `FAIL <name>: <reason>`; the first failure stops the run):
@@ -13,6 +13,8 @@
 //   export   the real context envelope from the EMR (bytes unchanged)
 //   run      the real CCIS command line on that envelope, against the scratch market
 //   record   the run record goes back into the EMR; again is "already imported"; read back equal
+//   acknowledge  the clinician acknowledges the run through the real route (task U1.4)
+//   panel    what the EMR "CCIS insights" panel reads: package, status, every result is one the panel can show
 //   compare  15 of 15 results equal the hand-calculated file (CCIS dm-ckd-acceptance)
 //   e14      real export vs the hand-written E14 envelope: written to E14-COMPARISON.md
 // Exit 0 pass, 1 a step failed, 2 usage. Passwords are never printed. The EMR and Marketplace code is not copied: it is loaded from the checkouts.
@@ -27,20 +29,22 @@ import { locate, parseEnv, BANNER } from './stack.js';
 import { compareResults } from './run-bundle.js';
 import { buildStudioFiles, sha256 } from './e2e-build.js';
 import { e14Differences, e14Report } from './e2e-e14.js';
+import { panelProblems } from './e2e-panel.js';
 
+export const PATHWAYS = ['dm-ckd'];   // the pathways this script can run end to end (the snake demo runs with `npm run demo:run` in the EMR)
 export const PATHWAY = 'dm-ckd';
 export const PATIENT = { name: 'E2E, Synthetic Person', mrn: 'E2E-0001', dob: '1980-01-01', sex: 'F' };
 // Same values as the EMR test (G3c1b); they give the 15 hand-calculated results. [set slug, field, value, effective time]
 const V = '2026-03-10T09:00:00Z', G = '2026-03-05T08:00:00Z', K = '2026-03-01T12:00:00Z';
 export const VALUES = [['core-vitals', 'hr', 78, V], ['core-vitals', 'bp_sys', 128, V], ['core-vitals', 'bp_dia', 82, V], ['dm-glycaemic-monitoring', 'glu', 140, G],
   ['dm-glycaemic-monitoring', 'hba1c', 7.1, '2026-01-10T12:00:00Z'], ['dm-glycaemic-monitoring', 'hba1c', 6.8, '2026-02-20T12:00:00Z'], ['ckd-kidney-function', 'egfr', 55, K], ['ckd-kidney-function', 'creat', 1.4, K]];
-export const STEP_NAMES = ['check', 'build', 'market', 'import', 'case', 'export', 'run', 'record', 'compare', 'e14'];
+export const STEP_NAMES = ['check', 'build', 'market', 'import', 'case', 'export', 'run', 'record', 'acknowledge', 'panel', 'compare', 'e14'];
 
 export function parseArgs(argv) {
   const o = {};
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
-    if (!['--root', '--emr', '--ccis', '--marketplace', '--base', '--out'].includes(a)) throw new Error(`unknown option: ${a}`);
+    if (!['--root', '--emr', '--ccis', '--marketplace', '--base', '--out', '--pathway'].includes(a)) throw new Error(`unknown option: ${a}`);
     if (i + 1 >= argv.length) throw new Error(`${a} needs a value`);
     o[a.slice(2)] = argv[++i];
   }
@@ -58,12 +62,13 @@ export async function main(argv = process.argv.slice(2), io = {}) {
   const out = io.out || ((s) => process.stdout.write(`${s}\n`));
   let opts;
   try { opts = parseArgs(argv); } catch (e) { out(`e2e: ${e.message}`); return 2; }
+  if (opts.pathway !== undefined && !PATHWAYS.includes(opts.pathway)) { out(`e2e: pathway "${String(opts.pathway).slice(0, 40).replace(/[^\w.-]/g, '?')}" is not supported here. Supported: ${PATHWAYS.join(', ')}. (The snake demo runs with "npm run demo:run" in the EMR.)`); return 2; }
   out(BANNER);
   const studioDir = io.studioDir || resolve(dirname(fileURLToPath(import.meta.url)), '..');
   const dirs = locate(opts, studioDir);
-  const ctx = { dirs, base: opts.base || null, outDir: opts.out ? resolve(opts.out) : null, facts: [] };
+  const ctx = { dirs, pathway: opts.pathway || PATHWAY, base: opts.base || null, outDir: opts.out ? resolve(opts.out) : null, facts: [] };
   let done = 0;
-  const steps = { check, build, market, import: importStep, case: caseStep, export: exportStep, run, record, compare, e14 };
+  const steps = { check, build, market, import: importStep, case: caseStep, export: exportStep, run, record, acknowledge, panel, compare, e14 };
   for (const name of STEP_NAMES) {
     try {
       ctx.fact = '';
@@ -76,7 +81,10 @@ export async function main(argv = process.argv.slice(2), io = {}) {
     }
   }
   out(`E2E: ${done === STEP_NAMES.length ? 'PASS' : 'FAIL'} (${done}/${STEP_NAMES.length})`);
-  if (done === STEP_NAMES.length) out(`Files written to ${ctx.outDir}`);
+  if (done === STEP_NAMES.length) {
+    out(`Files written to ${ctx.outDir}`);
+    out(`See it in the EMR: sign in as doctor1, open the patient "${PATIENT.name}" (MRN ${PATIENT.mrn}), case ${ctx.caseId}, panel "CCIS insights".`);
+  }
   return done === STEP_NAMES.length ? 0 : 1;
 }
 
@@ -143,15 +151,15 @@ async function caseStep(c) {
   const D = c.users.doctor1;
   let pat = must(await D.get(`/api/patients?archived=1&q=${encodeURIComponent(PATIENT.mrn)}`), [200], 'search patient').patients.find((p) => p.mrn === PATIENT.mrn);
   if (!pat) pat = must(await D.post('/api/patients', PATIENT), [201], 'register patient').patient;
-  const pw = must(await D.get('/api/pathways'), [200], 'list pathways').pathways.find((p) => p.slug === PATHWAY);
-  if (!pw || !pw.published_version) throw new Error(`pathway ${PATHWAY} is not published in the EMR`);
+  const pw = must(await D.get('/api/pathways'), [200], 'list pathways').pathways.find((p) => p.slug === c.pathway);
+  if (!pw || !pw.published_version) throw new Error(`pathway ${c.pathway} is not published in the EMR`);
   const cs = must(await D.post(`/api/patients/${pat.id}/cases`, { title: 'E2E case (synthetic)' }), [201], 'create case').case;
   const applied = must(await D.post(`/api/cases/${cs.id}/applied-pathways`, { pathwayId: pw.id, version: pw.published_version }), [201], 'apply pathway');
   const sets = Object.fromEntries(applied.appliedSets.map((s) => [s.slug, s.id]));
   const obs = VALUES.map(([slug, fieldKey, value, effectiveAt]) => { if (!sets[slug]) throw new Error(`set ${slug} was not applied`); return { appliedSetId: sets[slug], fieldKey, value, effectiveAt, sourceType: 'clinician' }; });
   must(await D.post(`/api/cases/${cs.id}/observations`, { observations: obs }), [201], 'record values');
   c.caseId = cs.id;
-  c.fact = `case ${cs.id}: ${Object.keys(sets).length} sets applied from ${PATHWAY} v${pw.published_version}, ${obs.length} values recorded`;
+  c.fact = `case ${cs.id}: ${Object.keys(sets).length} sets applied from ${c.pathway} v${pw.published_version}, ${obs.length} values recorded`;
 }
 
 async function exportStep(c) {
@@ -164,7 +172,7 @@ async function run(c) {
   const { runStudioCcis } = c.emr('./studio-ccis-run');
   c.want = JSON.parse(readFileSync(join(c.dirs.ccis, 'ccis/fixtures/ecosystem/dm-ckd-acceptance/case.expected.json'), 'utf8'));
   const paramsFile = join(c.outDir, 'params.json'); writeFileSync(paramsFile, JSON.stringify(c.want.parameters));
-  c.ran = await runStudioCcis({ envelopeFile: c.exp.path, bundleFile: c.packageFile, ccisPath: c.dirs.ccis, outDir: join(c.outDir, 'run'), at: c.want.evaluationTime, paramsFile, market: c.market, pathway: PATHWAY });
+  c.ran = await runStudioCcis({ envelopeFile: c.exp.path, bundleFile: c.packageFile, ccisPath: c.dirs.ccis, outDir: join(c.outDir, 'run'), at: c.want.evaluationTime, paramsFile, market: c.market, pathway: c.pathway });
   if (c.ran.status !== 'completed') throw new Error(`the record status is ${c.ran.status}`);
   c.fact = `status ${c.ran.status}, ${c.ran.record.results.length} results, scratch market`;
 }
@@ -178,6 +186,26 @@ async function record(c) {
   const list = must(await c.users.doctor1.get(`/api/cases/${c.caseId}/ccis-runs`), [200], 'read runs').runs;
   if (list.length !== 1 || !isDeepStrictEqual(list[0].run_record, JSON.parse(readFileSync(c.ran.recordPath, 'utf8')))) throw new Error('the stored run record differs from the file');
   c.fact = `run ${one.runId} stored (201), again is "already imported", read back equal (the database may reorder keys; the content is equal)`;
+}
+
+async function acknowledge(c) {
+  const runId = (must(await c.users.doctor1.get(`/api/cases/${c.caseId}/ccis-runs`), [200], 'read runs').runs[0] || {}).id;
+  if (!runId) throw new Error('the run is not listed for the case');
+  const ack = must(await c.users.doctor1.post(`/api/ccis-runs/${runId}/ack`, { note: 'E2E: seen (synthetic)' }), [201], 'acknowledge');
+  if (!ack.ack || ack.ack.acknowledged_by !== 'doctor1') throw new Error('the acknowledgement is not by doctor1');
+  c.runId = runId;
+  c.fact = `run ${runId} acknowledged by doctor1`;
+}
+
+async function panel(c) {
+  const run = must(await c.users.doctor1.get(`/api/cases/${c.caseId}/ccis-runs`), [200], 'read runs').runs.find((r) => r.id === c.runId);
+  if (!run) throw new Error('the run is not listed for the case');
+  if (run.run_record.package.id !== c.pathway) throw new Error(`the panel would show package ${String(run.run_record.package.id).slice(0, 40)}, not ${c.pathway}`);
+  if (run.run_record.status !== 'completed') throw new Error(`the panel would show status ${run.run_record.status}`);
+  if (!Array.isArray(run.acks) || run.acks.length !== 1) throw new Error('the panel would not show one acknowledgement');
+  const bad = panelProblems(run.run_record);
+  if (bad.length) throw new Error(`the panel cannot show: ${bad.slice(0, 5).map((p) => `${p.code} ${p.outputId}`.trim()).join(', ')}`);
+  c.fact = `${c.pathway} v${run.run_record.package.version}, completed, ${run.run_record.results.length} results all shown, 1 acknowledgement`;
 }
 
 async function compare(c) {

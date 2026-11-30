@@ -1,5 +1,5 @@
 // Task U1.3: the end-to-end script. Synthetic data only. Not for clinical use.
-// Cases 1 to 6 need nothing. Cases 7 and 8 need CCIS_CHECKOUT (a CCIS checkout; they skip without it).
+// Cases 1 to 6 and 11 to 13 need nothing. Cases 7 and 8 need CCIS_CHECKOUT (a CCIS checkout; they skip without it).
 // Case 9 runs the whole path and needs the stack: set E2E_LIVE=1 with the EMR running (`node scripts/stack.js start`)
 // and CCIS_CHECKOUT, EMR_CHECKOUT, MARKETPLACE_CHECKOUT set. It skips otherwise.
 import { test } from 'node:test';
@@ -10,6 +10,7 @@ import { join } from 'node:path';
 import { parseArgs, main, STEP_NAMES, VALUES } from '../scripts/e2e.js';
 import { e14Differences, e14Report } from '../scripts/e2e-e14.js';
 import { buildStudioFiles, sha256 } from '../scripts/e2e-build.js';
+import { panelProblems, panelText } from '../scripts/e2e-panel.js';
 import { parseShare } from '../src/publish-share.js';
 
 const CCIS = process.env.CCIS_CHECKOUT;
@@ -111,8 +112,40 @@ test('9 the whole path on a running stack passes 10 of 10, twice in the same fol
 });
 
 test('10 the scripts run no shell, use no exec call, and never print a password', () => {
-  for (const f of ['e2e.js', 'e2e-build.js', 'e2e-e14.js']) {
+  for (const f of ['e2e.js', 'e2e-build.js', 'e2e-e14.js', 'e2e-panel.js']) {
     const src = readFileSync(new URL(`../scripts/${f}`, import.meta.url), 'utf8');
     for (const bad of [/shell\s*:\s*true/, /execSync|\bexec\(/, /out\([^)]*password/i, /console\.log\([^)]*password/i, /localStorage|sessionStorage/]) assert.ok(!bad.test(src), `${f}: ${bad}`);
   }
+});
+
+const rec = (results, extra = {}) => ({ package: { id: 'dm-ckd', version: '0.1.0' }, engine: { version: '1' }, status: 'completed', results, ...extra });
+const good = [{ outputId: 'a', kind: 'value', value: { amount: 3, unit: 'min' } }, { outputId: 'b', kind: 'classification', value: { label: 'L' } }, { outputId: 'c', kind: 'value', state: 'parameter-not-enabled', dependsOnParameters: ['p1'] },
+  { outputId: 'd', kind: 'table', value: { columns: ['x'], rows: [['1']] } }, { outputId: 'e', kind: 'value', value: { time: { value: '2026-03-10T09:00:00Z', zone: 'stated' } } }];
+
+test('11 panel check: a record the panel can show has no problem, and the texts match the EMR wording', () => {
+  assert.deepEqual(panelProblems(rec(good)), []);
+  assert.equal(panelText(good[0]), '3 min');
+  assert.equal(panelText(good[1]), 'L');
+  assert.equal(panelText(good[2]), 'Not enabled (needs parameter: p1)');
+  assert.equal(panelText({ kind: 'value', state: 'needs-data' }), 'needs data');
+});
+
+test('12 panel check: a result kind the panel leaves out, a half-made value, a broken table and a missing package are each named', () => {
+  assert.deepEqual(panelProblems(rec([{ outputId: 'k', kind: 'chart', value: {} }])), [{ code: 'PANEL-KIND', outputId: 'k' }]);
+  assert.deepEqual(panelProblems(rec([{ outputId: 'u', kind: 'value', value: { amount: 3 } }])), [{ code: 'PANEL-TEXT', outputId: 'u' }]);
+  assert.deepEqual(panelProblems(rec([{ outputId: 't', kind: 'table', value: { columns: 'x' } }])), [{ code: 'PANEL-TABLE', outputId: 't' }]);
+  assert.deepEqual(panelProblems({ results: [] }).map((p) => p.code), ['PANEL-PACKAGE', 'PANEL-ENGINE']);
+  const secret = panelProblems(rec([{ outputId: 'o', kind: 'value', value: { amount: 987654 } }]));
+  assert.ok(!JSON.stringify(secret).includes('987654'));
+});
+
+test('13 --pathway: dm-ckd is accepted; any other pathway exits 2 with the supported list and no step runs', async () => {
+  const lines = [];
+  assert.equal(await main(['--pathway', 'snake'], { out: (x) => lines.push(x) }), 2);
+  assert.ok(lines.some((l) => /is not supported here\. Supported: dm-ckd\./.test(l)));
+  assert.ok(lines.every((l) => !l.startsWith('ok ') && !l.startsWith('FAIL')));
+  const hostile = [];
+  assert.equal(await main(['--pathway', '<img src=x onerror=alert(1)>'], { out: (x) => hostile.push(x) }), 2);
+  assert.ok(!hostile.join('').includes('<'));
+  assert.deepEqual(parseArgs(['--pathway', 'dm-ckd']), { pathway: 'dm-ckd' });
 });

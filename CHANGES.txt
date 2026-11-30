@@ -1,7 +1,8 @@
-Studio changes, 2026-12-01 (U1.3)
+Studio changes, 2026-12-01 (U1.3 and U1.4 together; apply this one zip, it replaces the earlier U1.3 zip)
 new      scripts/e2e.js
 new      scripts/e2e-build.js
 new      scripts/e2e-e14.js
+new      scripts/e2e-panel.js
 new      test/e2e.test.js
 new      docs/E14-COMPARISON.md
 changed  README.md
