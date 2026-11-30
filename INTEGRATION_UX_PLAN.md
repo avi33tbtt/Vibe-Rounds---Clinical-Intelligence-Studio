@@ -1,0 +1,288 @@
+# Vibe Rounds: Integrate, Make Usable, Teach (plan before expanding)
+
+**Prototype. Synthetic data only. Not for clinical use.**
+Written 2026-12-01 from a read of all four repos (Studio, CCIS, EMR Enhancer, Marketplace) at their `5th commit` heads.
+
+## Goal
+
+Before any new phase (FHIR, licensed terminology, CIP, PHR, CCIS cohort work), make the four apps work as **one product** that a clinician or clinical informatics doctor can use and learn **without a developer next to them**.
+
+Three outcomes:
+
+1. **Integrates well.** One path from "write a pathway" to "see results on a case", run end to end, repeatable, with no hand-assembly.
+2. **Good UI.** One look, plain words, empty screens that tell you what to do next.
+3. **Tutorials.** Short, role-based, in the app, using safe sample data.
+
+## Repositories
+
+| Short name | Repo | Role |
+|---|---|---|
+| **Studio** | https://github.com/avi33tbtt/Vibe-Rounds---Clinical-Intelligence-Studio | Authoring tool (elements, pathways, rules, publish bundle). Holds the master ecosystem tracker. |
+| **CCIS** | https://github.com/avi33tbtt/Vibe-Rounds---CCIS | The standard, validators, CLI, browser results app. |
+| **EMR** | https://github.com/avi33tbtt/Vibe-Rounds---EMR-Enhancer-App | Clinician app and server (Node + PostgreSQL). |
+| **Marketplace** | https://github.com/avi33tbtt/Vibe-Rounds---Marketplace | Shared store of published artefacts (served by Pages). |
+
+## How to use this file (working protocol)
+
+**You say "do next".** I then:
+
+1. Take the **first task** below whose `Needs` are all done (or the task ID you name). One task per "do next".
+2. Do the work in fresh clones, run the tests that apply, and fix what I break.
+3. Update **this file** (tick the box, add a line to the Progress log at the bottom).
+4. Give you **one zip per changed repo** (for example `studio-changes.zip`) plus a short note. Each zip contains **only the added or changed files, at their repo-relative paths**, and a `CHANGES.txt` listing every file and whether it is new, changed or deleted.
+5. Tell you exactly what to do next in plain steps, including anything **only you** can do (marked **(YOU)**).
+
+**What you do with a zip, per repo:**
+1. `git pull` so your copy is current, then create a branch (for example `u0-2-fix-tests`).
+2. Unzip over the repo folder, keeping paths. Delete any file listed as *deleted* in `CHANGES.txt`.
+3. Run the commands I list in the note (usually `npm test`, sometimes `npm run build`).
+4. Commit and push. Open a pull request, or merge if you are the only reviewer.
+5. Tell me the result. If a test fails on your machine, paste the failing lines and I will fix them in the next round.
+
+**Rules for the work itself:**
+- I never touch generated files by hand. If a page must be rebuilt (`index.html` in Studio or CCIS), I run the build and include the result, and I say so.
+- Marketplace released files are never changed (see its `PUBLISHING.md`).
+- Nothing is marked done until its "Done when" is checked. A task I cannot finish in the sandbox (needs your machine, Docker, an account, a person) is marked **(YOU)** or **blocked**, with the reason.
+- Where a task is big, I write a chunk file first and split it (your size-guard rule). Task IDs start with `U` so they do not clash with `F`, `G`, `R`, `E`.
+- Sandbox limits: I can run Node and tests here, but I have no Docker, so EMR tests that need PostgreSQL may be skipped or only runnable on your side. I will say so each time.
+
+Suggested home for this file: the Studio repo root, with each phase mirrored as rows in `STUDIO_TASK_TRACKER.md` (I can do that as a task if you want).
+
+Tags: **(YOU)** = only you can do it (clinical judgement, accounts, decisions, real users). **S/M/L** = rough size.
+
+---
+
+## 1. What I found (the evidence behind the plan)
+
+### Who the users are
+| Persona | Does what | Main app | Today's barrier |
+|---|---|---|---|
+| **Clinician** | Records a case, applies a pathway, reads results, acknowledges | EMR Enhancer, results views | Mostly fine in the EMR; results wording is good but only in CCIS |
+| **Clinical informatician** | Writes elements, pathways, rules; reviews and approves packages | Studio, EMR Review/Library | Studio is an unstyled form; heavy jargon; many manual file steps |
+| **IT / admin** | Runs servers, imports, keys | EMR, CLI, Marketplace | Well documented, but only for developers |
+
+### UI state (I opened each page in a browser)
+- **Studio** (`index.html`): unstyled browser-default controls stacked in a column ("Choose Files", dropdowns, "Check", "Nothing has been checked yet."). No visual hierarchy, no sense of order. First screen asks you to choose "a copy of the market/ folder", which a clinician will not know how to do.
+- **CCIS app** (`index.html`): same, and `ccis-app.css` is 12 lines. "Load a market first." repeated in every section.
+- **EMR Enhancer**: the only polished one (tabs, cards, side panel, badges). Still has developer-facing leftovers: "Codes & FHIR **VERIFY: PLANNED**", "Demo patient fields (not linked to a registered patient)", `LLM fields and codes are drafts until verified` in the banner.
+- Good news: the **banners are consistent and honest** everywhere ("Synthetic data only. Not for clinical use"). Keep that.
+
+### Language a clinician will not understand (seen in UI or primary docs)
+artefact, checksum, envelope / context envelope, market folder, concept ownership, concept package, workspace, publish bundle, pin / pinned version, informatician (as a permission), rule pack, analytics package, run record, `parameter-not-enabled`, blocker codes like `CCIS-V3-004`, `C2-IMM-CHANGED`.
+
+### Tutorials and help today
+- **None** in Studio. **None** in EMR as in-app help.
+- CCIS has one good piece: `ccis-app-guidance.js` ("How to read this screen", status meanings, "missing is not the same as absent"). Its wording is still `draft-unreviewed`.
+- Docs are developer runbooks (`E2E-RUNBOOK.md`, `DEMO-RUNBOOK.md`, `PUBLISH-TO-MARKETPLACE.md`).
+
+### Integration state
+The intended path is real but is **a chain of manual file hand-offs**:
+
+`Studio "Download all"` -> rename `__` back to folders by hand -> `merge-market.js` + `check-market.js` -> pull request -> Marketplace -> `npm run packages:seed` (or Import tab) -> record a case -> download envelope -> `ccis-cli run` -> `POST` run record.
+
+Specific gaps already admitted in your own trackers and runbooks:
+- E2E path "**was not run end to end in one go**" (`E2E-RUNBOOK.md`). The acceptance envelope was **written by hand, not exported** (open gap G3).
+- EMR bridge maps **one** CCIS package (snake demo). DM/CKD needs EMR-DD1 to DD3.
+- EMR `DEMO-RUNBOOK.md` is "**not yet followed on a clean machine**"; page "not tried in a real browser by the build sessions"; `DEMO-SCRIPT.md` still **DRAFT**.
+- CCIS known baseline test failures: `ccis-app-hostile-sweep` (remote view not covered), `ccis-import` (c) concept-unclassified, `snake-fixtures` index. CCIS `accept.js` path bug still open (Studio G2 note).
+- Studio real-Chrome download cases (F32/F36b) failed in the sandbox; you run them.
+- Marketplace `docs/PUBLISHING.md` out of date (G5); **real Pages address unconfirmed** (C0); CCIS `--market-base` example is a placeholder.
+- Version pinning is spread over four places: Studio `vendor/ccis/PIN.json` (`97a98951`), EMR `contracts/SOURCE.json`, Marketplace CI pin, CCIS HEAD. Nothing checks they agree.
+- Repo hygiene: `... - v1.zip` committed inside CCIS and EMR; two near-duplicate EMR docs (`IMPORT-AND-RULE-HAZARDS.md` and `IMPORT-RULE-HAZARDS.md`).
+- **G8 (YOU)** is still TODO: no named clinician owner, so all content is draft demo content. Tutorials must not imply clinical validity.
+
+### Not verified by me
+I read code, trackers and docs and looked at each app's **first screen**. I did **not** run `npm test`, start Postgres, or click through the flows. Treat the test and flow claims above as taken from your own trackers, not re-proven.
+
+---
+
+## 2. Rules this plan must obey (from your own decisions)
+
+- **Static and serverless pages with strict CSP.** Studio and CCIS are one hashed inline script. No CDN fonts, no tour libraries from the web, no analytics. Bundle everything; use a system font stack. (ED-4, ED-152)
+- **Nothing kept in the browser** in Studio (ED-4, ED-153). So tutorial progress cannot use localStorage there. Tours are stateless (restart each time) unless you decide otherwise (D-U3).
+- **Synthetic data only.** Tutorials ship their own synthetic sample data, clearly labelled.
+- **No treatment advice.** Tutorial wording describes the record and the process. No thresholds, doses, recommendations (CCIS D-008, ED-6).
+- **Hostile-string rule.** Any new text shown from data goes through the existing safe-DOM helpers and gets a hostile-string test (F30/F31 pattern).
+- **Size guard.** Keep modules under your line guards; split rows when needed.
+- **Banner stays.** Never remove "Synthetic data only. Not for clinical use."
+- **Ids and codes never change for wording.** Plain-language labels are a *display layer*; checksums and concept keys stay byte-identical.
+
+---
+
+## 3. Decisions I need from you (answer when you reach the task that needs it)
+
+| ID | Question | My default if you do not answer |
+|---|---|---|
+| **D-U1** | Where does the "run everything together" script live? New small repo (`Vibe-Rounds---Hub`) vs a folder in Studio | Folder in Studio `scripts/` (no fifth repo yet) |
+| **D-U2** | Plain-language names for "artefact", "envelope", "market", etc. (table in Appendix A) | Use my proposals, marked draft, until a clinician reviews |
+| **D-U3** | May tutorials remember progress? (browser storage conflicts with ED-4) | No. Stateless tours, a "Start here" checklist the user can re-open |
+| **D-U4** | Is a hosted demo allowed (GitHub Pages) for tutorials, or only local files? | Static Pages only, synthetic data, same CSP rules |
+| **D-U5** | Add `axe-core` as a pinned dev dependency for accessibility tests (like `puppeteer-core`, needs your OK) | Ask before adding |
+| **D-U6** | Who are the 3 clinicians and 3 informatics doctors for testing? | Blocked until named (task U5.1) |
+
+---
+
+## 4. The plan
+
+Order matters: **Phase 0 -> 1 -> 2 -> 3 -> 4 -> 5 -> 6**. Phases 2 to 4 can overlap once Phase 1's path runs. Do not start UI polish on a path that still breaks.
+
+### Phase 0: Known-good baseline (everything builds, tests green, versions agree)
+
+- [ ] **U0.1 (YOU, S)** Fresh-clone smoke on a clean folder/machine for all four repos, following each README exactly. Write every failed step into a short table in this file (appendix B).
+  - *Done when:* each repo's `npm ci` + its README quick-start works, or each failure has a task.
+- [ ] **U0.2 (M)** Fix the known red tests: CCIS hostile-sweep (cover remote view), CCIS `ccis-import` (c), CCIS `snake-fixtures` index, CCIS `accept.js` path bug.
+  - *Needs:* U0.1. *Done when:* CCIS `npm test` and `npm run accept` pass with **no** "known baseline" excuses; update CCIS tracker notes.
+- [ ] **U0.3 (YOU, S)** Run Studio real-Chrome download cases 4 and 5 on your machine and report.
+  - *Done when:* pass, or a fix row exists.
+- [ ] **U0.4 (M)** **Pin agreement check.** One script (in Studio `scripts/`) that reads Studio `vendor/ccis/PIN.json`, EMR `contracts/SOURCE.json`, Marketplace CI pin, and CCIS HEAD, and prints a table; fails if they disagree. Add a "compatibility table" doc: which version of each app works with which.
+  - *Done when:* script runs on the four checkouts and the table is in `docs/COMPATIBILITY.md`.
+- [ ] **U0.5 (S)** Marketplace: confirm and enable Pages; record the real address (tracker C0); fix `docs/PUBLISHING.md` to match the actual Studio flow (G5).
+  - *Done when:* `https://avi33tbtt.github.io/Vibe-Rounds---Marketplace/index.json` loads and docs match reality.
+- [ ] **U0.6 (S)** Repo hygiene: move the `v1.zip` files out of CCIS and EMR (to Releases); merge or delete the duplicate EMR hazards doc; remove `publish-button.patch` / `UPDATE-README.txt` / `TERMS-README.txt` if obsolete (ask first for each).
+  - *Done when:* no binary zips tracked; one hazards doc; README links valid.
+
+### Phase 1: Integration spine (one path that actually runs)
+
+Target: **one command sets up and starts everything locally, one scripted run proves the whole path.**
+
+- [ ] **U1.1 (M)** **Local stack script** (`setup` and `start`) for the four sibling checkouts: checks Node and Docker, installs, migrates, seeds, starts the EMR, prints the three URLs and logins in plain words. Decision D-U1.
+  - *Needs:* U0.1, U0.4. *Done when:* a clean machine reaches a running EMR with the ecosystem package imported using **one** command plus passwords in `.env`.
+- [ ] **U1.2 (M)** **Remove the manual file-juggling between Studio and Marketplace.** Studio "Download all" produces one folder-structured zip (or a single bundle file); `merge-market.js` accepts it directly (no `__` renaming by hand).
+  - *Done when:* from the Studio download to a passing `check-market` takes two commands, no manual renames; docs updated.
+- [ ] **U1.3 (L)** **Real end-to-end script (closes G3).** Script that does: Studio bundle -> local market -> EMR import (real routes) -> create case with the imported pathway -> **real** envelope export -> CCIS run -> run record import. Compare against hand-written E14 envelope and record the differences.
+  - *Needs:* U1.1, U1.2. *Done when:* one script exits 0 on a clean stack and prints each step; the E14 comparison is written down.
+- [ ] **U1.4 (L)** **Second case: DM/CKD** through the EMR bridge (CCIS rows EMR-DD1 to DD3, currently handed to the EMR tracker). Concept ids map, seeded DM/CKD case runs and imports.
+  - *Needs:* U1.3. *Done when:* the same script runs with `--pathway dm-ckd` and the EMR shows the run.
+- [ ] **U1.5 (M)** **Pre-run compatibility in plain words.** Before a run, show what `compat` finds as a sentence: "This case has no recorded creatinine, so kidney-function results will say 'needs data'." Same text in EMR and CCIS (shared function, not copied).
+  - *Done when:* both apps show the same sentence for the same case; hostile-string test.
+- [ ] **U1.6 (M)** **One vocabulary for result statuses.** Move CCIS `GUIDANCE` status wording (Documented, Needs data, Cannot be given, Conflict, Does not apply, Setting off, Unreadable) into a shared data file used by CCIS viewer **and** the EMR "CCIS insights" panel.
+  - *Done when:* grep shows the labels defined once; both UIs identical.
+- [ ] **U1.7 (M)** **Human labels for concept keys everywhere.** Studio concept picker, EMR panels and CCIS results show the label first and the key second (small, copyable).
+  - *Done when:* no screen shows a bare key where a label exists.
+- [ ] **U1.8 (S)** **Cross-repo drift guard in CI:** EMR `contracts/` staleness test against the pinned CCIS commit; Marketplace CI already pins CCIS, extend to compare with U0.4.
+  - *Done when:* changing a schema in one repo without updating the pin fails CI.
+- [ ] **U1.9 (M)** **Nightly or manual "all four" CI job** (in Studio repo) that clones the four repos at pinned commits and runs U1.3. Report only; does not block pushes.
+  - *Done when:* a green badge or a clear failure log exists.
+- [ ] **U1.10 (S)** Update `docs/E2E-RUNBOOK.md` so every step has the scripted command **and** the screen path in the UI; delete "not proven" lines that U1.3/U1.4 now prove.
+
+**Phase 1 exit check:** a person who is not you can run U1.3 from a clean machine and get a run record visible in the EMR.
+
+### Phase 2: Plain language (do before restyling, so the UI is built on the right words)
+
+- [ ] **U2.1 (M)** **Jargon audit.** Script that extracts all visible strings from the three UIs (jsdom render of each state) and flags terms from the Appendix A list. Output: a table (term, where, screen).
+  - *Done when:* table committed to `docs/LANGUAGE-AUDIT.md`.
+- [ ] **U2.2 (YOU + S)** Decide the display names (D-U2) with one clinician and one informatician. Appendix A is a starting point.
+- [ ] **U2.3 (M)** **Glossary as one data file** (`glossary.json`: term, plain name, one-sentence meaning, example in clinical words, "see also"). Vendored into each app like the contracts, with a staleness test.
+  - *Done when:* each app can look a term up; hostile test on glossary text.
+- [ ] **U2.4 (M)** **Display-name layer.** Apply the chosen names to visible labels, headings, button text. Ids, file names and checksums unchanged.
+  - *Done when:* U2.1 audit shows zero un-glossed jargon on first-level screens; snapshot tests prove artefact bytes unchanged.
+- [ ] **U2.5 (L)** **Plain-language errors.** Map each refusal/blocker code to: what happened, why it matters, what to do next, and keep the code in a collapsed "details". Cover the top 25 by frequency first (Studio validation codes, CCIS `CCIS-V*`/`CCIS-S-*`, Marketplace `C2-*`, EMR import blockers, `parameter-not-enabled`).
+  - *Done when:* no error on a first-level screen shows only a code; table of mapped codes is tested for completeness against the code lists.
+- [ ] **U2.6 (YOU, S)** Clinician read-through of all new wording (ties to G8). Until done, everything stays marked `draft-unreviewed`, like the CCIS guidance block.
+
+### Phase 3: UI (one look, guided flow)
+
+- [ ] **U3.1 (M)** **Design tokens and one shared stylesheet**: colours, type scale, spacing, buttons, cards, badges, form fields, focus ring. Take the EMR's look as the reference (it already works). System fonts only. Vendored into Studio and CCIS builds.
+  - *Done when:* same tokens file builds into all three pages; CSP hash rebuild passes (`build:check`).
+- [ ] **U3.2 (M)** **Common page shell**: header with app name, "synthetic" banner, a simple "where am I" step bar, help button (links to Phase 4 content).
+  - *Needs:* U3.1.
+- [ ] **U3.3 (M)** **First-run card on every empty screen.** Replace "No market is loaded and nothing has been run" with: one sentence, one primary button. Add **"Load the built-in sample"** (bundled synthetic market) so nobody has to know what a market folder is.
+  - *Needs:* U3.2, U4.2 (sample data). *Done when:* a new user reaches a working screen with one click.
+- [ ] **U3.4 (L, split by screen)** **Studio restyle**, one row per screen, each with a jsdom test and a real-Chrome screenshot:
+  - [ ] U3.4a Catalogue: table/cards with type, version, status badges instead of raw dropdowns
+  - [ ] U3.4b Element editor: grouped fields, inline help from glossary
+  - [ ] U3.4c Pathway composer: ordered sections list, drag-free (buttons), plain "who owns this question" table (concept ownership)
+  - [ ] U3.4d Rule builder and tester: readable sentences ("If creatinine is missing...") above the form
+  - [ ] U3.4e Publish: a 3-step view (Check, Build, Download) with the next steps shown right there
+- [ ] **U3.5 (M)** **CCIS app as a 4-step guided flow** (Load -> Check fit -> Run -> Read results). Keep the CLI and file semantics unchanged. Results view uses the shared status vocabulary (U1.6), status shown by **icon + word + colour** (never colour alone).
+- [ ] **U3.6 (M)** **EMR clean-up for clinicians:**
+  - hide developer items behind an "Advanced" switch (reuse the existing mode logic in `59-mode.js`): "Codes & FHIR", "VERIFY: PLANNED", raw pins/versions detail;
+  - fix first-screen confusion: "Demo patient fields (not linked to a registered patient)" vs real case; make "Open a case" the primary action;
+  - rename roles visibly (see Appendix A) but not permission ids;
+  - banner shortened to one line, details behind "Read more".
+- [ ] **U3.7 (M)** **Run summary a clinician can print**: one page, plain words, "what is recorded / what is missing / what was not enabled", provenance footer. No values beyond what the record shows (existing rule).
+- [ ] **U3.8 (M)** **Accessibility pass**: keyboard-only for every flow, visible focus, labels on all inputs, 200% zoom, contrast, no information by colour alone. Add automated checks (D-U5) and a manual checklist (WCAG 2.2 AA).
+- [ ] **U3.9 (M)** **Tablet/phone layout** (ward rounds are on tablets): EMR case screen and CCIS results usable at 768 px and 390 px wide.
+- [ ] **U3.10 (S)** **Screenshot baseline**: real-Chrome screenshots of every key screen committed or stored as test artefacts; a changed screen must be reviewed. (Existing puppeteer setup.)
+
+### Phase 4: Tutorials and help (in the app, role-based, safe sample data)
+
+- [ ] **U4.1 (M)** **"Start here" page in each app** with three cards: *I record and read cases* / *I build pathways and rules* / *I review and publish*. Each links to its 5-minute tour and its how-to list.
+- [ ] **U4.2 (M)** **Built-in synthetic sample data**, clearly labelled, one per app: sample market (the ecosystem draft set), sample envelope (snake case and a DM/CKD case), sample workspace file. All through the existing loaders; no new data paths.
+  - *Done when:* every tour below runs from a clean page with zero setup.
+- [ ] **U4.3 (M)** **Guided tour engine**: tiny, bundled, CSP-safe, keyboard accessible, stateless (D-U3). Tours are **data** (step text + target selector + "next when" condition). Uses the safe-DOM helpers.
+- [ ] **U4.4 (M)** **Tour: Clinician, "Record a case and read the result" (about 5 min).** Mirrors your DEMO-SCRIPT clinician cut: open case, apply pathway, enter values, see "needs data" vs "unknown", run result, acknowledge.
+- [ ] **U4.5 (M)** **Tour: Informatician, "Build a pathway" (about 10 min).** Create an element, choose a concept, check it, compose a pathway, try a rule on sample context, download the publish bundle.
+- [ ] **U4.6 (M)** **Tour: Informatician, "Review a package" (about 7 min)** in the EMR: import, read blockers in plain words, accept sets, approve (explain the two-reviewer rule).
+- [ ] **U4.7 (S)** **Tour: "How to read a result"** built from the existing CCIS guidance (missing is not absent; unknown is not normal; never a verdict).
+- [ ] **U4.8 (M)** **Inline "what's this?"** next to each glossary term in every UI (small `?` button -> short popover from `glossary.json`).
+- [ ] **U4.9 (M)** **Task-based guides** in `docs/guides/`, each one screen long, "I want to...": record a case; apply a pathway; see why a result says "needs data"; build a pathway; test a rule; publish to the Marketplace; review a package; reset the demo; fix "nothing happens when I click Run".
+- [ ] **U4.10 (S)** **One-page "How the pieces fit"** for clinicians, no architecture words. Proposed frame: **Write** (Studio) -> **Share** (Marketplace) -> **Use** (EMR) -> **Understand** (CCIS results). One diagram, one paragraph each.
+- [ ] **U4.11 (M)** **Clinical informatics primer** with the DM/CKD example in clinical terms: what is an element, a pathway, a concept, a rule (missing/conflicting only), an analytics package, what "owner of a concept" means and why two pathways share one question.
+- [ ] **U4.12 (S)** **Troubleshooting** page: turn the "where it can go wrong" table in `E2E-RUNBOOK.md` and the DEMO-RUNBOOK limits into plain "if you see X" entries (uses U2.5 messages).
+- [ ] **U4.13 (S)** **Tour tests**: for every tour step, a jsdom test confirms the target element exists and the "next when" can be satisfied, so UI changes cannot silently break tutorials.
+- [ ] **U4.14 (YOU, M)** **Screencasts**: three short recordings (clinician 5 min, builder 10 min, reviewer 7 min). Store off-repo; link from "Start here". Also keep your backup recording of the demo (DEMO-RUNBOOK section 7).
+- [ ] **U4.15 (S)** Update `DEMO-SCRIPT.md` (still DRAFT) so the live demo and the tutorials use the same story, same sample data.
+
+### Phase 5: Test with real users (this decides if the above worked)
+
+- [ ] **U5.1 (YOU, S)** Name 3 clinicians and 3 clinical informatics doctors (D-U6). Not developers.
+- [ ] **U5.2 (S)** Write 6 task scripts (no hints): *clinician:* open a case, apply a pathway, find what is missing, acknowledge a result. *informatician:* add a question to a pathway, publish it, review an import. Plus a 5-question understanding quiz ("what does 'needs data' mean?").
+- [ ] **U5.3 (YOU, M)** Round 1: observe, think-aloud, no helping. Record time, errors, where they hesitate, and any place they ask "what does this mean?".
+- [ ] **U5.4 (M)** Turn findings into fix rows, ranked by how many people hit them. Fix the top ones.
+- [ ] **U5.5 (YOU, M)** Round 2 with the same tasks, ideally some new people.
+
+**Success targets (adjust to your taste):**
+- Clinician completes "open case, apply pathway, read result, acknowledge" **unaided in under 10 minutes**, at least 5 of 6 people.
+- Informatician completes "build, check, publish bundle" **unaided in under 20 minutes**, at least 5 of 6.
+- At least 90% correct on the understanding quiz, especially "missing is not normal".
+- Nobody needs the word "artefact", "checksum" or "envelope" to finish a task.
+
+### Phase 6: Gate before expanding
+
+Do not start phases H (FHIR), I (terminology), J (CIP), K (PHR) or CCIS 5.x until:
+
+- [ ] Phases 0 to 5 done and U1.3/U1.4 pass on a clean machine.
+- [ ] **G8 (YOU):** a named clinical owner and a clinician review of demo content (ED-2); decision on whether clinical prompts may start (ED-6).
+- [ ] **G9:** release tags and version table across all four repos; CHANGELOG entries; final name decision (ED-8).
+- [ ] Known limitations pages (`LIMITATIONS.md` in Studio and CCIS) updated to describe the new UI/tutorials truthfully.
+- [ ] You write one paragraph: "what real users could not do last time, and what we changed."
+
+---
+
+## Appendix A: Proposed display names (for D-U2; a clinician should decide)
+
+Display only. Ids, file names and checksums do not change.
+
+| Today's word | Proposed plain word | One-line meaning for the glossary |
+|---|---|---|
+| artefact | **item** (or "building block") | Any saved piece: a question set, pathway, rule or analysis |
+| element | **question set** (keep "element" in advanced view) | A group of related things to record, e.g. vital signs |
+| concept / concept key | **clinical item** with its label first | One named thing that can be recorded, e.g. "creatinine" |
+| concept ownership | **who defines this question** | Which question set is the one source for an item |
+| pathway | **pathway** (keep) | The set of things needed for a clinical situation |
+| rule pack (missing/conflicting) | **record checks** | Checks for gaps and disagreements in the record; no treatment advice |
+| analytics package | **analysis** | A described calculation over the record, e.g. documentation completeness |
+| market / marketplace | **shared library** | Where published items are stored so other apps can use them |
+| publish bundle | **share package** | The files to send for review |
+| context envelope | **case snapshot** (de-identified) | What the EMR hands over for analysis: no name, ID or free text |
+| run record | **analysis result** | What came back, with versions and what was missing |
+| checksum | **fingerprint** | Proves the file is exactly the one that was published; not who made it or that it is safe |
+| pin / pinned version | **locked version** | This case uses exactly this version of the pathway |
+| informatician (permission) | **clinical informatics reviewer** | A person allowed to approve content |
+| workspace | **work file** | One file that holds what you are working on |
+| blocker | **problem to fix first** | Why an import or publish stopped |
+| parameter not enabled | **needs a local setting** | A value that a clinician at your site must choose; none is supplied |
+
+## Appendix B: Clean-machine findings (fill during U0.1)
+
+| Repo | Step that failed | Message | Task |
+|---|---|---|---|
+| | | | |
+
+## Appendix C: Suggested order for your first week
+
+1. U0.1, U0.3 (only you can do them) while an agent does U0.2, U0.4, U0.5, U0.6.
+2. U1.1, U1.2, then U1.3 (the biggest single proof of integration).
+3. U2.1 and U2.2 in parallel with U1.4.
+4. Only then U3.x and U4.x. Starting UI before U1.3 passes will mean restyling screens that still change.
