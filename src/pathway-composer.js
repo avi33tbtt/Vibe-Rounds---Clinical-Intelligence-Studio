@@ -30,7 +30,7 @@ export const partOf = (e) => (/^sections(\.|$)/.test(e?.where) ? 1 : /^contexts(
 export function mountPathwayComposer({ document, root, getCatalogue, getWorkspace, onSave, say }) {
   const { el, text } = makeDom(document);
   const button = (title) => { const b = el('button', title); b.type = 'button'; return b; };
-  const [newBtn, openBtn, saveBtn, buildBtn] = [button('New pathway'), button('Open'), button('Save to workspace'), button('Build pathway')];
+  const [newBtn, openBtn, saveBtn, buildBtn] = [button('New pathway'), button('Open'), button('Save to work file'), button('Build pathway')];
   const pick = el('select');
   pick.setAttribute('aria-label', 'Pathway in the loaded catalogue');
   const bar = el('div');

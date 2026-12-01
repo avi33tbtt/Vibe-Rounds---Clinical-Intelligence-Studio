@@ -27,7 +27,7 @@ const setup = () => {
   mountPublish({ document, root: document.getElementById('r'), getCatalogue: () => null, getWorkspace: () => workspace, say: () => {}, download: (f) => files.push(f) });
   const input = document.querySelector('input[type="file"]');
   const choose = async (file) => { Object.defineProperty(input, 'files', { value: file ? [file] : [], configurable: true }); input.dispatchEvent(new dom.window.Event('change', { bubbles: true })); await new Promise((r) => setTimeout(r, 10)); };
-  const build = () => [...document.querySelectorAll('button')].find((b) => b.textContent === 'Build publish bundle').click();
+  const build = () => [...document.querySelectorAll('button')].find((b) => b.textContent === 'Build share package').click();
   const emrRow = () => [...document.querySelectorAll('tbody tr')].find((r) => r.children[0].textContent === 'ccis-package-bundle.json');
   const emrDoc = () => { emrRow().querySelector('button').click(); return JSON.parse(files.find((f) => f.name === 'ccis-package-bundle.json').text); };
   return { document, input, choose, build, emrRow, emrDoc, text: () => document.body.textContent, note: () => document.querySelector('p.muted').textContent };

@@ -43,7 +43,7 @@ const open = () => {
     await tick();
   };
   const pick = (items) => feed(document.querySelector('#catalogue input'), items);
-  const giveWs = (text, name = 'w.json') => feed(q('input[aria-label="Open workspace"]')[0], [{ path: name, text }]);
+  const giveWs = (text, name = 'w.json') => feed(q('input[aria-label="Open work file"]')[0], [{ path: name, text }]);
   const status = () => document.getElementById('status').textContent;
   // The whole page: no markup from a file, and only the one build script.
   const pageClean = () => {
@@ -80,7 +80,7 @@ test('2 an artefact file changed to carry markup is refused and shown as text on
 test('3 odd text in an accepted market opens in the editor as plain values and still builds', async () => {
   const p = open();
   await p.pick(picked(market([mk('dm.core', ODD, ODD)])));
-  const sel = p.q('select[aria-label="Element in the loaded catalogue"]')[0];
+  const sel = p.q('select[aria-label="Question set in the loaded catalogue"]')[0];
   const opt = [...sel.options].find((o) => o.value !== '');
   assert.ok(opt, 'the catalogue lists the element');
   sel.value = opt.value;
@@ -100,10 +100,10 @@ test('4 a workspace file with markup in artefact text opens and the page stays c
   p.pageClean();
 });
 
-test('5 after such a workspace, Build publish bundle shows text only', async () => {
+test('5 after such a workspace, Build share package shows text only', async () => {
   const p = open();
   await p.giveWs(wsText([mk('dm.core', IMG, IMG)]));
-  p.btn(/^Build publish bundle$/).click();
+  p.btn(/^Build share package$/).click();
   await p.tick();
   const text = p.document.querySelector('#publish').textContent;
   assert.match(text, /no bundle was made/);
@@ -121,7 +121,7 @@ test('6 a workspace with a bad artefact id is refused with a fixed sentence and 
   await p.giveWs(JSON.stringify(bad), `${IMG}.json`);
   assert.equal(p.status(), `An artefact has a wrong or missing member.${NOT_CHANGED}`);
   p.pageClean();
-  p.btn(/^Build publish bundle$/).click();
+  p.btn(/^Build share package$/).click();
   await p.tick();
   const text = p.document.querySelector('#publish').textContent;
   assert.match(text, /The bundle is ready/);

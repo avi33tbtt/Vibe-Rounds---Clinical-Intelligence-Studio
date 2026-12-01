@@ -54,40 +54,40 @@ const open = () => {
   const ebtn = (t) => e('button').find((b) => b.textContent === t);
   const rwhere = (x) => r('[data-where]').find((n) => n.getAttribute('data-where') === x);
   const rset = (x, v) => { const n = rwhere(x); n.value = v; fire(n); };
-  const rpick = () => r('select').find((s) => s.getAttribute('aria-label') === 'Rule pack in the loaded catalogue');
+  const rpick = () => r('select').find((s) => s.getAttribute('aria-label') === 'Record checks in the loaded catalogue');
   const feed = async (input, items) => { Object.defineProperty(input, 'files', { value: items, configurable: true }); fire(input); await tick(); };
   const loadMarket = (list) => feed(q('#catalogue input')[0], picked(market(list)).map((i) => ({ webkitRelativePath: i.path, name: i.path, text: async () => i.text })));
   const openPack = () => { rpick().value = KEY; rbtn('Open').click(); };
   const status = () => document.getElementById('status').textContent;
   const eset = (x, v) => { const n = e('[data-where]').find((y) => y.getAttribute('data-where') === x); n.value = v; fire(n); };
   const savePathway = () => {
-    ebtn('New element').click();
+    ebtn('New question set').click();
     for (const [n, v] of Object.entries({ id: 'demo.element', name: 'Demo', version: '0.1.0', publisherName: 'Synthetic', purpose: 'P.', setting: 'S.', population: 'Q.', rationale: 'R.', origin: 'O', basis: 'B' })) eset(`text.${n}`, v);
     eset('fields.0.key', 'demoKey'); eset('fields.0.label', 'Demo label');
     for (const [name, value] of [['epistemic', 'absent'], ['sourceClasses', 'clinician-entered']]) { const x = e('input[type="checkbox"]').find((y) => y.getAttribute('data-name') === name && y.value === value); x.checked = true; fire(x); }
-    ebtn('Check and build').click(); ebtn('Save to workspace').click();
+    ebtn('Check and build').click(); ebtn('Save to work file').click();
     cbtn('New pathway').click();
     for (const [n, v] of Object.entries(PTEXT)) { const t = c('[data-where]').find((y) => y.getAttribute('data-where') === `text.${n}`); t.value = v; fire(t); }
     const s = c('select').find((x) => x.getAttribute('data-edit') === 'pick'); s.value = 'demo.element'; fire(s);
-    cbtn('Add element').click(); cbtn('Build pathway').click(); cbtn('Save to workspace').click();
+    cbtn('Add element').click(); cbtn('Build pathway').click(); cbtn('Save to work file').click();
   };
   return { dom, document, q, r, c, rbtn, cbtn, rwhere, rset, rpick, feed, tick, fire, loadMarket, openPack, status, savePathway, calls };
 };
 
 const pub = (p) => p.q('#publish tbody tr').map((r) => r.children[0].textContent);
-const build = (p) => p.q('#publish button').find((b) => b.textContent === 'Build publish bundle').click();
+const build = (p) => p.q('#publish button').find((b) => b.textContent === 'Build share package').click();
 const dl = (p, name) => p.q('#publish tbody tr').find((r) => r.children[0].textContent === name).querySelector('button').click();
 const pathwayFromCatalogue = (p, id) => {
   p.cbtn('New pathway').click();
   for (const [n, v] of Object.entries(PTEXT)) { const t = p.c('[data-where]').find((y) => y.getAttribute('data-where') === `text.${n}`); t.value = v; p.fire(t); }
   const s = p.c('select').find((x) => x.getAttribute('data-edit') === 'pick'); s.value = id; p.fire(s);
-  p.cbtn('Add element').click(); p.cbtn('Build pathway').click(); p.cbtn('Save to workspace').click();
+  p.cbtn('Add element').click(); p.cbtn('Build pathway').click(); p.cbtn('Save to work file').click();
 };
 
-test('1 the built page has the publish section with Build publish bundle', () => {
+test('1 the built page has the publish section with Build share package', () => {
   const p = open();
   assert.ok(p.document.getElementById('publish'));
-  assert.equal(p.q('#publish button').map((b) => b.textContent).join(), 'Build publish bundle');
+  assert.equal(p.q('#publish button').map((b) => b.textContent).join(), 'Build share package');
 });
 
 test('2 an element and a pathway saved in the editor and the composer are listed after Build (one workspace)', () => {

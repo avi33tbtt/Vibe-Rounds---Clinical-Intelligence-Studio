@@ -6,7 +6,7 @@ import { mountValidatePanel } from './validate-panel-view.js';
 import { ownershipReport, secondOwnerWarnings, renderOwnershipReport, renderWarnings } from './concept-report.js';
 
 export const BUILD_FIRST = 'Build the element first.';
-export const PACKAGE_NOTE = 'The concept package is not part of this check.';
+export const PACKAGE_NOTE = 'The clinical item package is not part of this check.';
 
 const idOf = (a) => a?.manifest?.id;
 
@@ -27,7 +27,7 @@ export function mountCheckPanel({ document, root, getBuilt, getKnown, say, getCo
   button.type = 'button';
   const resultRoot = el('div');
   const details = el('details');
-  details.append(el('summary', 'Concept ownership'));
+  details.append(el('summary', 'Who defines this question'));
   const ownership = el('div');
   details.append(ownership);
   root.append(button, text(' '), resultRoot, details, el('p', PACKAGE_NOTE, 'muted'));

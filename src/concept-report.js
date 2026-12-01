@@ -59,7 +59,7 @@ export function renderOwnershipReport(document, report, labelOf) {
   const wrap = el('div', undefined, 'table-wrap');
   const table = el('table');
   const head = el('tr');
-  for (const t of ['Concept', 'Owner', 'Users', 'Field keys', 'Flags']) head.append(el('th', t));
+  for (const t of ['Clinical item', 'Owner', 'Users', 'Field keys', 'Flags']) head.append(el('th', t));
   table.append(el('thead'), el('tbody'));
   table.tHead.append(head);
   for (const r of report.rows) {

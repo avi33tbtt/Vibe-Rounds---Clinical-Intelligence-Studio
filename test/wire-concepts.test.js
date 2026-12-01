@@ -54,88 +54,88 @@ const open = () => {
   };
   const aria = (label) => q('select, input').find((n) => n.getAttribute('aria-label') === label);
   const feed = async (input, items) => { Object.defineProperty(input, 'files', { value: items, configurable: true }); fire(input); await tick(); };
-  const loadPackage = () => feed(aria('Concept package file'), [{ text: async () => pkgText() }]);
+  const loadPackage = () => feed(aria('Clinical item package file'), [{ text: async () => pkgText() }]);
   const loadMarket = () => feed(q('#catalogue input')[0], picked(market()).map((i) => ({ webkitRelativePath: i.path, name: i.path, text: async () => i.text })));
   const choose = (sel, value) => { sel.value = value; fire(sel); };
   return { dom, document, q, fire, btn, set, fill, tick, aria, loadPackage, loadMarket, choose, downloads, status: () => document.getElementById('status').textContent };
 };
 
-test('1 the page has the field select and the concept package input', () => {
+test('1 the page has the field select and the clinical item package input', () => {
   const { aria } = open();
-  assert.ok(aria('Field for the concept'));
-  assert.ok(aria('Concept package file'));
-  assert.ok(aria('Concept'));
+  assert.ok(aria('Field for the clinical item'));
+  assert.ok(aria('Clinical item package file'));
+  assert.ok(aria('Clinical item'));
 });
 
 test('2 a pick with no element says to start or open one', async () => {
   const p = open();
   await p.loadPackage();
-  p.choose(p.aria('Concept'), 'glucose');
+  p.choose(p.aria('Clinical item'), 'glucose');
   assert.equal(p.status(), 'Start or open an element first.');
 });
 
 test('3 New, load a package, pick: built field carries the binding in the saved workspace file', async () => {
   const p = open();
-  p.btn('New element').click();
+  p.btn('New question set').click();
   p.fill();
   await p.loadPackage();
-  p.choose(p.aria('Concept'), 'glucose');
+  p.choose(p.aria('Clinical item'), 'glucose');
   assert.equal(p.status(), 'Set concept Glucose (glucose) on field 1.');
   p.btn('Check and build').click();
-  p.btn('Save to workspace').click();
+  p.btn('Save to work file').click();
   assert.match(p.status(), /^Saved demo\.element@0\.1\.0 /);
-  p.btn('Save workspace').click();
+  p.btn('Save work file').click();
   const file = JSON.parse(await p.downloads[0].blob.text());
   assert.deepEqual(file.artefacts[0].artefact.fields[0].concept, BINDING);
 });
 
 test('4 a pick after a build clears the build', async () => {
   const p = open();
-  p.btn('New element').click();
+  p.btn('New question set').click();
   p.fill();
   await p.loadPackage();
   p.btn('Check and build').click();
-  p.choose(p.aria('Concept'), 'creatinine');
-  p.btn('Save to workspace').click();
+  p.choose(p.aria('Clinical item'), 'creatinine');
+  p.btn('Save to work file').click();
   assert.equal(p.status(), 'Build the element first.');
 });
 
 test('5 Add field gives two entries; a pick on field 2 leaves field 1 without a concept', async () => {
   const p = open();
-  p.btn('New element').click();
+  p.btn('New question set').click();
   await p.loadPackage();
   p.btn('Add field').click();
-  const fieldSel = p.aria('Field for the concept');
+  const fieldSel = p.aria('Field for the clinical item');
   assert.equal(fieldSel.querySelectorAll('option').length, 2);
   p.choose(fieldSel, '1');
-  p.choose(p.aria('Concept'), 'glucose');
+  p.choose(p.aria('Clinical item'), 'glucose');
   assert.equal(p.status(), 'Set concept Glucose (glucose) on field 2.');
   p.choose(fieldSel, '0');
-  assert.equal(p.aria('Concept').value, '');
+  assert.equal(p.aria('Clinical item').value, '');
   p.choose(fieldSel, '1');
-  assert.equal(p.aria('Concept').value, 'glucose');
+  assert.equal(p.aria('Clinical item').value, 'glucose');
 });
 
 test('6 Open from the catalogue shows an existing concept selected', async () => {
   const p = open();
   await p.loadPackage();
   await p.loadMarket();
-  const pick = p.q('#editor select').find((s) => s.getAttribute('aria-label') === 'Element in the loaded catalogue');
+  const pick = p.q('#editor select').find((s) => s.getAttribute('aria-label') === 'Question set in the loaded catalogue');
   pick.value = 'dm.core@0.1.0';
   p.btn('Open').click();
-  assert.equal(p.aria('Concept').value, 'glucose');
+  assert.equal(p.aria('Clinical item').value, 'glucose');
 });
 
 test('7 a non-draft element refuses the pick and keeps its concept', async () => {
   const p = open();
   await p.loadPackage();
   await p.loadMarket();
-  const pick = p.q('#editor select').find((s) => s.getAttribute('aria-label') === 'Element in the loaded catalogue');
+  const pick = p.q('#editor select').find((s) => s.getAttribute('aria-label') === 'Question set in the loaded catalogue');
   pick.value = 'dm.core@0.2.0';
   p.btn('Open').click();
-  p.choose(p.aria('Concept'), 'creatinine');
+  p.choose(p.aria('Clinical item'), 'creatinine');
   assert.equal(p.status(), 'Only a draft can be edited.');
-  assert.equal(p.aria('Concept').value, 'glucose');
+  assert.equal(p.aria('Clinical item').value, 'glucose');
 });
 
 test('8 index.html equals a fresh build', () => {

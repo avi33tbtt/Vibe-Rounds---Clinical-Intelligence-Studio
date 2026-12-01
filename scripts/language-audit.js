@@ -212,7 +212,7 @@ export async function audit(dirs) {
     for (const [sub, re] of p.code) {
       const d = join(dir, sub);
       if (!existsSync(d)) continue;
-      for (const f of readdirSync(d).filter((x) => re.test(x)).sort()) {
+      for (const f of readdirSync(d).filter((x) => re.test(x) && !/glossary/.test(x)).sort()) { // the glossary files list the jargon words on purpose (U2.3)
         n += 1;
         for (const s of proseStrings(readFileSync(join(d, f), 'utf8'))) {
           const hits = findTerms(s.text);

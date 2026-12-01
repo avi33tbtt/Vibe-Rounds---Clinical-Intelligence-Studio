@@ -80,12 +80,12 @@ test('7 arguments: unknown option and a missing value are refused', () => {
   assert.throws(() => parseArgs(['--out']), /needs a value/);
 });
 
-test('8 on this repo alone: Studio first screen shows "market" and "workspace"; the run is repeatable; nothing reaches the network', async () => {
+test('8 on this repo alone: the run is repeatable, the first screen no longer shows "market" or "workspace" (U2.4a), code still has hits; nothing reaches the network', async () => {
   const a = await audit({ studio: ROOT, ccis: null, emr: null });
   const b = await audit({ studio: ROOT, ccis: null, emr: null });
   assert.deepEqual(a, b);
   const first = a.found.filter((f) => f.via === 'first screen').flatMap((f) => f.hits.map((h) => h.id));
-  assert.ok(first.includes('market / marketplace') && first.includes('workspace'));
+  assert.ok(!first.includes('market / marketplace') && !first.includes('workspace'));
   assert.ok(a.found.some((f) => f.via === 'in code' && f.where.startsWith('src/')));
   const src = readFileSync(new URL('../scripts/language-audit.js', import.meta.url), 'utf8').replace(/^\s*\/\/.*$/gm, '');
   for (const bad of [/\bDate\b/, /Math\.random/, /node:(?:https?|net|dgram|dns)/, /\beval\b/]) assert.doesNotMatch(src, bad);

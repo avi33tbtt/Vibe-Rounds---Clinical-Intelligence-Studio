@@ -34,7 +34,7 @@ const setup = ({ workspace, catalogue = null } = {}) => {
   const state = { workspace, catalogue }, said = [], got = [];
   const m = mountPublish({ document, root: document.getElementById('r'), getCatalogue: () => state.catalogue, getWorkspace: () => state.workspace, say: (s) => said.push(s), download: (f) => got.push(f.name) });
   const rows = () => [...document.querySelectorAll('tbody tr')].map((r) => r.children[0].textContent);
-  const build = () => [...document.querySelectorAll('button')].find((b) => b.textContent === 'Build publish bundle').click();
+  const build = () => [...document.querySelectorAll('button')].find((b) => b.textContent === 'Build share package').click();
   return { dom, document, state, m, said, got, rows, build, text: () => document.body.textContent };
 };
 

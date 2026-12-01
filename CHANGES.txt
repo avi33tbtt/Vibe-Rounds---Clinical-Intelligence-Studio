@@ -1,5 +1,41 @@
-Studio changes for task U2.3c (glossary in the EMR page), 2026-12-01
-Paths are relative to the Studio repo root. Only the plan file changes in Studio; the work is in the EMR zip.
+Studio changes for task U2.4a (plain display names on the Studio first screen), 2026-12-01
+Paths are relative to the Studio repo root. index.html and docs/LANGUAGE-AUDIT.md are GENERATED (npm run build; node scripts/language-audit.js).
+After unzipping: npm run build:check ; npm test   (expect 580 pass, 0 fail)
 
-changed  INTEGRATION_UX_PLAN.md       (U2.3c and U2.3 ticked; Progress log row)
-changed  CHANGES.txt                  (this file)
+changed  CHANGES.txt
+changed  INTEGRATION_UX_PLAN.md
+changed  docs/LANGUAGE-AUDIT.md
+changed  index.html
+changed  scripts/language-audit.js
+changed  src/catalogue-view.js
+changed  src/check-panel.js
+changed  src/composition-mount.js
+changed  src/composition-results-view.js
+changed  src/concept-picker.js
+changed  src/concept-report.js
+changed  src/field-concepts.js
+changed  src/pathway-composer.js
+changed  src/publish-mount.js
+changed  src/rule-composer.js
+changed  src/studio-app.js
+changed  src/studio-app.template.html
+changed  test/composition-mount.test.js
+changed  test/field-concepts.test.js
+changed  test/file-fed-hostile.test.js
+changed  test/language-audit.test.js
+changed  test/page-mounts.test.js
+changed  test/pathway-composer.test.js
+changed  test/publish-mount.test.js
+changed  test/publish-terminology.test.js
+changed  test/rule-composer.test.js
+changed  test/studio-browser.test.js
+changed  test/wire-catalogue.test.js
+changed  test/wire-check.test.js
+changed  test/wire-composer.test.js
+changed  test/wire-composition.test.js
+changed  test/wire-concepts.test.js
+changed  test/wire-editor.test.js
+changed  test/wire-publish.test.js
+changed  test/wire-rules.test.js
+changed  test/workspace-file.test.js
+new      test/display-names.test.js

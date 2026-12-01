@@ -7,8 +7,8 @@ import { validateArtefact } from '../vendor/ccis/ccis-validator.js';
 
 export const MAX_PACKAGE_CHARS = 1_000_000;
 export const PICKER_SENTENCES = Object.freeze({
-  notPackage: 'The file is not a concept package.',
-  tooLarge: 'The concept package file is too large.',
+  notPackage: 'The file is not a clinical item package.',
+  tooLarge: 'The clinical item package file is too large.',
   notLocal: 'The package is not for the local code system.',
   failed: 'The package did not pass the CCIS checks.',
   read: 'The file could not be read.',
@@ -57,20 +57,20 @@ export function mountConceptPicker({ document, root, onState = () => {}, onPick 
   const input = el('input');
   input.type = 'file';
   input.accept = '.json';
-  input.setAttribute('aria-label', 'Concept package file');
+  input.setAttribute('aria-label', 'Clinical item package file');
   const select = el('select');
-  select.setAttribute('aria-label', 'Concept');
-  const note = el('p', 'No concept package is loaded.', 'muted');
-  root.append(el('span', 'Concept package: '), input, text(' '), select, note);
+  select.setAttribute('aria-label', 'Clinical item');
+  const note = el('p', 'No clinical item package is loaded.', 'muted');
+  root.append(el('span', 'Clinical item package: '), input, text(' '), select, note);
   let pkg = null;
   const fill = (selected = '') => {
-    const none = el('option', '(no concept)');
+    const none = el('option', '(no clinical item)');
     none.value = '';
     const rows = (pkg?.concepts ?? []).map((k) => { const o = el('option', `${labelFirst(k.display, k.key)}${k.deprecated ? ' (deprecated)' : ''}`); o.value = k.key; o.disabled = k.deprecated; return o; });
     select.replaceChildren(none, ...rows);
     select.value = selected;
   };
-  const setPackage = (p) => { pkg = p; fill(); note.textContent = p ? `Loaded ${p.id}@${p.version}: ${p.concepts.length} concepts.` : 'No concept package is loaded.'; onState({ package: p }); };
+  const setPackage = (p) => { pkg = p; fill(); note.textContent = p ? `Loaded ${p.id}@${p.version}: ${p.concepts.length} concepts.` : 'No clinical item package is loaded.'; onState({ package: p }); };
   input.addEventListener('change', async () => {
     const f = (input.files ?? [])[0];
     if (!f) return;

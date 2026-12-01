@@ -45,7 +45,7 @@ export function mountCompositionResults({ document, root, onEdit = () => {}, get
       tbody.append(tr);
     }
     const head = el('thead'); const hr = el('tr');
-    for (const h of ['Concept', 'Status', 'Owner', 'Users', 'Unit', 'Choice']) hr.append(el('th', h));
+    for (const h of ['Clinical item', 'Status', 'Owner', 'Users', 'Unit', 'Choice']) hr.append(el('th', h));
     head.append(hr);
     const table = el('table'); table.append(head, tbody);
     const list = (items, cls) => { const u = el('ul'); for (const t of items) u.append(el('li', t, cls)); return u; };

@@ -43,18 +43,18 @@ if (editorRoot) {
   let form = null;
   let built = null;
   const button = (title) => { const b = el('button', title); b.type = 'button'; return b; };
-  const [newBtn, openBtn, saveBtn] = [button('New element'), button('Open'), button('Save to workspace')];
+  const [newBtn, openBtn, saveBtn] = [button('New question set'), button('Open'), button('Save to work file')];
   const pick = el('select');
-  pick.setAttribute('aria-label', 'Element in the loaded catalogue');
+  pick.setAttribute('aria-label', 'Question set in the loaded catalogue');
   const bar = el('div');
   bar.append(newBtn, text(' '), pick, text(' '), openBtn, text(' '), saveBtn);
   const fileBar = el('div');
-  const saveFileBtn = button('Save workspace');
+  const saveFileBtn = button('Save work file');
   const openFile = el('input');
   openFile.type = 'file';
   openFile.accept = '.json';
-  openFile.setAttribute('aria-label', 'Open workspace');
-  fileBar.append(saveFileBtn, text(' Open workspace: '), openFile);
+  openFile.setAttribute('aria-label', 'Open work file');
+  fileBar.append(saveFileBtn, text(' Open work file: '), openFile);
   const conceptRoot = el('div');
   const viewRoot = el('div');
   const checkRoot = el('div');
@@ -93,7 +93,7 @@ if (editorRoot) {
   };
   refill();
 
-  newBtn.addEventListener('click', () => { show(newForm()); say('New element. Fill in the form, then Check and build.'); });
+  newBtn.addEventListener('click', () => { show(newForm()); say('New question set. Fill in the form, then Check and build.'); });
   openBtn.addEventListener('click', () => {
     const r = pick.value === '' ? { ok: false } : openFromCatalogue(current, pick.value);
     if (!r.ok) { say('Choose an element from the loaded catalogue first.'); return; }

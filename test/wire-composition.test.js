@@ -61,12 +61,12 @@ const open = () => {
   const fillTexts = () => { for (const [n, v] of Object.entries(TEXT)) cset(`text.${n}`, v); };
   const pickAdd = (id) => { const s = c('select').find((x) => x.getAttribute('data-edit') === 'pick'); s.value = id; fire(s); cbtn('Add element').click(); };
   const saveElement = () => {
-    ebtn('New element').click();
+    ebtn('New question set').click();
     for (const [n, v] of Object.entries({ id: 'demo.element', name: 'Demo', version: '0.1.0', publisherName: 'Synthetic', purpose: 'P.', setting: 'S.', population: 'Q.', rationale: 'R.', origin: 'O', basis: 'B' })) eset(`text.${n}`, v);
     eset('fields.0.key', 'demoKey'); eset('fields.0.label', 'Demo label');
     for (const [name, value] of [['epistemic', 'absent'], ['sourceClasses', 'clinician-entered']]) { const x = e('input[type="checkbox"]').find((y) => y.getAttribute('data-name') === name && y.value === value); x.checked = true; fire(x); }
     ebtn('Check and build').click();
-    ebtn('Save to workspace').click();
+    ebtn('Save to work file').click();
   };
   const status = () => document.getElementById('status').textContent;
   return { dom, document, q, c, e, k, feed, kbtn, kname, kset, kfill, kpick, compose, text: () => document.getElementById('composition').textContent, cbtn, ebtn, cwhere, cset, fillTexts, pickAdd, saveElement, loadMarket, status, calls };
@@ -76,7 +76,7 @@ const open = () => {
 test('1 the built page has the composition section with its three buttons', () => {
   const p = open();
   assert.ok(p.document.getElementById('composition'));
-  for (const b of ['New composition', 'Compose', 'Save to workspace']) assert.ok(p.kbtn(b), b);
+  for (const b of ['New composition', 'Compose', 'Save to work file']) assert.ok(p.kbtn(b), b);
 });
 
 test('2 a loaded market fills the Add list; two pathways compose to Ready and Built', async () => {
@@ -89,13 +89,13 @@ test('2 a loaded market fills the Add list; two pathways compose to Ready and Bu
   assert.ok(p.text().includes('Group: Ready') && p.text().includes('Pathway: Built'));
 });
 
-test('3 Save puts the group then the pathway in the workspace; Save workspace reports the same count', async () => {
+test('3 Save puts the group then the pathway in the workspace; Save work file reports the same count', async () => {
   const p = open();
   await p.loadMarket(READY());
   p.compose(K);
-  p.kbtn('Save to workspace').click();
+  p.kbtn('Save to work file').click();
   assert.ok(/Saved demo\.group@0\.1\.0 .*\(1 artefacts\)\..* Saved demo\.composed@0\.1\.0 .*\(2 artefacts\)/.test(p.status()), p.status());
-  p.q('button').find((b) => b.textContent === 'Save workspace').click();
+  p.q('button').find((b) => b.textContent === 'Save work file').click();
   assert.ok(p.status().includes('2 artefacts'), p.status());
 });
 
@@ -106,7 +106,7 @@ test('4 an element saved in the editor and a pathway saved in the composer are o
   p.fillTexts();
   p.pickAdd('demo.element');
   p.cbtn('Build pathway').click();
-  p.cbtn('Save to workspace').click();
+  p.cbtn('Save to work file').click();
   p.kbtn('New composition').click();
   const sel = p.k('select').find((x) => x.getAttribute('data-edit') === 'pick');
   assert.deepEqual([...sel.options].map((o) => o.value), ['demo.path@0.1.0']);
@@ -132,7 +132,7 @@ test('6 an edit after Compose clears the results and Save says to compose first'
   p.compose(K);
   p.kset('purpose', 'Changed.');
   assert.ok(!p.text().includes('Group: Ready'));
-  p.kbtn('Save to workspace').click();
+  p.kbtn('Save to work file').click();
   assert.equal(p.status(), 'Compose first.');
 });
 

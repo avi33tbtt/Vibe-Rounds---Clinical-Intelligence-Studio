@@ -9,9 +9,9 @@ export const NO_FORM = 'Start or open an element first.';
 export function mountFieldConcepts({ document, root, getForm, onChange, say }) {
   const { el, text } = makeDom(document);
   const fieldSel = el('select');
-  fieldSel.setAttribute('aria-label', 'Field for the concept');
+  fieldSel.setAttribute('aria-label', 'Field for the clinical item');
   const area = el('div');
-  root.append(el('span', 'Field for the concept: '), fieldSel, text(' '), area);
+  root.append(el('span', 'Field for the clinical item: '), fieldSel, text(' '), area);
   const index = () => Number(fieldSel.value) || 0;
   let picker = null;
   const refresh = () => {

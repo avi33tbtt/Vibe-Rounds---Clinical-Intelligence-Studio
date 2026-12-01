@@ -54,22 +54,22 @@ const open = () => {
   const ebtn = (t) => e('button').find((b) => b.textContent === t);
   const rwhere = (x) => r('[data-where]').find((n) => n.getAttribute('data-where') === x);
   const rset = (x, v) => { const n = rwhere(x); n.value = v; fire(n); };
-  const rpick = () => r('select').find((s) => s.getAttribute('aria-label') === 'Rule pack in the loaded catalogue');
+  const rpick = () => r('select').find((s) => s.getAttribute('aria-label') === 'Record checks in the loaded catalogue');
   const feed = async (input, items) => { Object.defineProperty(input, 'files', { value: items, configurable: true }); fire(input); await tick(); };
   const loadMarket = (list) => feed(q('#catalogue input')[0], picked(market(list)).map((i) => ({ webkitRelativePath: i.path, name: i.path, text: async () => i.text })));
   const openPack = () => { rpick().value = KEY; rbtn('Open').click(); };
   const status = () => document.getElementById('status').textContent;
   const eset = (x, v) => { const n = e('[data-where]').find((y) => y.getAttribute('data-where') === x); n.value = v; fire(n); };
   const savePathway = () => {
-    ebtn('New element').click();
+    ebtn('New question set').click();
     for (const [n, v] of Object.entries({ id: 'demo.element', name: 'Demo', version: '0.1.0', publisherName: 'Synthetic', purpose: 'P.', setting: 'S.', population: 'Q.', rationale: 'R.', origin: 'O', basis: 'B' })) eset(`text.${n}`, v);
     eset('fields.0.key', 'demoKey'); eset('fields.0.label', 'Demo label');
     for (const [name, value] of [['epistemic', 'absent'], ['sourceClasses', 'clinician-entered']]) { const x = e('input[type="checkbox"]').find((y) => y.getAttribute('data-name') === name && y.value === value); x.checked = true; fire(x); }
-    ebtn('Check and build').click(); ebtn('Save to workspace').click();
+    ebtn('Check and build').click(); ebtn('Save to work file').click();
     cbtn('New pathway').click();
     for (const [n, v] of Object.entries(PTEXT)) { const t = c('[data-where]').find((y) => y.getAttribute('data-where') === `text.${n}`); t.value = v; fire(t); }
     const s = c('select').find((x) => x.getAttribute('data-edit') === 'pick'); s.value = 'demo.element'; fire(s);
-    cbtn('Add element').click(); cbtn('Build pathway').click(); cbtn('Save to workspace').click();
+    cbtn('Add element').click(); cbtn('Build pathway').click(); cbtn('Save to work file').click();
   };
   return { dom, document, q, r, c, rbtn, cbtn, rwhere, rset, rpick, feed, tick, fire, loadMarket, openPack, status, savePathway, calls };
 };
@@ -78,7 +78,7 @@ const CATALOGUE = () => [mk('demo.a'), pathwayArtefact(), json(rulePack(SPEC()))
 test('1 the built page has the rules section with its six buttons', () => {
   const p = open();
   assert.ok(p.document.getElementById('rules'));
-  for (const b of ['New rule pack', 'Open', 'Build rule pack', 'Save to workspace', 'Check', 'Run']) assert.ok(p.rbtn(b), b);
+  for (const b of ['New record checks', 'Open', 'Build record checks', 'Save to work file', 'Check', 'Run']) assert.ok(p.rbtn(b), b);
 });
 
 test('2 a loaded catalogue fills the rules select; Open shows its rules; the composer select lists only pathways', async () => {
@@ -95,37 +95,37 @@ test('2 a loaded catalogue fills the rules select; Open shows its rules; the com
 
 test('3 a pathway saved in the composer appears in the rule scope Add list', () => {
   const p = open();
-  p.rbtn('New rule pack').click();
+  p.rbtn('New record checks').click();
   const pickOf = () => p.r('select').find((x) => x.getAttribute('data-edit') === 'pick');
   assert.deepEqual([...pickOf().options].map((o) => o.value), []);
   p.savePathway();
-  p.rbtn('New rule pack').click();
+  p.rbtn('New record checks').click();
   assert.deepEqual([...pickOf().options].map((o) => o.value), ['demo.path']);
 });
 
 test('4 an incomplete form shows an error; an opened pack builds and Check shows the table', async () => {
   const p = open();
   await p.loadMarket(CATALOGUE());
-  p.rbtn('New rule pack').click();
-  p.rbtn('Build rule pack').click();
+  p.rbtn('New record checks').click();
+  p.rbtn('Build record checks').click();
   assert.match(p.status(), /could not be built/);
   assert.ok(p.r('.error').length > 0);
   p.openPack();
-  p.rbtn('Build rule pack').click();
+  p.rbtn('Build record checks').click();
   assert.match(p.status(), /not been checked/);
   p.rbtn('Check').click();
   assert.match(p.status(), /^Checked: /);
   assert.ok(p.r('table').length > 0);
 });
 
-test('5 Save puts the pack in the workspace and Save workspace reports the same count', async () => {
+test('5 Save puts the pack in the workspace and Save work file reports the same count', async () => {
   const p = open();
   await p.loadMarket(CATALOGUE());
   p.openPack();
-  p.rbtn('Build rule pack').click();
-  p.rbtn('Save to workspace').click();
+  p.rbtn('Build record checks').click();
+  p.rbtn('Save to work file').click();
   assert.match(p.status(), /Saved demo\.rules@0\.1\.0 to the workspace \(1 artefacts\)\. Nothing has been published\./);
-  const save = p.q('#editor button').find((b) => b.textContent === 'Save workspace');
+  const save = p.q('#editor button').find((b) => b.textContent === 'Save work file');
   assert.ok(save);
   save.click();
   assert.match(p.status(), /1 artefacts/);
@@ -136,7 +136,7 @@ test('6 editing the pack text clears the Check result', async () => {
   const p = open();
   await p.loadMarket(CATALOGUE());
   p.openPack();
-  p.rbtn('Build rule pack').click();
+  p.rbtn('Build record checks').click();
   p.rbtn('Check').click();
   assert.ok(p.r('table').length > 0);
   p.rset('text.name', 'Changed');
@@ -165,7 +165,7 @@ test('8 hostile typed text creates no node, storage or network call', async () =
   p.rset('text.name', bad);
   p.rset('text.sourceNote', bad);
   assert.equal(p.rwhere('text.name').value, bad);
-  p.rbtn('Build rule pack').click();
+  p.rbtn('Build record checks').click();
   p.rbtn('Check').click();
   assert.equal(p.q('img').length, 0);
   assert.equal(p.q('script').length, 1); // the page's own script only

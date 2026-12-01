@@ -48,12 +48,12 @@ test('1 with all three places present the three sections are drawn', () => {
   const t = setup();
   assert.ok(t.btns('composer').includes('New pathway'));
   assert.ok(t.btns('composition').includes('New composition'));
-  assert.ok(t.btns('rules').includes('New rule pack'));
+  assert.ok(t.btns('rules').includes('New record checks'));
 });
 
 test('2 a missing place is skipped without an error', () => {
   const t = setup({ ids: ['rules'] });
-  assert.deepEqual([t.btns('composer').length, t.btns('rules').includes('New rule pack')], [0, true]);
+  assert.deepEqual([t.btns('composer').length, t.btns('rules').includes('New record checks')], [0, true]);
   assert.doesNotThrow(() => t.s.refill());
 });
 

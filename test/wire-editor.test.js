@@ -54,35 +54,35 @@ const open = () => {
 test('1 the page has the editor section, New, Open, Save and a status', () => {
   const { document, btn, status } = open();
   assert.ok(document.querySelector('section#editor'));
-  for (const t of ['New element', 'Open', 'Save to workspace']) assert.ok(btn(t), t);
+  for (const t of ['New question set', 'Open', 'Save to work file']) assert.ok(btn(t), t);
   assert.ok(document.querySelector('#editor select'));
   assert.ok(status().length > 0);
 });
 
 test('2 New, typed values and Check and build give the built sentence, then Save keeps it in the workspace', () => {
   const { document, btn, fill, status } = open();
-  btn('New element').click();
+  btn('New question set').click();
   fill();
   btn('Check and build').click();
   assert.match(document.body.textContent, /Built a contextual element \(demo\.element@0\.1\.0\)/);
-  btn('Save to workspace').click();
+  btn('Save to work file').click();
   assert.equal(status(), 'Saved demo.element@0.1.0 to the workspace (1 artefacts). Nothing has been published.');
 });
 
 test('3 Save before a build says to build first', () => {
   const { btn, status } = open();
-  btn('New element').click();
-  btn('Save to workspace').click();
+  btn('New question set').click();
+  btn('Save to work file').click();
   assert.equal(status(), 'Build the element first.');
 });
 
 test('4 an edit after a build clears it, so Save is refused again', () => {
   const { btn, fill, set, status } = open();
-  btn('New element').click();
+  btn('New question set').click();
   fill();
   btn('Check and build').click();
   set('text.purpose', 'Changed.');
-  btn('Save to workspace').click();
+  btn('Save to work file').click();
   assert.equal(status(), 'Build the element first.');
 });
 
@@ -92,7 +92,7 @@ test('5 a picked market fills the Open list; opening a draft shows its fields an
   assert.deepEqual([...q('#editor select')[0].querySelectorAll('option')].map((o) => o.value), ['dm.core@0.1.0', 'dm.core@0.2.0']);
   q('#editor select')[0].value = 'dm.core@0.1.0';
   btn('Open').click();
-  assert.equal(q('#editor details').filter((d) => d.querySelector('summary')?.textContent !== 'Concept ownership').length, 1);
+  assert.equal(q('#editor details').filter((d) => d.querySelector('summary')?.textContent !== 'Who defines this question').length, 1);
   assert.equal(where('text.id').value, 'dm.core');
   assert.equal(where('fields.0.key').value, 'demoKey');
   assert.equal(where('text.id').disabled, false);
@@ -108,7 +108,7 @@ test('6 a non-draft opens read-only and Save says nothing was saved', async () =
   btn('Open').click();
   assert.match(status(), /read-only/);
   assert.equal(q('#editor [data-edit]').every((c) => c.disabled), true);
-  btn('Save to workspace').click();
+  btn('Save to work file').click();
   assert.equal(status(), 'Only a draft can be edited. Nothing was saved.');
 });
 

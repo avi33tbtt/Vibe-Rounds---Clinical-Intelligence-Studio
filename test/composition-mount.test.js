@@ -42,7 +42,7 @@ const ready = (t) => { t.btn('New composition').click(); t.fill(); K.forEach(t.p
 
 test('1 the mount draws the bar; New shows the inputs', () => {
   const t = setup();
-  for (const b of ['New composition', 'Compose', 'Save to workspace']) assert.ok(t.btn(b), b);
+  for (const b of ['New composition', 'Compose', 'Save to work file']) assert.ok(t.btn(b), b);
   assert.equal(t.name('scope'), undefined);
   t.btn('New composition').click();
   assert.ok(t.name('scope'));
@@ -95,7 +95,7 @@ test('5 any accepted edit clears the results', () => {
   assert.ok(t.text().includes('Group: Ready'));
   t.set('purpose', 'Changed.');
   assert.ok(!t.text().includes('Group: Ready'));
-  t.btn('Save to workspace').click();
+  t.btn('Save to work file').click();
   assert.equal(t.said.at(-1), COMPOSE_FIRST);
   assert.equal(t.saved.length, 0);
   t.btn('Compose').click();
@@ -117,21 +117,21 @@ test('6 two owners: Compose is blocked; choose recomposes and shows the revision
 
 test('7 Save is refused before Compose and when not ready; a ready compose saves group then pathway', () => {
   const t = setup();
-  t.btn('Save to workspace').click();
+  t.btn('Save to work file').click();
   assert.equal(t.said.at(-1), COMPOSE_FIRST);
   const u = setup(TWO());
   ready(u);
-  u.btn('Save to workspace').click();
+  u.btn('Save to work file').click();
   assert.equal(u.said.at(-1), CANNOT_SAVE);
   assert.equal(u.saved.length, 0);
   const s = u.q('select').find((x) => x.hasAttribute('data-concept'));
   s.value = 'e.one\u0000a';
   u.btn('Choose').click();
-  u.btn('Save to workspace').click();
+  u.btn('Save to work file').click();
   assert.equal(u.said.at(-1), CANNOT_SAVE);
   assert.equal(u.saved.length, 0);
   ready(t);
-  t.btn('Save to workspace').click();
+  t.btn('Save to work file').click();
   assert.deepEqual(t.saved.map((a) => a.manifest.type), ['element-group', 'pathway']);
   assert.equal(t.said.at(-1), 'Saved element-group. Saved pathway.');
 });

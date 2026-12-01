@@ -8,7 +8,7 @@ import { emptyMarket, publishArtefact, indexText } from '../vendor/ccis/ccis-mar
 import { buildApp } from '../scripts/build-app.js';
 
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-const READY = 'Ready. No market is loaded and nothing has been run.';
+const READY = 'Ready. No shared library is loaded and nothing has been run.';
 const mk = (id) => JSON.parse(JSON.stringify(element({
   manifest: { id, name: 'Demo element', type: 'contextual-element', version: '0.1.0', publisher: { name: 'Synthetic test publisher' }, standard: { version: '0.1.0' }, status: 'draft' },
   intent: { purpose: 'Demonstration.', setting: 'Any.', population: 'Synthetic.', exclusions: [], rationale: 'Demonstration only.' },

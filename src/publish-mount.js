@@ -9,7 +9,7 @@ import { renderPublishView } from './publish-view.js';
 
 export const BUILT_NOTE = 'Build again after any change.';
 export const TERMS_NOTES = Object.freeze({
-  none: 'No terminology package is chosen. The EMR file will list value-set blockers for code fields.',
+  none: 'No terminology package is chosen. The EMR file will list value-set problems to fix first for code fields.',
   chosen: 'A terminology package is chosen. Build again to use it.',
   tooLarge: 'That terminology file is too large. The earlier choice was not changed.',
   read: 'That terminology file could not be read. The earlier choice was not changed.',
@@ -29,7 +29,7 @@ export function mountPublish({ document, root, getCatalogue, getWorkspace, say, 
     if (f.size > PACKAGE_LIMITS.bytes) { note.textContent = TERMS_NOTES.tooLarge; return; }
     try { terminology = await f.text(); note.textContent = TERMS_NOTES.chosen; } catch { note.textContent = TERMS_NOTES.read; }
   });
-  const btn = el('button', 'Build publish bundle');
+  const btn = el('button', 'Build share package');
   btn.type = 'button';
   const bar = el('div');
   bar.append(el('span', 'Terminology package (for the EMR file): '), input, note, btn);

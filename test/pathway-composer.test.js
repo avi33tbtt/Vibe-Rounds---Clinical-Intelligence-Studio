@@ -40,7 +40,7 @@ const fillText = (t) => { for (const [n, v] of Object.entries(TEXT)) t.set(`text
 
 test('1 the mount draws the bar and the three views; New shows an editable form', () => {
   const t = setup();
-  for (const b of ['New pathway', 'Open', 'Save to workspace', 'Build pathway', 'Check']) assert.ok(t.btn(b), b);
+  for (const b of ['New pathway', 'Open', 'Save to work file', 'Build pathway', 'Check']) assert.ok(t.btn(b), b);
   assert.equal(t.q('[data-where="text.id"]').length, 0);
   t.btn('New pathway').click();
   assert.ok(t.where('text.id'));
@@ -94,7 +94,7 @@ test('5 Check after Build shows the eight-layer result; any edit clears it', () 
   const before = t.q('table').length;
   t.set('text.scope', 'Other scope.');
   assert.ok(t.q('table').length < before);
-  t.btn('Save to workspace').click();
+  t.btn('Save to work file').click();
   assert.equal(t.said.at(-1), BUILD_FIRST);
 });
 
@@ -114,11 +114,11 @@ test('6 Open shows a catalogue pathway; an empty choice is refused', () => {
 test('7 Save is refused before Build and when read-only; after Build onSave runs once and its sentence is said', () => {
   const t = setup();
   t.btn('New pathway').click();
-  t.btn('Save to workspace').click();
+  t.btn('Save to work file').click();
   assert.equal(t.saved.length, 0);
   fillText(t); t.add('demo.a');
   t.btn('Build pathway').click();
-  t.btn('Save to workspace').click();
+  t.btn('Save to work file').click();
   assert.equal(t.saved.length, 1);
   assert.equal(t.saved[0].manifest.id, 'demo.path');
   assert.equal(t.said.at(-1), 'Saved it.');
@@ -127,7 +127,7 @@ test('7 Save is refused before Build and when read-only; after Build onSave runs
   const ro = setup({ catalogue: catalogueOf([A, pw]) });
   ro.m.refill();
   ro.btn('Open').click();
-  ro.btn('Save to workspace').click();
+  ro.btn('Save to work file').click();
   assert.equal(ro.said.at(-1), CANNOT_SAVE);
   assert.equal(ro.saved.length, 0);
 });

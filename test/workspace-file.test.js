@@ -37,7 +37,7 @@ const open = () => {
     set('fields.0.key', 'demoKey'); set('fields.0.label', 'Demo label');
     for (const [name, value] of [['epistemic', 'absent'], ['sourceClasses', 'clinician-entered']]) { const c = q('input[type="checkbox"]').find((x) => x.getAttribute('data-name') === name && x.value === value); c.checked = true; fire(c); }
   };
-  const saveOne = () => { btn('New element').click(); fill(); btn('Check and build').click(); btn('Save to workspace').click(); };
+  const saveOne = () => { btn('New question set').click(); fill(); btn('Check and build').click(); btn('Save to work file').click(); };
   const fileInput = () => q('#editor input[type="file"]')[0];
   const give = async (text, name = 'w.json') => { Object.defineProperty(fileInput(), 'files', { value: [{ name, text: async () => text }], configurable: true }); fire(fileInput()); await tick(); };
   return { dom, document, q, btn, saveOne, give, downloads, revoked, timers, status: () => document.getElementById('status').textContent };
@@ -47,27 +47,27 @@ const tampered = (text) => { const f = JSON.parse(text); f.artefacts[0].checksum
 const pageWorkspaceText = async () => {
   const p = open();
   p.saveOne();
-  p.btn('Save workspace').click();
+  p.btn('Save work file').click();
   return p.downloads[0].blob.text();
 };
 
-test('1 the page has Save workspace and the file input', () => {
+test('1 the page has Save work file and the file input', () => {
   const { btn, q } = open();
-  assert.ok(btn('Save workspace'));
-  assert.equal(q('#editor input[aria-label="Open workspace"]').length, 1);
+  assert.ok(btn('Save work file'));
+  assert.equal(q('#editor input[aria-label="Open work file"]').length, 1);
 });
 
-test('2 Save workspace with an empty workspace says so and downloads nothing', () => {
+test('2 Save work file with an empty workspace says so and downloads nothing', () => {
   const { btn, status, downloads } = open();
-  btn('Save workspace').click();
+  btn('Save work file').click();
   assert.equal(status(), EMPTY_SENTENCE);
   assert.equal(downloads.length, 0);
 });
 
-test('3 after Save to workspace, Save workspace downloads the F4 file and revokes the URL', async () => {
+test('3 after Save to work file, Save work file downloads the F4 file and revokes the URL', async () => {
   const p = open();
   p.saveOne();
-  p.btn('Save workspace').click();
+  p.btn('Save work file').click();
   assert.equal(p.downloads.length, 1);
   assert.equal(p.downloads[0].name, WORKSPACE_FILE_NAME);
   assert.equal(p.status(), 'Downloaded studio-workspace.json (1 artefacts). Nothing has been published.');
@@ -77,7 +77,7 @@ test('3 after Save to workspace, Save workspace downloads the F4 file and revoke
   assert.equal(JSON.parse(await p.downloads[0].blob.text()).format, 'studio-workspace/1');
 });
 
-test('4 Open workspace with that text says the count; a second open says replaced', async () => {
+test('4 Open work file with that text says the count; a second open says replaced', async () => {
   const text = await pageWorkspaceText();
   const p = open();
   await p.give(text);
@@ -94,7 +94,7 @@ test('5 bad JSON, wrong format and a tampered checksum are refused and the works
     await p.give(bad);
     assert.match(p.status(), /The workspace was not changed\.$/);
   }
-  p.btn('Save workspace').click();
+  p.btn('Save work file').click();
   assert.equal(p.downloads.length, 1);
   assert.equal(await p.downloads[0].blob.text(), text);
 });

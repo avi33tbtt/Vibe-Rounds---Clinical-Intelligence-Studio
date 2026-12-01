@@ -27,9 +27,9 @@ export const partOf = (e) => (/^rules(\.|$)/.test(e?.where) ? 1 : /^tests(\.|$)/
 export function mountRuleBuilder({ document, root, getCatalogue, getWorkspace, onSave, say }) {
   const { el, text } = makeDom(document);
   const button = (title) => { const b = el('button', title); b.type = 'button'; return b; };
-  const [newBtn, openBtn, saveBtn, buildBtn] = [button('New rule pack'), button('Open'), button('Save to workspace'), button('Build rule pack')];
+  const [newBtn, openBtn, saveBtn, buildBtn] = [button('New record checks'), button('Open'), button('Save to work file'), button('Build record checks')];
   const pick = el('select');
-  pick.setAttribute('aria-label', 'Rule pack in the loaded catalogue');
+  pick.setAttribute('aria-label', 'Record checks in the loaded catalogue');
   const bar = el('div');
   bar.append(newBtn, text(' '), pick, text(' '), openBtn, text(' '), saveBtn);
   const [basicsRoot, rulesRoot, testsRoot, buildRoot, checkRoot, testerRoot] = [el('div'), el('div'), el('div'), el('div'), el('div'), el('div')];
@@ -77,7 +77,7 @@ export function mountRuleBuilder({ document, root, getCatalogue, getWorkspace, o
   };
   refill();
 
-  newBtn.addEventListener('click', () => { show(newRuleForm()); say('New rule pack. Fill in the form, then Build.'); });
+  newBtn.addEventListener('click', () => { show(newRuleForm()); say('New record checks. Fill in the form, then Build.'); });
   openBtn.addEventListener('click', () => {
     const r = pick.value === '' ? { ok: false } : openRuleFormFromCatalogue(getCatalogue(), pick.value);
     if (!r.ok) { say(PICK_FIRST); return; }

@@ -35,7 +35,7 @@ const open = (state = {}) => {
     input.dispatchEvent(new dom.window.Event('change'));
     await new Promise((r) => setTimeout(r, 20));
   };
-  const concept = () => document.querySelector('select[aria-label="Concept"]');
+  const concept = () => document.querySelector('select[aria-label="Clinical item"]');
   const pick = (v) => { const s = concept(); s.value = v; s.dispatchEvent(new dom.window.Event('change')); };
   const clean = () => assert.equal(document.querySelectorAll('img, script, [onerror], [onclick]').length, 0);
   return { document, view, log, box, load, concept, pick, clean };
@@ -43,7 +43,7 @@ const open = (state = {}) => {
 
 test('1 a hostile field key is option text only', () => {
   const t = open({ form: form([H]) });
-  const opts = [...t.document.querySelectorAll('select[aria-label="Field for the concept"] option')];
+  const opts = [...t.document.querySelectorAll('select[aria-label="Field for the clinical item"] option')];
   assert.equal(opts.length, 1);
   assert.equal(opts[0].textContent, `Field 1: ${H}`);
   t.clean();
@@ -75,7 +75,7 @@ test('4 with no form a pick says to start or open one and changes nothing', asyn
   t.pick('glucose');
   assert.deepEqual(t.log.said, [NO_FORM]);
   assert.deepEqual(t.log.changed, []);
-  assert.equal(t.document.querySelectorAll('select[aria-label="Field for the concept"] option').length, 0);
+  assert.equal(t.document.querySelectorAll('select[aria-label="Field for the clinical item"] option').length, 0);
 });
 
 test('5 a good pick reports a sentence and a changed form; a key outside the package changes nothing', async () => {
@@ -94,7 +94,7 @@ test('5 a good pick reports a sentence and a changed form; a key outside the pac
 
 test('6 the field select follows the form: a shorter form falls back to field 1', () => {
   const t = open({ form: form(['a', 'b']) });
-  const sel = t.document.querySelector('select[aria-label="Field for the concept"]');
+  const sel = t.document.querySelector('select[aria-label="Field for the clinical item"]');
   assert.equal(sel.options.length, 2);
   sel.value = '1';
   t.box.form = form(['a']);

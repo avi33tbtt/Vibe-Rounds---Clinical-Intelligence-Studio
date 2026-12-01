@@ -153,7 +153,7 @@ test('3 a market folder through the real folder input lists in the catalogue and
   const { page, seen } = await openPage();
   await choose(page, '#catalogue input', [market]);
   assert.match(await status(page), /^Market loaded: 1 entries\./);
-  const sel = 'select[aria-label="Element in the loaded catalogue"]';
+  const sel = 'select[aria-label="Question set in the loaded catalogue"]';
   const value = await page.$eval(sel, (s) => [...s.options].find((o) => o.value !== '').value);
   await page.select(sel, value);
   await clickButton(page, '#editor', 'Open');
@@ -163,7 +163,7 @@ test('3 a market folder through the real folder input lists in the catalogue and
   await page.close();
 });
 
-test('4 Save workspace downloads the real file and Open workspace reads it back', OPTS, async () => {
+test('4 Save work file downloads the real file and Open work file reads it back', OPTS, async () => {
   const dir = temp();
   const ws = workspaceOf([mk('dm.core')]);
   const file = join(dir, 'in.json');
@@ -172,13 +172,13 @@ test('4 Save workspace downloads the real file and Open workspace reads it back'
   mkdirSync(out);
   const { page } = await openPage();
   await downloadsTo(out);
-  await choose(page, 'input[aria-label="Open workspace"]', [file]);
+  await choose(page, 'input[aria-label="Open work file"]', [file]);
   assert.equal(await status(page), 'Opened a workspace with 1 artefacts.');
-  await clickButton(page, '#editor', 'Save workspace');
+  await clickButton(page, '#editor', 'Save work file');
   assert.deepEqual(await savedFiles(out), [WORKSPACE_FILE_NAME]);
   assert.equal(readFileSync(join(out, WORKSPACE_FILE_NAME), 'utf8'), workspaceDownload(ws).text);
   assert.match(await status(page), /^Downloaded studio-workspace\.json \(1 artefacts\)\./);
-  await choose(page, 'input[aria-label="Open workspace"]', [join(out, WORKSPACE_FILE_NAME)]);
+  await choose(page, 'input[aria-label="Open work file"]', [join(out, WORKSPACE_FILE_NAME)]);
   assert.equal(await status(page), 'Opened a workspace with 1 artefacts. Your earlier workspace was replaced.');
   await page.close();
 });
@@ -191,8 +191,8 @@ test('5 a publish download is a real file named with __ for / and holds the byte
   mkdirSync(out);
   const { page } = await openPage();
   await downloadsTo(out);
-  await choose(page, 'input[aria-label="Open workspace"]', [file]);
-  await clickButton(page, '#publish', 'Build publish bundle');
+  await choose(page, 'input[aria-label="Open work file"]', [file]);
+  await clickButton(page, '#publish', 'Build share package');
   await new Promise((r) => setTimeout(r, 300));
   const rows = await page.$$eval('#publish tbody tr', (trs) => trs.map((tr) => [...tr.querySelectorAll('td')].map((td) => td.textContent)));
   const row = rows.find((r) => r[0].includes('/'));
@@ -212,9 +212,9 @@ test('6 a hostile workspace file opens as data: no dialog, no markup, no violati
   const file = join(dir, 'hostile.json');
   writeFileSync(file, saveWorkspace(workspaceOf([mk('dm.core', IMG)])));
   const { page, seen } = await openPage();
-  await choose(page, 'input[aria-label="Open workspace"]', [file]);
+  await choose(page, 'input[aria-label="Open work file"]', [file]);
   assert.equal(await status(page), 'Opened a workspace with 1 artefacts.');
-  await clickButton(page, '#publish', 'Build publish bundle');
+  await clickButton(page, '#publish', 'Build share package');
   await new Promise((r) => setTimeout(r, 300));
   assert.deepEqual(await pageIsClean(page), { bad: 0, scripts: 1, csp: [] });
   assert.deepEqual(seen.dialogs, []);

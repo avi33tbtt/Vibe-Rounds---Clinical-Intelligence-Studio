@@ -6,7 +6,7 @@
 import { makeDom } from '../vendor/ccis/ccis-app-dom.js';
 import { loadCatalogue, listByType } from './catalogue.js';
 
-export const READY = 'Ready. No market is loaded and nothing has been run.';
+export const READY = 'Ready. No shared library is loaded and nothing has been run.';
 export const EMPTY = 'This market holds no artefacts.';
 export const NOTICE = 'A loaded market is not a trusted market: a checksum shows the same bytes, not who published them or that they are safe. Validation records are software checks, not clinical safety.';
 const COLUMNS = [['id', 'ID'], ['version', 'Version'], ['status', 'Status'], ['checksumShort', 'Checksum'], ['validationSummary', 'Validation record'], ['warningCount', 'Warnings']];
@@ -59,12 +59,12 @@ export function mountCatalogueView({ document, root, onState = () => {} }) {
   input.type = 'file';
   input.multiple = true;
   input.setAttribute('webkitdirectory', '');
-  input.setAttribute('aria-label', 'Choose market folder');
+  input.setAttribute('aria-label', 'Choose shared library folder');
   const clear = el('button', 'Clear');
   clear.type = 'button';
   const result = el('div');
   result.setAttribute('aria-live', 'polite');
-  const label = el('label', 'Market folder (a copy of the market/ folder on this device): ');
+  const label = el('label', 'Shared library folder (a copy of the shared library folder on this device): ');
   label.append(input);
   root.append(el('h2', 'Catalogue'), label, text(' '), clear, result);
 

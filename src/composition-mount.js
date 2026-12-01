@@ -16,7 +16,7 @@ export const NOT_APPLIED = 'That edit was not applied.';
 export function mountComposition({ document, root, getCatalogue, getWorkspace, onSave, say }) {
   const { el, text } = makeDom(document);
   const button = (title) => { const b = el('button', title); b.type = 'button'; return b; };
-  const [newBtn, composeBtn, saveBtn] = [button('New composition'), button('Compose'), button('Save to workspace')];
+  const [newBtn, composeBtn, saveBtn] = [button('New composition'), button('Compose'), button('Save to work file')];
   const bar = el('div');
   bar.append(newBtn);
   const [inputsRoot, actionRoot, resultsRoot] = [el('div'), el('div'), el('div')];

@@ -17,67 +17,28 @@ Scanned: Studio index.html: 62 pieces of text on the first screen, 62 in the who
 
 | Term | On first screens | Elsewhere in the page (hidden until used) | In code | Apps | Proposed plain word (draft) |
 |---|---|---|---|---|---|
-| market / marketplace | 13 | 2 | 28 | CCIS, EMR, Studio | shared library |
-| concept | 13 | 0 | 15 | EMR, Studio | clinical item (label first) |
-| element | 8 | 6 | 23 | CCIS, EMR, Studio | question set |
-| workspace | 7 | 0 | 14 | Studio | work file |
-| rule pack | 4 | 0 | 12 | Studio | record checks |
+| market / marketplace | 10 | 2 | 25 | CCIS, EMR, Studio | shared library |
+| element | 5 | 6 | 20 | CCIS, EMR, Studio | question set |
 | FHIR / LLM | 3 | 38 | 1 | EMR | (developer term: hide behind Advanced) |
 | context envelope | 3 | 2 | 7 | CCIS, EMR | case snapshot |
-| concept ownership | 3 | 0 | 1 | Studio | who defines this question |
-| bundle | 2 | 5 | 14 | EMR, Studio | share package |
 | artefact | 2 | 0 | 18 | CCIS, Studio | item |
-| publish bundle | 2 | 0 | 3 | Studio | share package |
-| blocker | 1 | 0 | 3 | EMR, Studio | problem to fix first |
 | analytics package | 1 | 0 | 2 | CCIS, Studio | analysis |
 | VERIFY: PLANNED | 1 | 0 | 0 | EMR | (developer label: hide behind Advanced) |
+| bundle | 0 | 5 | 13 | EMR, Studio | share package |
 | run record | 0 | 2 | 4 | CCIS, EMR | analysis result |
+| rule pack | 0 | 0 | 8 | Studio | record checks |
+| workspace | 0 | 0 | 7 | Studio | work file |
 | checksum | 0 | 0 | 6 | CCIS, Studio | fingerprint |
+| concept | 0 | 0 | 4 | EMR, Studio | clinical item (label first) |
+| blocker | 0 | 0 | 2 | EMR | problem to fix first |
+| publish bundle | 0 | 0 | 2 | Studio | share package |
 
-Not found anywhere scanned: `pin / pinned`, `informatician`, `parameter not enabled`, `error code`.
+Not found anywhere scanned: `concept ownership`, `pin / pinned`, `informatician`, `parameter not enabled`, `error code`.
 
 ## First screens: every hit
 
 | App | Term | Where | Text |
 |---|---|---|---|
-| Studio | market / marketplace | p#status | Ready. No market is loaded and nothing has been run. |
-| Studio | market / marketplace | label | Market folder (a copy of the market/ folder on this device): |
-| Studio | market / marketplace | input[aria-label] | Choose market folder |
-| Studio | element | section#editor[aria-label] | Element editor |
-| Studio | element | button | New element |
-| Studio | element | select[aria-label] | Element in the loaded catalogue |
-| Studio | workspace | button | Save to workspace |
-| Studio | workspace | button | Save workspace |
-| Studio | workspace | div | Open workspace: |
-| Studio | workspace | input[aria-label] | Open workspace |
-| Studio | concept | span | Field for the concept: |
-| Studio | concept | select[aria-label] | Field for the concept |
-| Studio | concept | span | Concept package: |
-| Studio | concept | input[aria-label] | Concept package file |
-| Studio | concept | select[aria-label] | Concept |
-| Studio | concept | option | (no concept) |
-| Studio | concept | p | No concept package is loaded. |
-| Studio | concept | summary | Concept ownership |
-| Studio | concept ownership | summary | Concept ownership |
-| Studio | concept | p | The concept package is not part of this check. |
-| Studio | workspace | button | Save to workspace |
-| Studio | concept | summary | Concept ownership |
-| Studio | concept ownership | summary | Concept ownership |
-| Studio | concept | p | The concept package is not part of this check. |
-| Studio | workspace | button | Save to workspace |
-| Studio | rule pack | section#rules[aria-label] | Rule pack builder |
-| Studio | rule pack | button | New rule pack |
-| Studio | rule pack | select[aria-label] | Rule pack in the loaded catalogue |
-| Studio | workspace | button | Save to workspace |
-| Studio | rule pack | button | Build rule pack |
-| Studio | concept | summary | Concept ownership |
-| Studio | concept ownership | summary | Concept ownership |
-| Studio | concept | p | The concept package is not part of this check. |
-| Studio | publish bundle | section#publish[aria-label] | Publish bundle |
-| Studio | bundle | section#publish[aria-label] | Publish bundle |
-| Studio | blocker | p | No terminology package is chosen. The EMR file will list value-set blockers for code fiel… |
-| Studio | publish bundle | button | Build publish bundle |
-| Studio | bundle | button | Build publish bundle |
 | CCIS | market / marketplace | p#status | Ready. No market is loaded and nothing has been run. |
 | CCIS | market / marketplace | h2 | Market |
 | CCIS | market / marketplace | label | Market folder (a copy of the market/ folder on this device): |
@@ -119,24 +80,20 @@ Not found anywhere scanned: `pin / pinned`, `informatician`, `parameter not enab
 
 | App | File | Hits | Examples (term: text) |
 |---|---|---|---|
-| Studio | src/studio-app.js | 11 | element: New element / workspace: Save to workspace / element: Element in the loaded catalogue |
-| Studio | src/rule-composer.js | 10 | rule pack: Build the rule pack first. / rule pack: Built the rule pack. It has not been checked aga… / rule pack: Start a rule pack first: New or Open. |
 | EMR | modules/89-bundles.js | 9 | bundle: The staged bundles could not be loaded: / bundle: The bundle could not be loaded: / bundle: A FHIR Bundle is a JSON object. |
 | CCIS | ccis-app-remote-view.js | 8 | market / marketplace: Ready. No market is loaded and nothin… / market / marketplace: No marketplace address is set in this… / market / marketplace: Load from marketplace |
-| Studio | src/catalogue-view.js | 8 | market / marketplace: Ready. No market is loaded and nothin… / artefact: This market holds no artefacts. / market / marketplace: A loaded market is not a trusted mark… |
-| Studio | src/concept-picker.js | 8 | concept: The file is not a concept package. / concept: The concept package file is too large. / concept: That concept is not in the package or is deprecate… |
 | Studio | src/package-bundle.js | 8 | publish bundle: There is no publish bundle to turn into a p… / artefact: The package file would hold more artefacts than t… / artefact: The package file would be larger than the EMR rea… |
 | Studio | src/publish-bundle.js | 7 | artefact: There is nothing to publish. Save an artefact to … / artefact: Every chosen artefact is already published with t… / artefact: At least one artefact was refused, so no bundle w… |
 | Studio | src/workspace.js | 7 | workspace: The text is not a workspace file. / workspace: The workspace file is too large. / workspace: The workspace file has a format this version doe… |
 | CCIS | ccis-app-import-view.js | 6 | context envelope: No envelope is loaded. / artefact: Load a market first. An envelope is checked again… / context envelope: Choose envelope file |
 | CCIS | ccis-app-market-view.js | 6 | market / marketplace: Ready. No market is loaded and nothin… / market / marketplace: Choose market folder / market / marketplace: Market folder (a copy of the market/ … |
+| Studio | src/catalogue-view.js | 5 | artefact: This market holds no artefacts. / market / marketplace: A loaded market is not a trusted mark… / market / marketplace: Market refused. Nothing was loaded. |
+| Studio | src/rule-composer.js | 5 | rule pack: Build the rule pack first. / rule pack: Built the rule pack. It has not been checked aga… / rule pack: Start a rule pack first: New or Open. |
 | CCIS | ccis-app-run.js | 4 | market / marketplace: Load a market first. / market / marketplace: The chosen pathway is not in the mark… / context envelope: Import an envelope first. |
-| Studio | src/check-panel.js | 4 | element: Build the element first. / concept: The concept package is not part of this check. / concept: Concept ownership |
 | Studio | src/concept-report.js | 4 | element: No element in the workspace or the catalogue carri… / concept: Different field keys for one concept are informati… |
 | Studio | src/pathway-form.js | 4 | element: That element is already in the pathway. / element: That is not a contextual element the composer can … / analytics package: That analytics package is already attach… |
+| Studio | src/studio-app.js | 4 | element: Built the element. It has not been checked against… / element: Choose an element from the loaded catalogue first. / element: Build the element first. |
 | CCIS | ccis-app-ai.js | 3 | artefact: You draft a clinical-intelligence artefact for hu… / artefact: Reply with one JSON object with exactly the membe… / artefact: Every member of the artefact must trace to a supp… |
-| Studio | src/field-concepts.js | 3 | element: Start or open an element first. / concept: Field for the concept / concept: Field for the concept: |
-| Studio | src/publish-mount.js | 3 | blocker: No terminology package is chosen. The EMR file wil… / publish bundle: Build publish bundle |
 | Studio | src/publish-view.js | 3 | market / marketplace: Download one file for the Marketplace / publish bundle: Nothing has been built yet. Build a publish… |
 | CCIS | ccis-app-catalogue.js | 2 | market / marketplace: Load a market first. / market / marketplace: The chosen pathway is not in the mark… |
 | CCIS | ccis-app-diff.js | 2 | artefact: The previous or the new version is not an artefac… / artefact: not an artefact |
@@ -157,9 +114,10 @@ Not found anywhere scanned: `pin / pinned`, `informatician`, `parameter not enab
 | CCIS | ccis-app-selector-view.js | 1 | market / marketplace: Load a market to choose a context and… |
 | CCIS | ccis-app.js | 1 | market / marketplace: Ready. No market is loaded and nothin… |
 | EMR | modules/79-longitudinal.js | 1 | concept: ) · concept |
-| Studio | src/composition-mount.js | 1 | workspace: Save to workspace |
+| Studio | src/check-panel.js | 1 | element: Build the element first. |
+| Studio | src/concept-picker.js | 1 | concept: That concept is not in the package or is deprecate… |
 | Studio | src/element-form.js | 1 | element: This is not a contextual element the editor can op… |
-| Studio | src/pathway-composer.js | 1 | workspace: Save to workspace |
+| Studio | src/field-concepts.js | 1 | element: Start or open an element first. |
 | Studio | src/pathway-contexts-view.js | 1 | element: The element tags and the contexts differ. |
 | Studio | src/rule-tester.js | 1 | rule pack: The rule pack does not build yet, so it cannot b… |
 | Studio | src/sha256.js | 1 | checksum: Only sha256 is supported. |

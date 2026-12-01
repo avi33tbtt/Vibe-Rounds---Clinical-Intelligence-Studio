@@ -53,17 +53,17 @@ const pkgText = () => JSON.stringify({
 });
 const pickConcept = async (p, key) => {
   const aria = (label) => p.q('select, input').find((n) => n.getAttribute('aria-label') === label);
-  Object.defineProperty(aria('Concept package file'), 'files', { value: [{ text: async () => pkgText() }], configurable: true });
-  p.fire(aria('Concept package file'));
+  Object.defineProperty(aria('Clinical item package file'), 'files', { value: [{ text: async () => pkgText() }], configurable: true });
+  p.fire(aria('Clinical item package file'));
   await p.tick();
-  const sel = aria('Concept');
+  const sel = aria('Clinical item');
   sel.value = key;
   p.fire(sel);
 };
 
 test('1 Check before Build says to build first and draws no result', () => {
   const p = open();
-  p.btn('New element').click();
+  p.btn('New question set').click();
   p.btn('Check').click();
   assert.equal(p.status(), 'Build the element first.');
   assert.match(p.panel(), /Nothing has been checked yet\./);
@@ -71,7 +71,7 @@ test('1 Check before Build says to build first and draws no result', () => {
 
 test('2 build then Check: passed, eight layer rows, checksum shown', () => {
   const p = open();
-  p.btn('New element').click();
+  p.btn('New question set').click();
   p.fill();
   p.btn('Check and build').click();
   p.btn('Check').click();
@@ -106,7 +106,7 @@ test('4 a second owner shows the warning and a flagged report row, and still com
   assert.match(p.panel(), /Concept Glucose \(glucose\) is already owned by core\.labs\.glu\./);
   assert.match(p.panel(), /second owner/);
   assert.match(p.panel(), /Compiled\./);
-  const report = p.q('#editor details').find((d) => d.querySelector('summary')?.textContent === 'Concept ownership').textContent;
+  const report = p.q('#editor details').find((d) => d.querySelector('summary')?.textContent === 'Who defines this question').textContent;
   assert.match(report, /glucose/);
   assert.doesNotMatch(report, /creatinine/); // the catalogue copy of the element being checked is replaced by the built one
 });
@@ -124,7 +124,7 @@ test('5 an owner that is not loaded gives the skipped sentence', async () => {
 
 test('6 editing the form clears the panel', () => {
   const p = open();
-  p.btn('New element').click();
+  p.btn('New question set').click();
   p.fill();
   p.btn('Check and build').click();
   p.btn('Check').click();
@@ -136,7 +136,7 @@ test('6 editing the form clears the panel', () => {
 
 test('7 a hostile label is refused by CCIS and shown only as text', () => {
   const p = open();
-  p.btn('New element').click();
+  p.btn('New question set').click();
   p.fill();
   p.set('fields.0.label', '<img src=x onerror=alert(1)>');
   p.btn('Check and build').click();
@@ -149,7 +149,7 @@ test('7 a hostile label is refused by CCIS and shown only as text', () => {
 
 test('8 no network or storage call, and index.html is current', () => {
   const p = open();
-  p.btn('New element').click();
+  p.btn('New question set').click();
   p.fill();
   p.btn('Check and build').click();
   p.btn('Check').click();
