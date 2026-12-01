@@ -13,6 +13,11 @@ import { mountCheckPanel } from './check-panel.js';
 import { elementsFrom } from './concept-report.js';
 import { workspaceDownload, workspaceFromFileText } from './workspace-file.js';
 import { mountPageSections } from './page-mounts.js';
+import { mountShell } from './studio-shell.js';
+
+const shellSteps = document.getElementById('shell-steps');
+const shellHelp = document.getElementById('shell-help');
+if (shellSteps && shellHelp) mountShell({ document, stepsRoot: shellSteps, helpRoot: shellHelp });
 
 let current = null;
 let workspace = emptyWorkspace(); // one workspace shared by the element editor and the pathway composer
