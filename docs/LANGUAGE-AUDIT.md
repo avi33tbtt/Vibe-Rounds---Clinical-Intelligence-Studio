@@ -18,19 +18,15 @@ Scanned: Studio index.html: 62 pieces of text on the first screen, 62 in the who
 | Term | On first screens | Elsewhere in the page (hidden until used) | In code | Apps | Proposed plain word (draft) |
 |---|---|---|---|---|---|
 | FHIR / LLM | 3 | 38 | 1 | EMR | (developer term: hide behind Advanced) |
-| element | 3 | 6 | 0 | CCIS, EMR | question set |
 | VERIFY: PLANNED | 1 | 0 | 0 | EMR | (developer label: hide behind Advanced) |
 | analytics package | 1 | 0 | 0 | CCIS | analysis |
-| bundle | 0 | 5 | 8 | EMR | share package |
-| run record | 0 | 2 | 2 | EMR | analysis result |
-| context envelope | 0 | 2 | 0 | EMR | case snapshot |
-| market / marketplace | 0 | 2 | 0 | EMR | shared library |
+| element | 1 | 0 | 0 | CCIS | question set |
+| bundle | 0 | 5 | 7 | EMR | share package |
 | artefact | 0 | 0 | 3 | CCIS | item |
 | blocker | 0 | 0 | 2 | EMR | problem to fix first |
 | checksum | 0 | 0 | 1 | Studio | fingerprint |
-| concept | 0 | 0 | 1 | EMR | clinical item (label first) |
 
-Not found anywhere scanned: `concept ownership`, `rule pack`, `publish bundle`, `pin / pinned`, `informatician`, `workspace`, `parameter not enabled`, `error code`.
+Not found anywhere scanned: `concept`, `concept ownership`, `rule pack`, `market / marketplace`, `publish bundle`, `context envelope`, `run record`, `pin / pinned`, `informatician`, `workspace`, `parameter not enabled`, `error code`.
 
 ## First screens: every hit
 
@@ -42,19 +38,13 @@ Not found anywhere scanned: `concept ownership`, `rule pack`, `publish bundle`, 
 | EMR | FHIR / LLM | span | context-aware · pathways · codes · FHIR |
 | EMR | FHIR / LLM | button | Codes & FHIR |
 | EMR | VERIFY: PLANNED | span | verify: planned |
-| EMR | element | div | Add context / element |
-| EMR | element | div | Or apply another pathway, generate a context, or add elements. |
 
 ## Elsewhere in the page: hidden until used (counts per app and term, up to three examples each)
 
 | App | Term | Hits | Examples |
 |---|---|---|---|
 | EMR | FHIR / LLM | 38 | No field has a code. The set is still usable; its… / No field has a code. The set is still usable; its… / No field has a code. The set is still usable; its… |
-| EMR | element | 6 | Element & Pathway Library / Create or generate a contextual element / bindings, only in the code systems ticked above. … |
 | EMR | bundle | 5 | Import a FHIR Bundle / FHIR Bundle file / in the FHIR Bundle; everything else stays as text. |
-| EMR | context envelope | 2 | Download context envelope / CCIS insights (results made by the separate CCIS … |
-| EMR | market / marketplace | 2 | Import a Marketplace package / Marketplace package file |
-| EMR | run record | 2 | Import run record / CCIS run record file |
 
 ## In code: counts per file, with up to three examples
 
@@ -62,9 +52,7 @@ Not found anywhere scanned: `concept ownership`, `rule pack`, `publish bundle`, 
 |---|---|---|---|
 | EMR | modules/89-bundles.js | 9 | bundle: The staged bundles could not be loaded: / bundle: The bundle could not be loaded: / bundle: A FHIR Bundle is a JSON object. |
 | CCIS | ccis-app-ai.js | 3 | artefact: You draft a clinical-intelligence artefact for hu… / artefact: Reply with one JSON object with exactly the membe… / artefact: Every member of the artefact must trace to a supp… |
-| EMR | modules/82-insights.js | 2 | run record: That file is not a CCIS run record (a JSON obje… / run record: This run record was already imported. |
-| EMR | modules/91-packages.js | 2 | bundle: A package bundle is a JSON object. / blocker: This proposal has blockers and cannot be accepted. |
-| EMR | modules/79-longitudinal.js | 1 | concept: ) · concept |
+| EMR | modules/91-packages.js | 1 | blocker: This proposal has blockers and cannot be accepted. |
 | Studio | src/sha256.js | 1 | checksum: Only sha256 is supported. |
 
 Files read: Studio 47, CCIS 30, EMR 38.
