@@ -2,8 +2,10 @@
 // Prototype. Synthetic data only. Not for clinical use.
 // Nothing is interactive. Text reaches the page only through textContent (vendored ccis-app-dom.js); no HTML is parsed.
 import { makeDom } from '../vendor/ccis/ccis-app-dom.js';
+import { plainErrorNode } from './plain-error-node.js';
 
 export const EMPTY_PANEL = 'Nothing has been checked yet.';
+export const PLACES_NOTE = 'The places to change are listed under Details.';
 const HEAD = ['Layer', 'Name', 'Outcome', 'Errors', 'Warnings', 'Reason'];
 
 export function renderValidatePanel(document, result) {
@@ -28,19 +30,17 @@ export function renderValidatePanel(document, result) {
   root.append(wrap);
 
   for (const g of result.byRule) {
-    const list = el('ul');
-    for (const i of g.items) list.append(el('li', `${i.path}: ${i.message} ${i.hint}`));
-    root.append(el('p', `${g.ruleId} (${g.severity}, ${g.count})`), list);
+    // Plain words first; the rule id, the places and the program's own wording sit inside Details.
+    const lines = [`Severity: ${g.severity}. Found ${g.count} time${g.count === 1 ? '' : 's'}.`, ...g.items.map((i) => `${i.path}: ${i.message} ${i.hint}`.trim())];
+    root.append(el('strong', g.severity === 'error' ? `Must fix (${g.count})` : `Worth a look (${g.count})`), plainErrorNode(el, { code: g.ruleId }, lines), el('p', PLACES_NOTE, 'muted'));
   }
 
   const c = result.compile;
   if (c.ok) {
     root.append(el('p', `Compiled. Fingerprint ${c.checksum}, ${c.bytes} bytes.`));
-    if (c.warnings.length > 0) {
-      const list = el('ul');
-      for (const w of c.warnings) list.append(el('li', `${w.ruleId} at ${w.path}`));
-      root.append(list);
-    }
+    for (const w of c.warnings) root.append(plainErrorNode(el, { code: w.ruleId, where: w.path }));
+  } else if (typeof c.code === 'string') {
+    root.append(plainErrorNode(el, { code: c.code, sentence: c.sentence }));
   } else {
     root.append(el('p', c.sentence));
   }

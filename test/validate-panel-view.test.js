@@ -47,9 +47,16 @@ test('3 diagnostics: one heading per rule group with its count and one item per 
   const r = validatePanel(a);
   assert.ok(r.byRule.length >= 2);
   const node = renderValidatePanel(d, r);
-  const ps = [...node.querySelectorAll('p')].map((p) => p.textContent);
-  for (const g of r.byRule) assert.ok(ps.includes(`${g.ruleId} (${g.severity}, ${g.count})`));
-  assert.equal(node.querySelectorAll('ul > li').length, r.byRule.reduce((n, g) => n + g.items.length, 0));
+  const heads = [...node.querySelectorAll('strong')].map((x) => x.textContent);
+  for (const g of r.byRule) assert.ok(heads.includes(g.severity === 'error' ? `Must fix (${g.count})` : `Worth a look (${g.count})`));
+  const inDetails = [...node.querySelectorAll('details')].map((x) => x.textContent).join(' ');
+  const firstLevel = [...node.querySelectorAll(':scope > div > p, :scope > strong, :scope > p')].map((x) => x.textContent).join(' ');
+  for (const g of r.byRule) {
+    assert.ok(inDetails.includes(`Code: ${g.ruleId}`), g.ruleId);
+    assert.ok(!firstLevel.includes(g.ruleId), `${g.ruleId} must not be first-level text`);
+    for (const i of g.items) assert.ok(inDetails.includes(`${i.path}: ${i.message}`));
+  }
+  assert.equal(node.querySelectorAll('details').length, r.byRule.length);
 });
 
 test('4 a passed result with a second-owner warning lists the warning', () => {
@@ -60,7 +67,7 @@ test('4 a passed result with a second-owner warning lists the warning', () => {
   assert.equal(r.outcome, 'passed');
   const node = renderValidatePanel(d, r);
   assert.match(node.textContent, /Compiled\./);
-  for (const w of r.compile.warnings) assert.ok(node.textContent.includes(`${w.ruleId} at ${w.path}`));
+  for (const w of r.compile.warnings) { assert.ok(node.textContent.includes(`Code: ${w.ruleId}`)); assert.ok(node.textContent.includes(`Place: ${w.path}`)); }
   assert.ok(r.compile.warnings.length >= 1);
 });
 
@@ -87,7 +94,7 @@ test('6 hostile strings are text only: no extra elements', () => {
   assert.equal(node.querySelectorAll('img, script').length, 0);
   assert.ok(node.textContent.includes(h));
   const tags = new Set([...node.querySelectorAll('*')].map((n) => n.tagName));
-  assert.deepEqual([...tags].sort(), ['DIV', 'LI', 'P', 'TABLE', 'TBODY', 'TD', 'TH', 'THEAD', 'TR', 'UL']);
+  assert.deepEqual([...tags].sort(), ['DETAILS', 'DIV', 'P', 'STRONG', 'SUMMARY', 'TABLE', 'TBODY', 'TD', 'TH', 'THEAD', 'TR']);
 });
 
 test('7 show twice replaces the content, clear gives the empty text', () => {
@@ -109,4 +116,15 @@ test('8 nothing interactive, and the note line is present', () => {
   const node = renderValidatePanel(d, r);
   assert.equal(node.querySelectorAll('button, a, input, select, textarea, [onclick]').length, 0);
   assert.ok(node.textContent.includes('These are software checks. They say nothing about clinical safety.'));
+});
+
+test('8 U2.5c: a compile failure with a code shows its plain text first and the code inside Details; without a code the sentence is shown', () => {
+  const d = doc();
+  const base = { ok: true, subject: { id: 'a', type: 't', version: '0.1.0' }, outcome: 'failed', layers: [], byRule: [], summary: { errors: 0, warnings: 0 }, note: 'n' };
+  const coded = renderValidatePanel(d, { ...base, compile: { ok: false, sentence: 'Program wording here.', code: 'CCIS-C-002' } });
+  assert.match(coded.textContent, /A name is used twice/);
+  assert.equal(coded.querySelector('details').open, false);
+  assert.match(coded.querySelector('details').textContent, /Code: CCIS-C-002/);
+  const plain = renderValidatePanel(d, { ...base, compile: { ok: false, sentence: 'Nothing was compiled: layer 2 did not pass.' } });
+  assert.ok(plain.textContent.includes('Nothing was compiled: layer 2 did not pass.'));
 });

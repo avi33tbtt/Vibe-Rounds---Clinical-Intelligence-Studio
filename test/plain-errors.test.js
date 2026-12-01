@@ -13,6 +13,8 @@ import { RULE_TEST_REFUSALS } from '../src/rule-form-tests.js';
 import { COMPOSITION_REFUSALS } from '../src/composition.js';
 import { SDK_REFUSALS } from '../vendor/ccis/ccis-sdk.js';
 import { M_REFUSALS } from '../vendor/ccis/ccis-market.js';
+import { RULES } from '../vendor/ccis/ccis-validator.js';
+import { COMPILE_REFUSALS } from '../vendor/ccis/ccis-compile.js';
 
 const raw = JSON.parse(readFileSync(fileURLToPath(new URL('../plain-errors.json', import.meta.url)), 'utf8'));
 const parsed = parsePlainErrors(raw);
@@ -23,6 +25,7 @@ const shownCodes = () => [
   ...WORKSPACE_REFUSALS.map((r) => r.code), ...ELEMENT_FORM_REFUSALS.map((r) => r.code), ...PATHWAY_FORM_REFUSALS.map((r) => r.code),
   ...RULE_FORM_REFUSALS.map((r) => r.code), ...RULE_TEST_REFUSALS.map((r) => r.code), ...COMPOSITION_REFUSALS.map((r) => r.code), ...SDK_REFUSALS.map((r) => r.code),
   ...M_REFUSALS.map((r) => r.id), ...PUBLISH_CODES,
+  ...RULES.map((r) => r.ruleId), ...COMPILE_REFUSALS.map((r) => r.code), // U2.5c: every check the panel can report and every build refusal
 ];
 
 test('1 the shipped file parses with no errors and is marked draft', () => {
@@ -32,7 +35,7 @@ test('1 the shipped file parses with no errors and is marked draft', () => {
 
 test('2 every code in the Studio and shared-library code lists has an entry, and no entry is left over', () => {
   const codes = shownCodes();
-  assert.ok(codes.length >= 55, `only ${codes.length} codes were read`);
+  assert.ok(codes.length >= 160, `only ${codes.length} codes were read`);
   assert.deepEqual(codes.filter((c) => !lookup(parsed, c)), []);
   const known = new Set(codes);
   assert.deepEqual(parsed.entries.map((e) => e.code).filter((c) => !known.has(c)), []);
@@ -91,6 +94,15 @@ test('8 markup in a text stays text and control characters become spaces (views 
   assert.equal(cleanText('a'.repeat(300)).length, MAX_TEXT + 3);
 });
 
-test('9 the codes keep their ids: this file changes wording only', () => {
+test('9 a warning rule says it does not stop the build; an error rule never says so', () => {
+  for (const r of RULES) {
+    const e = lookup(parsed, r.ruleId);
+    const soft = /does not stop the build|Nothing to do/.test(`${e.why} ${e.next}`);
+    if (r.severity === 'warning') assert.ok(soft, r.ruleId);
+    else assert.ok(!soft, r.ruleId);
+  }
+});
+
+test('10 the codes keep their ids: this file changes wording only', () => {
   assert.deepEqual(parsed.entries.filter((e) => /^[EPRCW]-\d{3}$/.test(e.code)).length, 3 + 11 + 13 + 4 + 7);
 });

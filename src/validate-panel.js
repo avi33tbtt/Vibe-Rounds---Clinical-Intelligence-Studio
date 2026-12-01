@@ -50,7 +50,7 @@ export function validatePanel(artefact, { known = [], strictOwnership = false } 
     const c = compileArtefact(artefact, options);
     compile = c.ok
       ? { ok: true, checksum: c.compiled.checksum, bytes: c.compiled.canonical.length, warnings: c.compiled.warnings.map((w) => ({ ruleId: w.ruleId, path: text(w.path) })) }
-      : { ok: false, sentence: String(c.reason) };
+      : { ok: false, sentence: String(c.reason), code: typeof c.code === 'string' ? c.code : undefined };
   }
 
   const m = isObj(artefact.manifest) ? artefact.manifest : {};
