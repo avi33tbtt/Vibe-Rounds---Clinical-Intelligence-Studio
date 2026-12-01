@@ -7,6 +7,7 @@
 import { makeDom } from '../vendor/ccis/ccis-app-dom.js';
 import { FORM_RULE_KINDS, RULE_EDIT_NAMES, MAX_RULES, ruleShape, ruleInputs } from './rule-form-rules.js';
 import { READ_ONLY } from './rule-form-view.js';
+import { plainErrorNode } from './plain-error-node.js';
 
 export const RULE_NOTE = 'A rule describes what to check. It never changes data.';
 export const KEPT_RULE = 'Kept as it is. It can only be removed.';
@@ -76,7 +77,7 @@ export function mountRuleList({ document, root, onEdit = () => {} }) {
     for (const n of area.querySelectorAll('[aria-invalid]')) n.removeAttribute('aria-invalid');
     area.removeAttribute('aria-invalid');
     for (const e of errors) {
-      const note = el('p', `${e.code}: ${e.sentence}`, 'error');
+      const note = plainErrorNode(el, e);
       note.setAttribute('data-error', 'true');
       const at = [area, ...area.querySelectorAll('[data-where]')].find((c) => c.getAttribute('data-where') === e.where);
       if (!at) { area.append(note); continue; }

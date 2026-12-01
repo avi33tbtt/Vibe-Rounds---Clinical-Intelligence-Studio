@@ -6,6 +6,7 @@
 // click listener, added with addEventListener; no inline handlers. Sections and contexts are F15b and F15c.
 import { makeDom } from '../vendor/ccis/ccis-app-dom.js';
 import { PATHWAY_TEXT_NAMES } from './pathway-form.js';
+import { plainErrorNode } from './plain-error-node.js';
 
 export const READ_ONLY = 'Only a draft can be edited.';
 export const KEPT_NOTE = 'Also holds members this form does not edit.';
@@ -59,7 +60,7 @@ export function mountPathwayBasics({ document, root, onEdit = () => {} }) {
     for (const n of area.querySelectorAll('[aria-invalid]')) n.removeAttribute('aria-invalid');
     area.removeAttribute('aria-invalid');
     for (const e of errors) {
-      const note = el('p', `${e.code}: ${e.sentence}`, 'error');
+      const note = plainErrorNode(el, e);
       note.setAttribute('data-error', 'true');
       const at = [area, ...area.querySelectorAll('[data-where]')].find((c) => c.getAttribute('data-where') === e.where);
       if (!at) { area.append(note); continue; }

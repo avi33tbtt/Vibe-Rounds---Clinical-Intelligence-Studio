@@ -7,6 +7,7 @@
 import { makeDom } from '../vendor/ccis/ccis-app-dom.js';
 import { SECTION_NAMES } from '../vendor/ccis/ccis-validator-entryform.js';
 import { READ_ONLY } from './pathway-form-view.js';
+import { plainErrorNode } from './plain-error-node.js';
 
 export const EMPTY_NOTE = 'Empty sections are left out when the pathway is built.';
 
@@ -66,7 +67,7 @@ export function mountPathwaySections({ document, root, onEdit = () => {} }) {
     for (const x of area.querySelectorAll('[aria-invalid]')) x.removeAttribute('aria-invalid');
     area.removeAttribute('aria-invalid');
     for (const e of errors) {
-      const note = el('p', `${e.code}: ${e.sentence}`, 'error');
+      const note = plainErrorNode(el, e);
       note.setAttribute('data-error', 'true');
       const at = [area, ...area.querySelectorAll('[data-where]')].find((c) => c.getAttribute('data-where') === e.where);
       if (!at) { area.append(note); continue; }

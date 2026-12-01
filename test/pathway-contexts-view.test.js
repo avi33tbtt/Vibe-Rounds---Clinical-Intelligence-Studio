@@ -101,7 +101,9 @@ test('7 hostile strings appear as text; showErrors marks contexts; setForm twice
   assert.ok(q('tbody tr')[0].children[1].textContent.includes(evil));
   view.showErrors([{ code: 'S-002', where: 'contexts', sentence: evil }]);
   assert.equal(q('[data-where="contexts"]')[0].getAttribute('aria-invalid'), 'true');
-  assert.equal(q('[data-error]')[0].textContent, `S-002: ${evil}`);
+  const shown = q('[data-error]')[0].textContent;
+  assert.ok(shown.startsWith('A required part of an item is missing.') && shown.includes('Code: S-002') && shown.includes(`Program wording: ${evil}`));
+  assert.equal(q('img, script').length, 0);
   view.setForm(base(), { report: [] });
   const label = q('[data-edit="context-label"]')[0]; label.value = 'x'; fire(label, 'change');
   assert.equal(events.length, 1);

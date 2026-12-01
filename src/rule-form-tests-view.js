@@ -7,6 +7,7 @@
 import { makeDom } from '../vendor/ccis/ccis-app-dom.js';
 import { TEST_EXPECTS, TEST_EDIT_NAMES, MAX_TESTS } from './rule-form-tests.js';
 import { READ_ONLY } from './rule-form-view.js';
+import { plainErrorNode } from './plain-error-node.js';
 
 export const COVERAGE_NOTE = 'Coverage is a report. It never adds a test.';
 export const FIXTURE_NOTE = 'A fixture is a name only. It holds no patient data.';
@@ -79,7 +80,7 @@ export function mountRuleTests({ document, root, onEdit = () => {} }) {
     for (const n of area.querySelectorAll('[aria-invalid]')) n.removeAttribute('aria-invalid');
     area.removeAttribute('aria-invalid');
     for (const e of errors) {
-      const note = el('p', `${e.code}: ${e.sentence}`, 'error');
+      const note = plainErrorNode(el, e);
       note.setAttribute('data-error', 'true');
       const at = [area, ...area.querySelectorAll('[data-where]')].find((c) => c.getAttribute('data-where') === e.where);
       if (!at) { area.append(note); continue; }

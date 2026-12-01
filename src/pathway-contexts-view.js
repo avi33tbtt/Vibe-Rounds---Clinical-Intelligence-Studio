@@ -7,6 +7,7 @@
 import { makeDom } from '../vendor/ccis/ccis-app-dom.js';
 import { KNOWN_CONTEXTS } from '../vendor/ccis/ccis-validator-concept.js';
 import { READ_ONLY } from './pathway-form-view.js';
+import { plainErrorNode } from './plain-error-node.js';
 
 export const MISMATCH = 'The question set tags and the contexts differ.';
 export const PROPOSE_NOTE = 'Adds missing contexts from the tags on the question sets; removes nothing.';
@@ -79,7 +80,7 @@ export function mountPathwayContexts({ document, root, onEdit = () => {} }) {
     for (const x of area.querySelectorAll('[aria-invalid]')) x.removeAttribute('aria-invalid');
     area.removeAttribute('aria-invalid');
     for (const e of errors) {
-      const note = el('p', `${e.code}: ${e.sentence}`, 'error');
+      const note = plainErrorNode(el, e);
       note.setAttribute('data-error', 'true');
       const at = [area, ...area.querySelectorAll('[data-where]')].find((c) => c.getAttribute('data-where') === e.where);
       if (!at) { area.append(note); continue; }

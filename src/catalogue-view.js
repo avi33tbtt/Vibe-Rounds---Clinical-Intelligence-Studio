@@ -5,6 +5,7 @@
 // listener added with addEventListener, no inline handlers. Nothing is kept: no browser storage, no network, no clock.
 import { makeDom } from '../vendor/ccis/ccis-app-dom.js';
 import { loadCatalogue, listByType } from './catalogue.js';
+import { plainErrorNode } from './plain-error-node.js';
 
 export const READY = 'Ready. No shared library is loaded and nothing has been run.';
 export const EMPTY = 'This shared library holds no items.';
@@ -42,13 +43,8 @@ export function renderRefusal(document, refusal) {
   const { el } = makeDom(document);
   const box = el('div', undefined, 'refusal');
   box.setAttribute('role', 'alert');
-  box.append(el('strong', `Shared library refused (${refusal.id})`), el('p', refusal.sentence));
   const detail = Array.isArray(refusal.detail) ? refusal.detail : [];
-  if (detail.length) {
-    const list = el('ul');
-    for (const d of detail) list.append(el('li', d));
-    box.append(list);
-  }
+  box.append(el('strong', 'The shared library was refused.'), plainErrorNode(el, { code: refusal.id, sentence: refusal.sentence }, detail));
   box.append(el('p', 'Nothing was loaded.'));
   return box;
 }

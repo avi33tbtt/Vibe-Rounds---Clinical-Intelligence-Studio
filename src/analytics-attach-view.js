@@ -8,6 +8,7 @@
 import { makeDom } from '../vendor/ccis/ccis-app-dom.js';
 import { READ_ONLY } from './pathway-form-view.js';
 import { REQUIREMENTS } from './analytics-attach.js';
+import { plainErrorNode } from './plain-error-node.js';
 
 export const STATIC_NOTE = 'Static check: the pieces fit, nothing more. It does not say a result is valid or may run.';
 export const BLOCKS = 'Blocks the pathway.';
@@ -57,7 +58,7 @@ export function mountAnalyticsAttach({ document, root, onEdit = () => {} }) {
     for (const p of available.filter((x) => !used.has(x.id))) { const o = el('option', `${p.id} ${p.version}`); o.value = p.id; pick.append(o); }
     kids.push(el('label', 'add package: '), pick, requirementSelect('new-requirement', 'optional'), button('Attach', 'attach'));
     kids.push(el('p', STATIC_NOTE, 'muted'));
-    if (report?.ok === false) report.errors.forEach((e) => kids.push(el('p', `${e.code}: ${e.sentence}`, 'error')));
+    if (report?.ok === false) report.errors.forEach((e) => kids.push(plainErrorNode(el, e)));
     else if (report) {
       kids.push(el('p', `Pathway: ${report.pathway.outcomeLabel}`), el('p', 'Data readiness: Not assessed'));
       if (report.blocked) kids.push(el('p', BLOCKED, 'error'));
@@ -71,7 +72,7 @@ export function mountAnalyticsAttach({ document, root, onEdit = () => {} }) {
     for (const x of area.querySelectorAll('[aria-invalid]')) x.removeAttribute('aria-invalid');
     area.removeAttribute('aria-invalid');
     for (const e of errors) {
-      const note = el('p', `${e.code}: ${e.sentence}`, 'error');
+      const note = plainErrorNode(el, e);
       note.setAttribute('data-error', 'true');
       const at = [area, ...area.querySelectorAll('[data-where]')].find((c) => c.getAttribute('data-where') === e.where);
       if (!at) { area.append(note); continue; }

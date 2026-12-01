@@ -60,7 +60,8 @@ test('5 a refused or empty result shows the sentence and rows, with no buttons',
   const n = renderPublishView(doc(), { result: refused });
   assert.equal(buttons(n).length, 0);
   assert.ok(n.textContent.includes(refused.sentence));
-  assert.match(n.textContent, /demo\.second@0\.1\.0: refused \(M-014\)/);
+  assert.match(n.textContent, /demo\.second@0\.1\.0: refused/);
+  assert.match(n.textContent, /Code: M-014/);
   assert.equal(renderPublishView(doc(), { result: null }).textContent, EMPTY_PUBLISH);
 });
 

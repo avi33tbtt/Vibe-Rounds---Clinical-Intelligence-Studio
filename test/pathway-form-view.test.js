@@ -73,7 +73,8 @@ test('5 showErrors marks text.id, elements.1 and form, and clears the earlier on
   assert.equal(byWhere('text.id').getAttribute('aria-invalid'), 'true');
   assert.equal(byWhere('elements.1').getAttribute('aria-invalid'), 'true');
   assert.equal(q('[data-error]').length, 3);
-  assert.equal(byWhere('text.id').nextElementSibling.textContent, 'S-002: Fixed one.');
+  assert.ok(byWhere('text.id').nextElementSibling.textContent.startsWith('A required part of an item is missing.'));
+  assert.ok(byWhere('text.id').nextElementSibling.textContent.includes('Code: S-002'));
   view.showErrors([]);
   assert.equal(q('[data-error]').length, 0);
   assert.equal(q('[aria-invalid]').length, 0);
@@ -88,7 +89,8 @@ test('6 hostile strings appear as text and create no element', () => {
   view.showErrors([{ code: 'X', where: 'text.id', sentence: evil }]);
   assert.equal(q('img, script').length, 0);
   assert.ok(q('li')[0].textContent.includes(evil));
-  assert.equal(q('[data-error]')[0].textContent, `X: ${evil}`);
+  const shown = q('[data-error]')[0].textContent; // an unknown code gets the general sentence; the stored wording and code stay in Details
+  assert.ok(shown.startsWith('Something stopped this step.') && shown.includes('Code: X') && shown.includes(`Program wording: ${evil}`));
   assert.ok(q('option').some((o) => o.textContent.includes(evil)));
 });
 

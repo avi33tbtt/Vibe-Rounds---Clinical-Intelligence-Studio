@@ -60,7 +60,8 @@ test('1 a hostile file path in a picked folder is text only', async () => {
   const p = open();
   await p.pick([...picked(market([mk('dm.core')])), { path: `market/${IMG}.json`, text: '{}' }]);
   assert.equal(p.status(), 'Shared library refused. Nothing was loaded.');
-  assert.match(refusedText(p), /Shared library refused \(M-011\)/);
+  assert.match(refusedText(p), /The shared library was refused\./);
+  assert.match(refusedText(p), /Code: M-011/);
   p.pageClean();
 });
 
@@ -107,7 +108,8 @@ test('5 after such a workspace, Build share package shows text only', async () =
   await p.tick();
   const text = p.document.querySelector('#publish').textContent;
   assert.match(text, /no share package was made/);
-  assert.match(text, /dm\.core@0\.1\.0: refused \(M-005\)/);
+  assert.match(text, /dm\.core@0\.1\.0: refused/);
+  assert.match(text, /Code: M-005/);
   assert.ok(!text.includes('<img'));
   p.pageClean();
 });

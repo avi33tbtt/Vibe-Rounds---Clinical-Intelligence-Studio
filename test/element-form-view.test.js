@@ -110,7 +110,7 @@ test('7 hostile strings in values and errors appear as values or text only', () 
   assert.equal([...document.querySelectorAll('*')].some((n) => n.getAttributeNames().some((a) => a.startsWith('on'))), false);
   const before = count(document);
   view.showResult({ ok: false, errors: [{ code: evil, where: evil, sentence: evil }] });
-  assert.equal(count(document), before + 4); // alert box, strong, ul, li
+  assert.equal(count(document), before + 13); // alert box, strong, ul, li, then the error block: div, 3 sentences, details, summary and 3 detail lines
   assert.equal(document.querySelectorAll('img, script').length, 0);
 });
 

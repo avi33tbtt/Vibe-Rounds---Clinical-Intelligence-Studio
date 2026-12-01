@@ -68,7 +68,8 @@ test('4 a refused artefact shows the sentence and rows, with no download buttons
   const t = setup({ workspace: wsOf([first, second]) });
   t.build();
   assert.deepEqual(t.rows(), []);
-  assert.match(t.text(), /demo\.second@0\.1\.0: refused \(M-014\)/);
+  assert.match(t.text(), /demo\.second@0\.1\.0: refused/);
+  assert.match(t.text(), /Code: M-014/);
   assert.equal([...t.document.querySelectorAll('button')].some((b) => b.textContent.startsWith('Download')), false);
   assert.match(t.said[0], /refused/i);
 });

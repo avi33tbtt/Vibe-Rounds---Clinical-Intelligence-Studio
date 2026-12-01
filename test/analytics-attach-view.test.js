@@ -77,7 +77,9 @@ test('5 blocked shows the line, data readiness reads Not assessed, the static no
 test('6 a failed report shows its error sentences and no report rows', () => {
   const report = { ok: false, errors: [{ code: 'S-003', where: 'form', sentence: 'The value is not allowed here.' }] };
   const { q } = setup(withA([ITEM('demo.an', 'required')]), { available: [], report });
-  assert.ok(text(q).includes('S-003: The value is not allowed here.'));
+  assert.ok(text(q).includes('A part of an item has the wrong kind of value.'));
+  assert.ok(text(q).includes('Code: S-003') && text(q).includes('Program wording: The value is not allowed here.'));
+  assert.ok(q('[data-error] details summary, .error details summary').length === 1); // the code sits in a collapsed Details
   assert.ok(!text(q).some((t) => t.startsWith('Pathway:') || t.startsWith('Data readiness')));
 });
 

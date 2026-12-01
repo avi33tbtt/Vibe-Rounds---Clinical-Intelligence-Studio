@@ -7,6 +7,7 @@ import { indexText } from '../vendor/ccis/ccis-market.js';
 import { checksumOf } from '../vendor/ccis/ccis-compile.js';
 import { BUNDLE_SENTENCES } from './publish-bundle.js';
 import { shareFile } from './publish-share.js';
+import { plainErrorNode } from './plain-error-node.js';
 
 export const SHARE_BUTTON = 'Download one file for the shared library';
 export const ALL_BUTTON = 'Download all as separate files';
@@ -51,7 +52,11 @@ export function renderPublishView(document, { result = null, packageResult = nul
   if (files.length === 0) {
     if (Array.isArray(result.results) && result.results.length) {
       const ul = el('ul');
-      for (const r of result.results) ul.append(el('li', `${r.key}: ${r.outcome}${r.code ? ` (${r.code})` : ''}`));
+      for (const r of result.results) {
+        const li = el('li', `${r.key}: ${r.outcome}`);
+        if (r.code) li.append(plainErrorNode(el, { code: r.code, sentence: r.sentence }, Array.isArray(r.detail) ? r.detail : []));
+        ul.append(li);
+      }
       root.append(ul);
     }
     return root;

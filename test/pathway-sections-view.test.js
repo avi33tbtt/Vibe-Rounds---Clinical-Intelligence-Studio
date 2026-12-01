@@ -104,7 +104,9 @@ test('7 hostile strings appear as text, errors mark sections.1, setForm twice ke
   assert.equal(q('[data-edit="rename-section"]')[0].value, evil);
   view.showErrors([{ code: 'S-002', where: 'sections.1', sentence: evil }]);
   assert.equal(q('details')[1].getAttribute('aria-invalid'), 'true');
-  assert.equal(q('[data-error]')[0].textContent, `S-002: ${evil}`);
+  const shown = q('[data-error]')[0].textContent;
+  assert.ok(shown.startsWith('A required part of an item is missing.') && shown.includes('Code: S-002') && shown.includes(`Program wording: ${evil}`));
+  assert.equal(q('img, script').length, 0);
   view.setForm(base());
   const label = q('[data-edit="rename-section"]')[0]; label.value = 'x'; fire(label, 'change');
   assert.equal(events.length, 1);

@@ -7,6 +7,7 @@
 import { makeDom } from '../vendor/ccis/ccis-app-dom.js';
 import { FIELD_TYPES, EPISTEMIC_STATES, SOURCE_CLASSES, TIME_SEMANTICS } from '../vendor/ccis/ccis-sdk-element.js';
 import { TEXT_NAMES, FIELD_NAMES } from './element-form.js';
+import { plainErrorNode } from './plain-error-node.js';
 
 export const READ_ONLY = 'Only a draft can be edited.';
 export const KEPT_NOTE = 'Also holds members this form does not edit.';
@@ -104,7 +105,7 @@ export function mountElementEditor({ document, root, onEdit = () => {} }) {
     const list = el('ul');
     box.append(el('strong', 'The form could not be built.'), list);
     for (const e of result.errors) {
-      list.append(el('li', `${e.code} at ${e.where}: ${e.sentence}`));
+      { const li = el('li'); li.append(plainErrorNode(el, e)); list.append(li); }
       for (const c of area.querySelectorAll('[data-where]')) if (c.getAttribute('data-where') === e.where) c.setAttribute('aria-invalid', 'true');
     }
     results.replaceChildren(box);

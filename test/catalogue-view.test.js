@@ -70,7 +70,9 @@ test('3 a changed byte shows the refusal box and no table', async () => {
   await pick(items);
   const box = document.querySelector('[role="alert"]');
   assert.ok(box);
-  assert.match(box.textContent, /Shared library refused \(M-/);
+  assert.match(box.textContent, /The shared library was refused\./);
+  assert.match(box.textContent, /Code: M-/);
+  assert.ok(box.querySelector('details') && box.querySelector('details').open === false);
   assert.ok(box.textContent.includes('Nothing was loaded.'));
   assert.equal(document.querySelectorAll('table').length, 0);
   assert.deepEqual([states.at(-1).loaded, states.at(-1).refused, states.at(-1).catalogue], [false, true, undefined]);
@@ -85,7 +87,7 @@ test('4 hostile strings in row fields appear as text only', () => {
   assert.equal(document.querySelectorAll('img, script').length, 0);
   assert.equal(document.querySelectorAll('[onerror]').length, 0);
   assert.ok(document.querySelector('td').textContent === bad);
-  assert.equal(document.querySelectorAll('td, th, li').length, 6 + 6 + 1);
+  assert.equal(document.querySelectorAll('td, th, li').length, 6 + 6); // the refusal detail is now a line inside Details, not a list item
 });
 
 test('5 a second pick replaces the first and a slow first reply is dropped', async () => {
