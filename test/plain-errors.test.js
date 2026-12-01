@@ -18,6 +18,8 @@ import { COMPILE_REFUSALS } from '../vendor/ccis/ccis-compile.js';
 
 const raw = JSON.parse(readFileSync(fileURLToPath(new URL('../plain-errors.json', import.meta.url)), 'utf8'));
 const parsed = parsePlainErrors(raw);
+// Rules added in CCIS after the commit Studio pins (U2.5d found them): the master already has their text so the other apps can copy it; see docs/COMPATIBILITY.md.
+const AHEAD_OF_PIN = ['CCIS-V4-019', 'CCIS-V8-008'];
 const PUBLISH_CODES = ['unknown-key', 'type-not-publishable']; // the two codes publish-bundle.js writes itself
 
 // Every code Studio can show, taken from the code lists themselves, so a new code without text fails here.
@@ -37,8 +39,11 @@ test('2 every code in the Studio and shared-library code lists has an entry, and
   const codes = shownCodes();
   assert.ok(codes.length >= 160, `only ${codes.length} codes were read`);
   assert.deepEqual(codes.filter((c) => !lookup(parsed, c)), []);
-  const known = new Set(codes);
+  const known = new Set([...codes, ...AHEAD_OF_PIN]);
   assert.deepEqual(parsed.entries.map((e) => e.code).filter((c) => !known.has(c)), []);
+  // A code listed as ahead of the pin must not be in the vendored list: when the pin moves past it, remove it from AHEAD_OF_PIN.
+  assert.deepEqual(AHEAD_OF_PIN.filter((c) => codes.includes(c)), []);
+  assert.deepEqual(AHEAD_OF_PIN.filter((c) => !lookup(parsed, c)), []);
 });
 
 test('3 every entry has what, why and next, each one short sentence ending in a full stop', () => {

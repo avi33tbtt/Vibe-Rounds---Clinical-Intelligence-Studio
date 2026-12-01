@@ -586,6 +586,12 @@
       "next": "Use it in a rule, or remove it."
     },
     {
+      "code": "CCIS-V4-019",
+      "what": "An input that takes the previous value has no matching input that takes the latest value, or repeats a previous one.",
+      "why": "The pair is incomplete, so the checks cannot read the record the way they say.",
+      "next": "Add the matching latest-value input for the same question set and field, or remove the repeat."
+    },
+    {
       "code": "CCIS-V5-001",
       "what": "A step, outcome or timing names a stage or node that does not exist.",
       "why": "The pathway would lead to something missing.",
@@ -1004,6 +1010,12 @@
       "what": "The status is beyond draft and the set of record checks names no author.",
       "why": "Someone must stand behind the content.",
       "next": "Name an author."
+    },
+    {
+      "code": "CCIS-V8-008",
+      "what": "A replacement pointer is on an item that is not deprecated or withdrawn, or points at the item itself.",
+      "why": "A pointer to a replacement only makes sense for an item that is being retired.",
+      "next": "Retire the item first, or point at a different item, or remove the pointer."
     }
   ]
 }
