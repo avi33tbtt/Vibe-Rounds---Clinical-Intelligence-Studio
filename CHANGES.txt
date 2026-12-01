@@ -1,3 +1,6 @@
-U2.4d3 (closes U2.4)
+U2.5a (master file of plain-language errors; U2.5 split into a to f)
+NEW      plain-errors.json
+NEW      src/plain-errors.js
+NEW      test/plain-errors.test.js
 CHANGED  INTEGRATION_UX_PLAN.md
-CHANGED  docs/LANGUAGE-AUDIT.md
+CHANGED  CHANGES.txt

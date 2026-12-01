@@ -1,0 +1,355 @@
+{
+  "format": "vibe-rounds-plain-errors/1",
+  "status": "draft-unreviewed",
+  "note": "Prototype. Synthetic data only. Not for clinical use. Plain-language text for refusal codes (INTEGRATION_UX_PLAN.md U2.5). Display only: codes never change. Names follow Appendix A (draft, U2.2). Wording stays draft-unreviewed until a clinician has read it (U2.6).",
+  "entries": [
+    {
+      "code": "E-001",
+      "what": "This item is not a question set the editor can open.",
+      "why": "The editor only works on question sets, so nothing was changed.",
+      "next": "Pick a question set from the list, or start a new one."
+    },
+    {
+      "code": "E-002",
+      "what": "This question set is not a draft.",
+      "why": "Only a draft can be edited, so a reviewed or shared version stays exactly as it was.",
+      "next": "Make a new version of it, then edit the new draft."
+    },
+    {
+      "code": "E-003",
+      "what": "The edit named a field or position that is not in the form.",
+      "why": "The form may have changed since you opened it, so the edit was not applied.",
+      "next": "Reopen the question set and repeat the edit."
+    },
+    {
+      "code": "P-001",
+      "what": "This item is not a pathway the composer can open.",
+      "why": "The composer only works on pathways, so nothing was changed.",
+      "next": "Pick a pathway from the list, or start a new one."
+    },
+    {
+      "code": "P-002",
+      "what": "This pathway is not a draft.",
+      "why": "Only a draft can be edited, so a reviewed or shared version stays exactly as it was.",
+      "next": "Make a new version of it, then edit the new draft."
+    },
+    {
+      "code": "P-003",
+      "what": "The edit named a field or position that is not in the form.",
+      "why": "The form may have changed since you opened it, so the edit was not applied.",
+      "next": "Reopen the pathway and repeat the edit."
+    },
+    {
+      "code": "P-004",
+      "what": "That question set is already in the pathway.",
+      "why": "A question set can be added only once.",
+      "next": "Choose a different question set, or leave the pathway as it is."
+    },
+    {
+      "code": "P-005",
+      "what": "That is not a known section name.",
+      "why": "Sections come from a fixed list, so the name could not be used.",
+      "next": "Choose a section from the list."
+    },
+    {
+      "code": "P-006",
+      "what": "That is not a question set the composer can use.",
+      "why": "Only question sets that are saved in the work file can be added.",
+      "next": "Save the question set to the work file first, then add it."
+    },
+    {
+      "code": "P-007",
+      "what": "That is not a known context tag.",
+      "why": "Context tags come from a fixed list, so the tag could not be used.",
+      "next": "Choose a context from the list."
+    },
+    {
+      "code": "P-008",
+      "what": "That context is already in the pathway.",
+      "why": "A context can be added only once.",
+      "next": "Choose a different context, or leave the pathway as it is."
+    },
+    {
+      "code": "P-009",
+      "what": "That section is already in the pathway.",
+      "why": "A section can be added only once.",
+      "next": "Choose a different section, or leave the pathway as it is."
+    },
+    {
+      "code": "P-010",
+      "what": "That analysis is already attached.",
+      "why": "An analysis can be attached only once.",
+      "next": "Choose a different analysis, or leave the pathway as it is."
+    },
+    {
+      "code": "P-011",
+      "what": "That item is not an analysis.",
+      "why": "Only analyses can be attached in this place.",
+      "next": "Pick an item of type analysis from the list."
+    },
+    {
+      "code": "R-001",
+      "what": "This item is not a set of record checks the form can open.",
+      "why": "The form only works on sets of record checks, so nothing was changed.",
+      "next": "Pick a set of record checks from the list, or start a new one."
+    },
+    {
+      "code": "R-002",
+      "what": "Only data-quality record checks can be edited here.",
+      "why": "Other kinds of checks need a different tool, so this one was left alone.",
+      "next": "Open a data-quality set of record checks instead."
+    },
+    {
+      "code": "R-003",
+      "what": "The edit named a field, position or value that is not in the form.",
+      "why": "The form may have changed since you opened it, so the edit was not applied.",
+      "next": "Reopen the set of record checks and repeat the edit."
+    },
+    {
+      "code": "R-004",
+      "what": "That is not a pathway, or it is already in the scope.",
+      "why": "The scope lists each pathway once and only real pathways can be in it.",
+      "next": "Choose a pathway that is not yet listed."
+    },
+    {
+      "code": "R-005",
+      "what": "A rule reads that input, so it cannot be removed or renamed.",
+      "why": "Removing it would leave the rule reading something that no longer exists.",
+      "next": "Change or remove the rule first, then the input."
+    },
+    {
+      "code": "R-006",
+      "what": "A rule or a test uses that parameter, so it cannot be removed or renamed.",
+      "why": "Removing it would leave the rule or test pointing at something missing.",
+      "next": "Change or remove the rule or test first, then the parameter."
+    },
+    {
+      "code": "R-007",
+      "what": "This set of record checks is not a draft.",
+      "why": "Only a draft can be edited, so a reviewed or shared version stays exactly as it was.",
+      "next": "Make a new version of it, then edit the new draft."
+    },
+    {
+      "code": "R-008",
+      "what": "That rule is not one the form can edit.",
+      "why": "The form only edits the rule kinds it knows, so this rule was left alone.",
+      "next": "Edit it outside the form, or replace it with a rule the form can edit."
+    },
+    {
+      "code": "R-009",
+      "what": "A test names that rule, so it cannot be removed or renamed.",
+      "why": "Changing it would leave the test pointing at a rule that is gone.",
+      "next": "Change or remove the test first, then the rule."
+    },
+    {
+      "code": "R-010",
+      "what": "That input is not declared.",
+      "why": "A rule can only read inputs the set declares.",
+      "next": "Add the input to the set first, then use it in the rule."
+    },
+    {
+      "code": "R-011",
+      "what": "A set of record checks holds at most 20 rules.",
+      "why": "The limit keeps each set small enough to review.",
+      "next": "Remove a rule, or put the new rule in a second set."
+    },
+    {
+      "code": "R-012",
+      "what": "That rule is not in the set.",
+      "why": "A test can only name a rule that is in the set.",
+      "next": "Choose a rule from the list."
+    },
+    {
+      "code": "R-013",
+      "what": "That parameter is not declared.",
+      "why": "A test can only set parameters the set declares.",
+      "next": "Add the parameter to the set first, then use it in the test."
+    },
+    {
+      "code": "C-001",
+      "what": "Fewer than two pathways are picked.",
+      "why": "Putting pathways together needs at least two.",
+      "next": "Pick at least two available pathways."
+    },
+    {
+      "code": "C-002",
+      "what": "The edit named a name or value that is not part of the composition.",
+      "why": "The composition may have changed since you opened it, so the edit was not applied.",
+      "next": "Reopen the composition and repeat the edit."
+    },
+    {
+      "code": "C-003",
+      "what": "That pathway is not available, or is already picked.",
+      "why": "Each pathway can be picked once and only saved pathways can be used.",
+      "next": "Choose another pathway, or save this one to the work file first."
+    },
+    {
+      "code": "C-004",
+      "what": "Two pathways define the same clinical item differently and this has not been settled yet.",
+      "why": "A group cannot be built until each shared item has one clear owner version.",
+      "next": "Settle each owner version in the table, then build the group again."
+    },
+    {
+      "code": "W-001",
+      "what": "The text is not a work file.",
+      "why": "Studio can only open work files it saved itself, so nothing was loaded.",
+      "next": "Choose a work file you saved from Studio."
+    },
+    {
+      "code": "W-002",
+      "what": "The work file is too large.",
+      "why": "Very large files are refused so the page stays responsive.",
+      "next": "Split the work into smaller work files."
+    },
+    {
+      "code": "W-003",
+      "what": "The work file has a format this version does not read.",
+      "why": "It may come from a newer or older Studio, so nothing was loaded.",
+      "next": "Open it with the version of Studio that saved it, or save it again from there."
+    },
+    {
+      "code": "W-004",
+      "what": "An item does not match its fingerprint.",
+      "why": "The fingerprint proves the item is unchanged since it was saved, so the file may have been edited by hand or damaged.",
+      "next": "Do not use this file. Open the last copy you trust."
+    },
+    {
+      "code": "W-005",
+      "what": "An item has a wrong or missing part.",
+      "why": "The item cannot be read safely, so nothing was loaded.",
+      "next": "Open the last copy you trust, or rebuild the item."
+    },
+    {
+      "code": "W-006",
+      "what": "A published version cannot be replaced.",
+      "why": "Published versions stay exactly as published so everyone sees the same thing.",
+      "next": "Make a new version and save that instead."
+    },
+    {
+      "code": "W-007",
+      "what": "The same item key appears twice.",
+      "why": "The work file cannot tell which copy is meant.",
+      "next": "Open the last copy you trust, or remove the duplicate."
+    },
+    {
+      "code": "S-001",
+      "what": "An item has a part that is not allowed in this kind of item.",
+      "why": "Unknown parts are refused so the item means only what it says.",
+      "next": "Remove the part named in the details."
+    },
+    {
+      "code": "S-002",
+      "what": "A required part of an item is missing.",
+      "why": "The item is incomplete, so it cannot be built or shared.",
+      "next": "Fill in the part named in the details."
+    },
+    {
+      "code": "S-003",
+      "what": "A part of an item has the wrong kind of value.",
+      "why": "The item cannot be read safely with that value.",
+      "next": "Correct the value named in the details."
+    },
+    {
+      "code": "S-004",
+      "what": "Parts of an item contradict each other.",
+      "why": "Each part may look fine alone but together they break a rule of this kind of item.",
+      "next": "Read the details, then change one of the parts named there."
+    },
+    {
+      "code": "M-001",
+      "what": "A file or input has the wrong shape.",
+      "why": "The shared library or item could not be read, so nothing was changed.",
+      "next": "Check that you picked the right files, then try again."
+    },
+    {
+      "code": "M-002",
+      "what": "This kind of item cannot be put in the shared library.",
+      "why": "Only question sets, question-set groups, analyses, pathways and sets of record checks can be shared.",
+      "next": "Leave this item out of the share package."
+    },
+    {
+      "code": "M-003",
+      "what": "This version is rejected or withdrawn.",
+      "why": "A rejected or withdrawn version must not be shared again.",
+      "next": "Make a new version and share that."
+    },
+    {
+      "code": "M-004",
+      "what": "The privacy screen refused this item.",
+      "why": "The screen looks for text that could identify a patient. It is not a proof either way.",
+      "next": "Reword the places named in the details, then try again."
+    },
+    {
+      "code": "M-005",
+      "what": "The item failed the build check, so nothing was added.",
+      "why": "An item that does not build cannot be used by the other apps.",
+      "next": "Read the check results, fix what they name, then try again."
+    },
+    {
+      "code": "M-006",
+      "what": "This id and version is already in the shared library with different content.",
+      "why": "Published versions never change, so everyone sees the same thing.",
+      "next": "Give your changed item a new version number."
+    },
+    {
+      "code": "M-007",
+      "what": "No published version matches the request.",
+      "why": "The item that was asked for is not in the shared library.",
+      "next": "Check the id and version, or publish the item first."
+    },
+    {
+      "code": "M-008",
+      "what": "A locked version has no fingerprint.",
+      "why": "Without one the app cannot prove which exact version is meant, so it will not guess the latest.",
+      "next": "Lock the version again so the fingerprint is recorded."
+    },
+    {
+      "code": "M-009",
+      "what": "The fingerprint of the locked version does not match the published file.",
+      "why": "The published file is not the one that was locked.",
+      "next": "Do not use it. Lock the version again from the shared library."
+    },
+    {
+      "code": "M-010",
+      "what": "The shared library index and its files disagree.",
+      "why": "A file may be missing, changed or renamed, so the library cannot be trusted as it is.",
+      "next": "Get a fresh copy of the shared library."
+    },
+    {
+      "code": "M-011",
+      "what": "A file in the shared library is not listed in its index.",
+      "why": "The whole library is refused so that an unlisted file cannot slip in.",
+      "next": "Get a fresh copy, or ask the person who maintains the library."
+    },
+    {
+      "code": "M-012",
+      "what": "The shared library has no such item and version.",
+      "why": "The item that was asked for is not there.",
+      "next": "Check the id, kind and version, or publish the item first."
+    },
+    {
+      "code": "M-013",
+      "what": "The locked version is rejected or withdrawn.",
+      "why": "A case should not keep using a version that was taken out of use.",
+      "next": "Lock a newer version, or ask the author which one to use."
+    },
+    {
+      "code": "M-014",
+      "what": "A clinical item in this question set already has a defining question set in the shared library.",
+      "why": "Each clinical item has exactly one question set that defines it.",
+      "next": "Point to the existing defining question set instead of defining the item again."
+    },
+    {
+      "code": "unknown-key",
+      "what": "A requested item is not in the work file.",
+      "why": "Only items in the work file can go into a share package.",
+      "next": "Save the item to the work file, then build the package again."
+    },
+    {
+      "code": "type-not-publishable",
+      "what": "This kind of item cannot be shared.",
+      "why": "Only some kinds of item can go into the shared library.",
+      "next": "Leave this item out of the share package."
+    }
+  ]
+}
