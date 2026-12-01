@@ -126,8 +126,12 @@ test('11 panel check: a record the panel can show has no problem, and the texts 
   assert.deepEqual(panelProblems(rec(good)), []);
   assert.equal(panelText(good[0]), '3 min');
   assert.equal(panelText(good[1]), 'L');
-  assert.equal(panelText(good[2]), 'Not enabled (needs parameter: p1)');
-  assert.equal(panelText({ kind: 'value', state: 'needs-data' }), 'needs data');
+  // U1.6: the words come from the list the caller reads from the EMR's shared file, not from this script
+  const statuses = [{ state: 'needs-data', label: 'Needs data' }, { state: 'parameter-not-enabled', label: 'Setting off' }, { state: null, label: 'Documented' }];
+  assert.equal(panelText(good[2], statuses), 'Setting off (needs parameter: p1)');
+  assert.equal(panelText({ kind: 'value', state: 'needs-data' }, statuses), 'Needs data');
+  assert.equal(panelText({ kind: 'value', state: 'needs-data' }), 'needs data', 'no list given: shown as stored');
+  assert.equal(panelText({ kind: 'value', state: 'a-new-state' }, statuses), 'a new state');
 });
 
 test('12 panel check: a result kind the panel leaves out, a half-made value, a broken table and a missing package are each named', () => {

@@ -203,7 +203,9 @@ async function panel(c) {
   if (run.run_record.package.id !== c.pathway) throw new Error(`the panel would show package ${String(run.run_record.package.id).slice(0, 40)}, not ${c.pathway}`);
   if (run.run_record.status !== 'completed') throw new Error(`the panel would show status ${run.run_record.status}`);
   if (!Array.isArray(run.acks) || run.acks.length !== 1) throw new Error('the panel would not show one acknowledgement');
-  const bad = panelProblems(run.run_record);
+  const wordsFile = join(c.dirs.emr, 'shared', 'ccis-status-words.json');   // U1.6: the EMR panel's own word list
+  const statuses = existsSync(wordsFile) ? JSON.parse(readFileSync(wordsFile, 'utf8')).statuses : [];
+  const bad = panelProblems(run.run_record, statuses);
   if (bad.length) throw new Error(`the panel cannot show: ${bad.slice(0, 5).map((p) => `${p.code} ${p.outputId}`.trim()).join(', ')}`);
   c.fact = `${c.pathway} v${run.run_record.package.version}, completed, ${run.run_record.results.length} results all shown, 1 acknowledgement`;
 }
