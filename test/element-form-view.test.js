@@ -81,7 +81,7 @@ test('5 showResult lists errors, marks the named controls, and success says it i
   assert.equal(q('[aria-invalid]').length, 2);
   view.showResult({ ok: true, artefact: { manifest: { id: 'demo.element', version: '0.1.0' } } });
   assert.equal(q('[aria-invalid]').length, 0);
-  assert.match(document.body.textContent, /Built a contextual element \(demo\.element@0\.1\.0\)\. It has not been checked against the CCIS layers yet\./);
+  assert.match(document.body.textContent, /Built a question set \(demo\.element@0\.1\.0\)\. It has not been checked against the CCIS layers yet\./);
 });
 
 test('6 a non-draft form disables every control and says so; kept members are noted', () => {

@@ -59,7 +59,7 @@ const open = () => {
   const feed = async (input, items) => { Object.defineProperty(input, 'files', { value: items, configurable: true }); fire(input); await tick(); };
   const loadMarket = (list) => feed(q('#catalogue input')[0], picked(market(list)).map((i) => ({ webkitRelativePath: i.path, name: i.path, text: async () => i.text })));
   const fillTexts = () => { for (const [n, v] of Object.entries(TEXT)) cset(`text.${n}`, v); };
-  const pickAdd = (id) => { const s = c('select').find((x) => x.getAttribute('data-edit') === 'pick'); s.value = id; fire(s); cbtn('Add element').click(); };
+  const pickAdd = (id) => { const s = c('select').find((x) => x.getAttribute('data-edit') === 'pick'); s.value = id; fire(s); cbtn('Add question set').click(); };
   const saveElement = () => {
     ebtn('New question set').click();
     for (const [n, v] of Object.entries({ id: 'demo.element', name: 'Demo', version: '0.1.0', publisherName: 'Synthetic', purpose: 'P.', setting: 'S.', population: 'Q.', rationale: 'R.', origin: 'O', basis: 'B' })) eset(`text.${n}`, v);
@@ -94,9 +94,9 @@ test('3 Save puts the group then the pathway in the workspace; Save work file re
   await p.loadMarket(READY());
   p.compose(K);
   p.kbtn('Save to work file').click();
-  assert.ok(/Saved demo\.group@0\.1\.0 .*\(1 artefacts\)\..* Saved demo\.composed@0\.1\.0 .*\(2 artefacts\)/.test(p.status()), p.status());
+  assert.ok(/Saved demo\.group@0\.1\.0 .*\(1 items\)\..* Saved demo\.composed@0\.1\.0 .*\(2 items\)/.test(p.status()), p.status());
   p.q('button').find((b) => b.textContent === 'Save work file').click();
-  assert.ok(p.status().includes('2 artefacts'), p.status());
+  assert.ok(p.status().includes('2 items'), p.status());
 });
 
 test('4 an element saved in the editor and a pathway saved in the composer are one shared workspace', () => {

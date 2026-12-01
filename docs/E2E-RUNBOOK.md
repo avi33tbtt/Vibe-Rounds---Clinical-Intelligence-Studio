@@ -24,7 +24,7 @@ Each step has **Script** (the `e2e.js` step that does it, and the manual command
 
 ## 1. Studio: build the files
 **Script:** step `build` (the same Studio flow, from code).
-**Screen:** open `index.html` from the Studio repo. Save elements, pathways, compositions or rule packs with **Save to workspace**; **Save workspace** downloads one file you can reopen with **Open workspace**. Go to the **Publish** screen and press **Build publish bundle**. If an artefact is refused, nothing is built: fix it and build again. Then press **Download one file for the Marketplace** (`studio-market-files.json`). The EMR package file (`ccis-package-bundle.json`) comes from the same screen. **Download all as separate files** still works.
+**Screen:** open `index.html` from the Studio repo. Save question sets, pathways, compositions or record checks with **Save to work file**; **Save work file** downloads one file you can reopen with **Open work file**. Go to the **Share package** section and press **Build share package**. If an item is refused, nothing is built: fix it and build again. Then press **Download one file for the shared library** (`studio-market-files.json`). The EMR package file (`ccis-package-bundle.json`) comes from the same screen. **Download all as separate files** still works.
 Check: the file table lists the checksums. The files are a snapshot of the click.
 
 ## 2. Studio to Marketplace

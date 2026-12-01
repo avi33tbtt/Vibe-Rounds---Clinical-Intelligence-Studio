@@ -8,8 +8,8 @@ import { makeDom } from '../vendor/ccis/ccis-app-dom.js';
 import { KNOWN_CONTEXTS } from '../vendor/ccis/ccis-validator-concept.js';
 import { READ_ONLY } from './pathway-form-view.js';
 
-export const MISMATCH = 'The element tags and the contexts differ.';
-export const PROPOSE_NOTE = 'Adds missing contexts from the tags on the elements; removes nothing.';
+export const MISMATCH = 'The question set tags and the contexts differ.';
+export const PROPOSE_NOTE = 'Adds missing contexts from the tags on the question sets; removes nothing.';
 const list = (a) => (a.length === 0 ? '(none)' : a.join(', '));
 
 export function mountPathwayContexts({ document, root, onEdit = () => {} }) {
@@ -64,7 +64,7 @@ export function mountPathwayContexts({ document, root, onEdit = () => {} }) {
       return tr;
     });
     const head = el('tr');
-    head.append(...['element', 'tags', 'listed under', 'agrees'].map((h) => el('th', h)));
+    head.append(...['question set', 'tags', 'listed under', 'agrees'].map((h) => el('th', h)));
     const table = el('table'), body = el('tbody');
     body.append(...rows);
     table.append(el('thead'), body);

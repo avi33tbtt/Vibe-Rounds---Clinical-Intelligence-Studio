@@ -7,8 +7,8 @@ import { conceptOwners } from '../vendor/ccis/ccis-concept-owners.js';
 import { listByType, artefactOf } from './catalogue.js';
 import { listArtefacts, getArtefact } from './workspace.js';
 
-export const EMPTY_REPORT = 'No element in the workspace or the catalogue carries a concept.';
-export const KEYS_NOTE = 'Different field keys for one concept are information, not an error: an owner and its users may use different keys.';
+export const EMPTY_REPORT = 'No question set in the work file or the catalogue carries a clinical item.';
+export const KEYS_NOTE = 'Different field keys for one clinical item are information, not an error: an owner and its users may use different keys.';
 const isElement = (a) => a !== null && typeof a === 'object' && a.manifest?.type === 'contextual-element';
 const freeze = (v) => { if (v !== null && typeof v === 'object') { Object.values(v).forEach(freeze); Object.freeze(v); } return v; };
 
@@ -43,7 +43,7 @@ export function secondOwnerWarnings(artefacts, candidate, labelOf) {
   for (const r of rows) {
     if (!r.owners.some((o) => o.element === id)) continue;
     const other = r.owners.find((o) => o.element !== id);
-    if (other) out.push(`Concept ${conceptText(labelOf, r.concept)} is already owned by ${other.element}.${other.key}. Make this field a user of it, or choose another concept.`);
+    if (other) out.push(`Clinical item ${conceptText(labelOf, r.concept)} is already owned by ${other.element}.${other.key}. Make this field a user of it, or choose another clinical item.`);
   }
   return out;
 }
@@ -55,7 +55,7 @@ export function renderOwnershipReport(document, report, labelOf) {
   const { el } = makeDom(document);
   const root = el('div');
   if (report.rows.length === 0) { root.append(el('p', EMPTY_REPORT)); return root; }
-  root.append(el('p', `${report.summary.concepts} concepts; ${report.summary.secondOwner} with a second owner; ${report.summary.needsOwner} without an owner.`), el('p', KEYS_NOTE, 'muted'));
+  root.append(el('p', `${report.summary.concepts} clinical items; ${report.summary.secondOwner} with a second owner; ${report.summary.needsOwner} without an owner.`), el('p', KEYS_NOTE, 'muted'));
   const wrap = el('div', undefined, 'table-wrap');
   const table = el('table');
   const head = el('tr');

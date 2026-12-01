@@ -2,7 +2,7 @@
 import { saveWorkspace, loadWorkspace, listArtefacts } from './workspace.js';
 
 export const WORKSPACE_FILE_NAME = 'studio-workspace.json';
-export const EMPTY_SENTENCE = 'The workspace is empty. Save an element to it first.';
+export const EMPTY_SENTENCE = 'The work file is empty. Save a question set to it first.';
 
 export function workspaceDownload(ws) {
   if (listArtefacts(ws).length === 0) return { ok: false, sentence: EMPTY_SENTENCE };

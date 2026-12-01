@@ -70,7 +70,7 @@ test('3 after Save to work file, Save work file downloads the F4 file and revoke
   p.btn('Save work file').click();
   assert.equal(p.downloads.length, 1);
   assert.equal(p.downloads[0].name, WORKSPACE_FILE_NAME);
-  assert.equal(p.status(), 'Downloaded studio-workspace.json (1 artefacts). Nothing has been published.');
+  assert.equal(p.status(), 'Downloaded studio-workspace.json (1 items). Nothing has been published.');
   assert.deepEqual(p.revoked, []); // not at once: Chrome may still be reading the Blob
   p.timers.forEach((f) => f());
   assert.deepEqual(p.revoked, ['blob:stub']);
@@ -81,9 +81,9 @@ test('4 Open work file with that text says the count; a second open says replace
   const text = await pageWorkspaceText();
   const p = open();
   await p.give(text);
-  assert.equal(p.status(), 'Opened a workspace with 1 artefacts.');
+  assert.equal(p.status(), 'Opened a work file with 1 items.');
   await p.give(text);
-  assert.equal(p.status(), 'Opened a workspace with 1 artefacts. Your earlier workspace was replaced.');
+  assert.equal(p.status(), 'Opened a work file with 1 items. Your earlier work file was replaced.');
 });
 
 test('5 bad JSON, wrong format and a tampered checksum are refused and the workspace stays', async () => {
@@ -92,7 +92,7 @@ test('5 bad JSON, wrong format and a tampered checksum are refused and the works
   await p.give(text);
   for (const bad of ['{not json', JSON.stringify({ format: 'other/9', artefacts: [] }), tampered(text)]) {
     await p.give(bad);
-    assert.match(p.status(), /The workspace was not changed\.$/);
+    assert.match(p.status(), /The work file was not changed\.$/);
   }
   p.btn('Save work file').click();
   assert.equal(p.downloads.length, 1);

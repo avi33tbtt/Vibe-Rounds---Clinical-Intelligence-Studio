@@ -53,14 +53,14 @@ const open = () => {
   return { document, q, fire, btn, tick, pick, giveWs, status, pageClean };
 };
 
-const NOT_CHANGED = ' The workspace was not changed.';
+const NOT_CHANGED = ' The work file was not changed.';
 const refusedText = (p) => p.document.querySelector('#catalogue .refusal').textContent;
 
 test('1 a hostile file path in a picked folder is text only', async () => {
   const p = open();
   await p.pick([...picked(market([mk('dm.core')])), { path: `market/${IMG}.json`, text: '{}' }]);
-  assert.equal(p.status(), 'Market refused. Nothing was loaded.');
-  assert.match(refusedText(p), /Market refused \(M-011\)/);
+  assert.equal(p.status(), 'Shared library refused. Nothing was loaded.');
+  assert.match(refusedText(p), /Shared library refused \(M-011\)/);
   p.pageClean();
 });
 
@@ -71,7 +71,7 @@ test('2 an artefact file changed to carry markup is refused and shown as text on
   row.text = row.text.replace('Demonstration.', IMG);
   assert.ok(row.text.includes(IMG));
   await p.pick(items);
-  assert.equal(p.status(), 'Market refused. Nothing was loaded.');
+  assert.equal(p.status(), 'Shared library refused. Nothing was loaded.');
   assert.equal(p.q('#catalogue .refusal').length, 1);
   assert.ok(!refusedText(p).includes('onerror'));
   p.pageClean();
@@ -89,14 +89,14 @@ test('3 odd text in an accepted market opens in the editor as plain values and s
   assert.equal(p.q('[data-where="text.purpose"]')[0].value, ODD);
   assert.equal(p.q('[data-where="fields.0.label"]')[0].value, ODD);
   p.btn(/^Check/).click();
-  assert.equal(p.status(), 'Built the element. It has not been checked against the CCIS layers yet.');
+  assert.equal(p.status(), 'Built the question set. It has not been checked against the CCIS layers yet.');
   p.pageClean();
 });
 
 test('4 a workspace file with markup in artefact text opens and the page stays clean', async () => {
   const p = open();
   await p.giveWs(wsText([mk('dm.core', IMG, IMG)]));
-  assert.equal(p.status(), 'Opened a workspace with 1 artefacts.');
+  assert.equal(p.status(), 'Opened a work file with 1 items.');
   p.pageClean();
 });
 
@@ -106,7 +106,7 @@ test('5 after such a workspace, Build share package shows text only', async () =
   p.btn(/^Build share package$/).click();
   await p.tick();
   const text = p.document.querySelector('#publish').textContent;
-  assert.match(text, /no bundle was made/);
+  assert.match(text, /no share package was made/);
   assert.match(text, /dm\.core@0\.1\.0: refused \(M-005\)/);
   assert.ok(!text.includes('<img'));
   p.pageClean();
@@ -119,12 +119,12 @@ test('6 a workspace with a bad artefact id is refused with a fixed sentence and 
   bad.artefacts[0].artefact.manifest.id = 'Bad Id <script>';
   bad.artefacts[0].key = 'Bad Id <script>@0.1.0';
   await p.giveWs(JSON.stringify(bad), `${IMG}.json`);
-  assert.equal(p.status(), `An artefact has a wrong or missing member.${NOT_CHANGED}`);
+  assert.equal(p.status(), `An item has a wrong or missing member.${NOT_CHANGED}`);
   p.pageClean();
   p.btn(/^Build share package$/).click();
   await p.tick();
   const text = p.document.querySelector('#publish').textContent;
-  assert.match(text, /The bundle is ready/);
+  assert.match(text, /The share package is ready/);
   assert.ok(!text.includes('Bad Id'));
 });
 
@@ -132,10 +132,10 @@ test('7 not JSON, too large and a markup format are each refused with a fixed se
   const p = open();
   const good = JSON.parse(wsText([mk('dm.core')]));
   for (const [text, sentence] of [
-    [IMG, 'The text is not a workspace file.'],
-    ['x'.repeat(MAX_FILE_CHARS + 1), 'The workspace file is too large.'],
-    [JSON.stringify({ ...good, format: IMG }), 'The workspace file has a format this version does not read.'],
-    [JSON.stringify({ ...good, format: FORMAT, artefacts: IMG }), 'The text is not a workspace file.'],
+    [IMG, 'The text is not a work file.'],
+    ['x'.repeat(MAX_FILE_CHARS + 1), 'The work file is too large.'],
+    [JSON.stringify({ ...good, format: IMG }), 'The work file has a format this version does not read.'],
+    [JSON.stringify({ ...good, format: FORMAT, artefacts: IMG }), 'The text is not a work file.'],
   ]) {
     await p.giveWs(text);
     assert.equal(p.status(), `${sentence}${NOT_CHANGED}`);

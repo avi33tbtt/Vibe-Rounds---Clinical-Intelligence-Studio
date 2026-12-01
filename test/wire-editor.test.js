@@ -64,16 +64,16 @@ test('2 New, typed values and Check and build give the built sentence, then Save
   btn('New question set').click();
   fill();
   btn('Check and build').click();
-  assert.match(document.body.textContent, /Built a contextual element \(demo\.element@0\.1\.0\)/);
+  assert.match(document.body.textContent, /Built a question set \(demo\.element@0\.1\.0\)/);
   btn('Save to work file').click();
-  assert.equal(status(), 'Saved demo.element@0.1.0 to the workspace (1 artefacts). Nothing has been published.');
+  assert.equal(status(), 'Saved demo.element@0.1.0 to the work file (1 items). Nothing has been published.');
 });
 
 test('3 Save before a build says to build first', () => {
   const { btn, status } = open();
   btn('New question set').click();
   btn('Save to work file').click();
-  assert.equal(status(), 'Build the element first.');
+  assert.equal(status(), 'Build the question set first.');
 });
 
 test('4 an edit after a build clears it, so Save is refused again', () => {
@@ -83,7 +83,7 @@ test('4 an edit after a build clears it, so Save is refused again', () => {
   btn('Check and build').click();
   set('text.purpose', 'Changed.');
   btn('Save to work file').click();
-  assert.equal(status(), 'Build the element first.');
+  assert.equal(status(), 'Build the question set first.');
 });
 
 test('5 a picked market fills the Open list; opening a draft shows its fields and values, editable', async () => {
@@ -98,7 +98,7 @@ test('5 a picked market fills the Open list; opening a draft shows its fields an
   assert.equal(where('text.id').disabled, false);
   assert.equal(status(), 'Opened dm.core@0.1.0.');
   btn('Check and build').click();
-  assert.match(document.body.textContent, /Built a contextual element \(dm\.core@0\.1\.0\)/);
+  assert.match(document.body.textContent, /Built a question set \(dm\.core@0\.1\.0\)/);
 });
 
 test('6 a non-draft opens read-only and Save says nothing was saved', async () => {

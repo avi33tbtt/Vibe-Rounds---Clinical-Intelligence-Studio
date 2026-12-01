@@ -7,16 +7,16 @@ import { makeDom } from '../vendor/ccis/ccis-app-dom.js';
 import { loadCatalogue, listByType } from './catalogue.js';
 
 export const READY = 'Ready. No shared library is loaded and nothing has been run.';
-export const EMPTY = 'This market holds no artefacts.';
-export const NOTICE = 'A loaded market is not a trusted market: a checksum shows the same bytes, not who published them or that they are safe. Validation records are software checks, not clinical safety.';
-const COLUMNS = [['id', 'ID'], ['version', 'Version'], ['status', 'Status'], ['checksumShort', 'Checksum'], ['validationSummary', 'Validation record'], ['warningCount', 'Warnings']];
+export const EMPTY = 'This shared library holds no items.';
+export const NOTICE = 'A loaded shared library is not a trusted one: a fingerprint shows the same bytes, not who published them or that they are safe. Validation records are software checks, not clinical safety.';
+const COLUMNS = [['id', 'ID'], ['version', 'Version'], ['status', 'Status'], ['checksumShort', 'Fingerprint'], ['validationSummary', 'Validation record'], ['warningCount', 'Warnings']];
 
 export function renderCatalogue(document, catalogue) {
   const { el } = makeDom(document);
   const groups = listByType(catalogue);
   const root = el('div');
   if (groups.length === 0) { root.append(el('p', EMPTY)); return root; }
-  root.append(el('p', `Loaded ${catalogue.rows.length} entries in ${groups.length} groups. Every file matched its checksum in the index.`), el('p', NOTICE, 'muted'));
+  root.append(el('p', `Loaded ${catalogue.rows.length} entries in ${groups.length} groups. Every file matched its fingerprint in the index.`), el('p', NOTICE, 'muted'));
   for (const g of groups) {
     const wrap = el('div', undefined, 'table-wrap');
     const table = el('table');
@@ -42,7 +42,7 @@ export function renderRefusal(document, refusal) {
   const { el } = makeDom(document);
   const box = el('div', undefined, 'refusal');
   box.setAttribute('role', 'alert');
-  box.append(el('strong', `Market refused (${refusal.id})`), el('p', refusal.sentence));
+  box.append(el('strong', `Shared library refused (${refusal.id})`), el('p', refusal.sentence));
   const detail = Array.isArray(refusal.detail) ? refusal.detail : [];
   if (detail.length) {
     const list = el('ul');
@@ -85,10 +85,10 @@ export function mountCatalogueView({ document, root, onState = () => {} }) {
     if (outcome.ok) {
       const n = outcome.catalogue.rows.length;
       result.replaceChildren(renderCatalogue(document, outcome.catalogue));
-      report({ loaded: true, entries: n, message: `Market loaded: ${n} entries. Nothing has been run.`, catalogue: outcome.catalogue });
+      report({ loaded: true, entries: n, message: `Shared library loaded: ${n} entries. Nothing has been run.`, catalogue: outcome.catalogue });
     } else {
       result.replaceChildren(renderRefusal(document, outcome.refusal));
-      report({ refused: true, message: 'Market refused. Nothing was loaded.' });
+      report({ refused: true, message: 'Shared library refused. Nothing was loaded.' });
     }
   });
   clear.addEventListener('click', () => {

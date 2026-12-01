@@ -5,7 +5,7 @@ import { validatePanel } from './validate-panel.js';
 import { mountValidatePanel } from './validate-panel-view.js';
 import { ownershipReport, secondOwnerWarnings, renderOwnershipReport, renderWarnings } from './concept-report.js';
 
-export const BUILD_FIRST = 'Build the element first.';
+export const BUILD_FIRST = 'Build the question set first.';
 export const PACKAGE_NOTE = 'The clinical item package is not part of this check.';
 
 const idOf = (a) => a?.manifest?.id;
@@ -18,7 +18,7 @@ export function unresolvedOwners(built, known) {
     const id = f?.ownedBy?.element;
     if (typeof id === 'string' && !have.has(id) && !seen.includes(id)) seen.push(id);
   }
-  return seen.map((id) => `Owner element ${id} is not loaded, so its owner check was skipped.`);
+  return seen.map((id) => `Owner question set ${id} is not loaded, so its owner check was skipped.`);
 }
 
 export function mountCheckPanel({ document, root, getBuilt, getKnown, say, getConceptLabel = () => undefined }) {

@@ -49,7 +49,7 @@ const mount = (initial) => {
   const start = () => {
     btn('New pathway').click();
     for (const [n, v] of Object.entries(TEXT)) { const i = q(`[data-where="text.${n}"]`)[0]; i.value = v; fire(i); }
-    const s = q('select').find((x) => x.getAttribute('data-edit') === 'pick'); s.value = 'demo.a'; fire(s); btn('Add element').click();
+    const s = q('select').find((x) => x.getAttribute('data-edit') === 'pick'); s.value = 'demo.a'; fire(s); btn('Add question set').click();
   };
   const attach = (id, req) => { const p = a('[data-edit="pick"]')[0]; p.value = id; fire(p); a('[data-edit="new-requirement"]')[0].value = req; btn('Attach').click(); };
   const text = () => a('p').map((p) => p.textContent);

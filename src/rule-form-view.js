@@ -15,6 +15,8 @@ export const PARAMETER_NOTE = 'A parameter is declared only. It is disabled by d
 export const SCOPE_NOTE = 'Data-quality rules only.';
 const LONG = ['sourceNote', 'origin', 'basis'];
 const SELECTS = { read: READ_MODES, kind: PARAMETER_KINDS_RULES };
+// Display words for the input boxes; the edit names (id, concept, element, read) are unchanged.
+const INPUT_LABELS = Object.freeze({ concept: 'clinical item', element: 'question set' });
 const words = (v) => String(v).split(/\s+/).filter((w) => w !== '');
 
 export function mountRuleBasics({ document, root, onEdit = () => {} }) {
@@ -61,7 +63,7 @@ export function mountRuleBasics({ document, root, onEdit = () => {} }) {
 
     const inputs = el('ul');
     form.inputs.forEach((x, i) => inputs.append(row(`inputs.${i}`,
-      [...['id', 'concept', 'element'].map((n) => labelled(n, field('input', x[n] ?? '', { edit: 'input', name: n, index: i }))), labelled('read', select(SELECTS.read, x.read, { edit: 'input', name: 'read', index: i }))],
+      [...['id', 'concept', 'element'].map((n) => labelled(INPUT_LABELS[n] ?? n, field('input', x[n] ?? '', { edit: 'input', name: n, index: i }))), labelled('read', select(SELECTS.read, x.read, { edit: 'input', name: 'read', index: i }))],
       button('Remove', { edit: 'remove-input', index: i }))));
     kids.push(el('p', 'Inputs'), inputs, button('Add input', { edit: 'add-input' }));
 

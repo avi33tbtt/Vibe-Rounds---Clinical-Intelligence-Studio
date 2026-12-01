@@ -10,8 +10,8 @@ import { SDK_REFUSALS, SdkError } from '../vendor/ccis/ccis-sdk.js';
 import { STANDARD_VERSION } from '../vendor/ccis/ccis-validation-record.js';
 
 export const RULE_FORM_REFUSALS = Object.freeze([
-  { code: 'R-001', sentence: 'This is not a rule pack the form can open.' },
-  { code: 'R-002', sentence: 'Only a data-quality rule pack can be edited here.' },
+  { code: 'R-001', sentence: 'This is not a set of record checks the form can open.' },
+  { code: 'R-002', sentence: 'Only data-quality record checks can be edited here.' },
   { code: 'R-003', sentence: 'That name or position is not part of the form.' },
   { code: 'R-004', sentence: 'That is not a pathway, or it is already in the scope.' },
   { code: 'R-005', sentence: 'A rule reads that input, so it cannot be removed or renamed.' },

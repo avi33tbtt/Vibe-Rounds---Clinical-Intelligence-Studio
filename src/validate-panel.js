@@ -4,7 +4,7 @@ import { validateArtefact, LAYER_NAMES } from '../vendor/ccis/ccis-validator.js'
 import { compileArtefact } from '../vendor/ccis/ccis-compile.js';
 
 const NOTE = 'These are software checks. They say nothing about clinical safety.';
-const NONE = 'There is no built element to check. Build the element first.';
+const NONE = 'There is no built question set to check. Build the question set first.';
 
 const isObj = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
 const text = (p) => (isObj(p) ? `line ${p.line}, column ${p.column}` : p === '' ? 'the top level' : String(p ?? ''));

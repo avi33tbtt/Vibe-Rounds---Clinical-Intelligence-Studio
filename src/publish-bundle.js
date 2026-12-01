@@ -10,10 +10,10 @@ import { listArtefacts, getArtefact } from './workspace.js';
 export const BUNDLE_FORMAT = 'studio-publish-bundle/1';
 export const BANNER = 'Prototype. Synthetic data only. Not for clinical use.';
 export const BUNDLE_SENTENCES = Object.freeze({
-  empty: 'There is nothing to publish. Save an artefact to the workspace first.',
-  nothingNew: 'Every chosen artefact is already published with the same bytes. There is nothing new to publish.',
-  refused: 'At least one artefact was refused, so no bundle was made. Read the rows, fix the artefact, then try again.',
-  published: 'The bundle is ready. It has not been published: open a pull request on the Marketplace to do that.',
+  empty: 'There is nothing to publish. Save an item to the work file first.',
+  nothingNew: 'Every chosen item is already published with the same bytes. There is nothing new to publish.',
+  refused: 'At least one item was refused, so no share package was made. Read the rows, fix the item, then try again.',
+  published: 'The share package is ready. It has not been published: open a pull request on the shared library to do that.',
 });
 // Each artefact is published after the types it may need.
 const RANK = Object.fromEntries(['contextual-element', 'element-group', 'analytics-package', 'pathway', 'rule-pack'].map((t, i) => [t, i]));

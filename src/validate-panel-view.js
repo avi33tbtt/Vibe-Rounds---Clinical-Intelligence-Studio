@@ -35,7 +35,7 @@ export function renderValidatePanel(document, result) {
 
   const c = result.compile;
   if (c.ok) {
-    root.append(el('p', `Compiled. Checksum ${c.checksum}, ${c.bytes} bytes.`));
+    root.append(el('p', `Compiled. Fingerprint ${c.checksum}, ${c.bytes} bytes.`));
     if (c.warnings.length > 0) {
       const list = el('ul');
       for (const w of c.warnings) list.append(el('li', `${w.ruleId} at ${w.path}`));

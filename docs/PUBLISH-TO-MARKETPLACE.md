@@ -5,9 +5,9 @@
 The Studio builds the files. It does not publish anything. A pull request on the Marketplace repo does that, after review.
 
 ## 1. Build and download
-1. Save the artefacts you want to publish to the workspace (element editor, pathway composer, composition, rule builder).
-2. In the Publish bundle section press **Build publish bundle**. Read the sentence and the file table. If an artefact was refused, nothing is built: fix it and build again.
-3. Press **Download one file for the Marketplace**. You get `studio-market-files.json`: the index and every artefact file, with their paths, in one file. The file is a snapshot of the moment you pressed Build. After any change, build again.
+1. Save the items you want to publish to the work file (question set editor, pathway composer, composition, record checks builder).
+2. In the Share package section press **Build share package**. Read the sentence and the file table. If an item was refused, nothing is built: fix it and build again.
+3. Press **Download one file for the shared library**. You get `studio-market-files.json`: the index and every artefact file, with their paths, in one file. The file is a snapshot of the moment you pressed Build. After any change, build again.
 4. The EMR file `ccis-package-bundle.json` has its own **Download** button in the table (EMR only, see below).
 
 ## 2. Merge, check, pull request (two commands)

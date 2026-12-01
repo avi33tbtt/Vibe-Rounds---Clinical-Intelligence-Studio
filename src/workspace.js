@@ -13,13 +13,13 @@ export const FORMAT = 'studio-workspace/1';
 export const BANNER = 'Prototype. Synthetic data only. Not for clinical use.';
 export const MAX_FILE_CHARS = 5_000_000;
 export const WORKSPACE_REFUSALS = Object.freeze([
-  { code: 'W-001', sentence: 'The text is not a workspace file.' },
-  { code: 'W-002', sentence: 'The workspace file is too large.' },
-  { code: 'W-003', sentence: 'The workspace file has a format this version does not read.' },
-  { code: 'W-004', sentence: 'An artefact does not match its checksum.' },
-  { code: 'W-005', sentence: 'An artefact has a wrong or missing member.' },
+  { code: 'W-001', sentence: 'The text is not a work file.' },
+  { code: 'W-002', sentence: 'The work file is too large.' },
+  { code: 'W-003', sentence: 'The work file has a format this version does not read.' },
+  { code: 'W-004', sentence: 'An item does not match its fingerprint.' },
+  { code: 'W-005', sentence: 'An item has a wrong or missing member.' },
   { code: 'W-006', sentence: 'A published version cannot be replaced; make a new version.' },
-  { code: 'W-007', sentence: 'The same artefact key appears twice.' },
+  { code: 'W-007', sentence: 'The same item key appears twice.' },
 ]);
 
 const ID = /^[a-z][a-z0-9-]*(?:\.[a-z][a-z0-9-]*)*$/;

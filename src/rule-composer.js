@@ -13,13 +13,13 @@ import { applyRuleEdit, availablePathways, openRuleFormFromCatalogue } from './r
 import { listByType, artefactOf } from './catalogue.js';
 import { listArtefacts, getArtefact } from './workspace.js';
 
-export const BUILD_FIRST = 'Build the rule pack first.';
-export const NOT_CHECKED = 'Built the rule pack. It has not been checked against the CCIS layers yet.';
-export const START_FIRST = 'Start a rule pack first: New or Open.';
-export const BUILD_FAILED = 'The rule pack could not be built.';
+export const BUILD_FIRST = 'Build the record checks first.';
+export const NOT_CHECKED = 'Built the record checks. They have not been checked against the CCIS layers yet.';
+export const START_FIRST = 'Start a set of record checks first: New or Open.';
+export const BUILD_FAILED = 'The record checks could not be built.';
 export const NOT_APPLIED = 'That edit was not applied.';
 export const CANNOT_SAVE = 'Only a draft can be edited. Nothing was saved.';
-export const PICK_FIRST = 'Choose a rule pack from the loaded catalogue first.';
+export const PICK_FIRST = 'Choose record checks from the loaded catalogue first.';
 
 // Build errors go to the view that owns the control they name; everything else goes to the basics.
 export const partOf = (e) => (/^rules(\.|$)/.test(e?.where) ? 1 : /^tests(\.|$)/.test(e?.where) ? 2 : 0);

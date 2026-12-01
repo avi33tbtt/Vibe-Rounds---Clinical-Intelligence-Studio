@@ -96,7 +96,7 @@ export function mountElementEditor({ document, root, onEdit = () => {} }) {
     for (const c of area.querySelectorAll('[aria-invalid]')) c.removeAttribute('aria-invalid');
     if (result.ok) {
       const m = result.artefact.manifest;
-      results.replaceChildren(el('p', `Built a contextual element (${m.id}@${m.version}). It has not been checked against the CCIS layers yet.`));
+      results.replaceChildren(el('p', `Built a question set (${m.id}@${m.version}). It has not been checked against the CCIS layers yet.`));
       return;
     }
     const box = el('div');

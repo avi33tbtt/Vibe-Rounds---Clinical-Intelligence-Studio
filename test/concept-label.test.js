@@ -46,7 +46,7 @@ test('the ownership report shows the label first in the Concept column; the owne
 test('a second-owner warning names the concept label first', () => {
   const known = [el('core.labs', 'glu', 'glucose')];
   const w = secondOwnerWarnings(known, el('htn.core', 'sbp', 'glucose'), (k) => (k === 'glucose' ? 'Glucose' : undefined));
-  assert.deepEqual(w, ['Concept Glucose (glucose) is already owned by core.labs.glu. Make this field a user of it, or choose another concept.']);
+  assert.deepEqual(w, ['Clinical item Glucose (glucose) is already owned by core.labs.glu. Make this field a user of it, or choose another clinical item.']);
 });
 
 test('the picker lists "Label (key)" and still sends the bare key on pick', () => {

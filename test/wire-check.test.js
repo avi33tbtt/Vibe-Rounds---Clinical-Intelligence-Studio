@@ -65,7 +65,7 @@ test('1 Check before Build says to build first and draws no result', () => {
   const p = open();
   p.btn('New question set').click();
   p.btn('Check').click();
-  assert.equal(p.status(), 'Build the element first.');
+  assert.equal(p.status(), 'Build the question set first.');
   assert.match(p.panel(), /Nothing has been checked yet\./);
 });
 
@@ -77,7 +77,7 @@ test('2 build then Check: passed, eight layer rows, checksum shown', () => {
   p.btn('Check').click();
   assert.match(p.status(), /^Checked: passed, 0 errors, \d+ warnings\. Software checks only\.$/);
   assert.match(p.panel(), /Checked demo\.element@0\.1\.0: passed\./);
-  assert.match(p.panel(), /Checksum sha256:[0-9a-f]{64}/);
+  assert.match(p.panel(), /Fingerprint sha256:[0-9a-f]{64}/);
   assert.equal(p.q('#editor table tbody tr').filter((tr) => tr.children.length === 6).length, 8);
 });
 
@@ -103,7 +103,7 @@ test('4 a second owner shows the warning and a flagged report row, and still com
   await pickConcept(p, 'glucose');
   p.btn('Check and build').click();
   p.btn('Check').click();
-  assert.match(p.panel(), /Concept Glucose \(glucose\) is already owned by core\.labs\.glu\./);
+  assert.match(p.panel(), /Clinical item Glucose \(glucose\) is already owned by core\.labs\.glu\./);
   assert.match(p.panel(), /second owner/);
   assert.match(p.panel(), /Compiled\./);
   const report = p.q('#editor details').find((d) => d.querySelector('summary')?.textContent === 'Who defines this question').textContent;
@@ -117,7 +117,7 @@ test('5 an owner that is not loaded gives the skipped sentence', async () => {
   p.openKey('htn.core@0.1.0');
   p.btn('Check and build').click();
   p.btn('Check').click();
-  assert.match(p.panel(), /Owner element core\.vitals is not loaded, so its owner check was skipped\./);
+  assert.match(p.panel(), /Owner question set core\.vitals is not loaded, so its owner check was skipped\./);
   assert.equal(unresolvedOwners(mk('a.b', 'k', 'c', OWNER), []).length, 1);
   assert.equal(unresolvedOwners(mk('a.b', 'k', 'c', OWNER), [mk('core.vitals', 'bpSys', 'c')]).length, 0);
 });

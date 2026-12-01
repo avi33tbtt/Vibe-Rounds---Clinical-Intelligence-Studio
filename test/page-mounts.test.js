@@ -61,7 +61,7 @@ test('3 save keeps the new workspace through setWorkspace and says the count', (
   const t = setup();
   const r = t.s.save(A);
   assert.equal(r.ok, true);
-  assert.equal(r.sentence, 'Saved demo.a@0.1.0 to the workspace (1 artefacts). Nothing has been published.');
+  assert.equal(r.sentence, 'Saved demo.a@0.1.0 to the work file (1 items). Nothing has been published.');
   assert.equal(t.st.set.length, 1);
   assert.equal(listArtefacts(t.st.workspace).length, 1);
 });
@@ -97,5 +97,5 @@ test('6 a second save sees the first: one shared workspace', () => {
   t.s.save(A);
   const r = t.s.save(P);
   assert.equal(r.ok, true);
-  assert.match(r.sentence, /\(2 artefacts\)/);
+  assert.match(r.sentence, /\(2 items\)/);
 });

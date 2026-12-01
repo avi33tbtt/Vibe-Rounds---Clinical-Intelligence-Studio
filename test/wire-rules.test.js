@@ -69,7 +69,7 @@ const open = () => {
     cbtn('New pathway').click();
     for (const [n, v] of Object.entries(PTEXT)) { const t = c('[data-where]').find((y) => y.getAttribute('data-where') === `text.${n}`); t.value = v; fire(t); }
     const s = c('select').find((x) => x.getAttribute('data-edit') === 'pick'); s.value = 'demo.element'; fire(s);
-    cbtn('Add element').click(); cbtn('Build pathway').click(); cbtn('Save to work file').click();
+    cbtn('Add question set').click(); cbtn('Build pathway').click(); cbtn('Save to work file').click();
   };
   return { dom, document, q, r, c, rbtn, cbtn, rwhere, rset, rpick, feed, tick, fire, loadMarket, openPack, status, savePathway, calls };
 };
@@ -124,11 +124,11 @@ test('5 Save puts the pack in the workspace and Save work file reports the same 
   p.openPack();
   p.rbtn('Build record checks').click();
   p.rbtn('Save to work file').click();
-  assert.match(p.status(), /Saved demo\.rules@0\.1\.0 to the workspace \(1 artefacts\)\. Nothing has been published\./);
+  assert.match(p.status(), /Saved demo\.rules@0\.1\.0 to the work file \(1 items\)\. Nothing has been published\./);
   const save = p.q('#editor button').find((b) => b.textContent === 'Save work file');
   assert.ok(save);
   save.click();
-  assert.match(p.status(), /1 artefacts/);
+  assert.match(p.status(), /1 items/);
   assert.equal(p.calls.length, 1);
 });
 

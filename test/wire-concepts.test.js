@@ -71,7 +71,7 @@ test('2 a pick with no element says to start or open one', async () => {
   const p = open();
   await p.loadPackage();
   p.choose(p.aria('Clinical item'), 'glucose');
-  assert.equal(p.status(), 'Start or open an element first.');
+  assert.equal(p.status(), 'Start or open a question set first.');
 });
 
 test('3 New, load a package, pick: built field carries the binding in the saved workspace file', async () => {
@@ -80,7 +80,7 @@ test('3 New, load a package, pick: built field carries the binding in the saved 
   p.fill();
   await p.loadPackage();
   p.choose(p.aria('Clinical item'), 'glucose');
-  assert.equal(p.status(), 'Set concept Glucose (glucose) on field 1.');
+  assert.equal(p.status(), 'Set clinical item Glucose (glucose) on field 1.');
   p.btn('Check and build').click();
   p.btn('Save to work file').click();
   assert.match(p.status(), /^Saved demo\.element@0\.1\.0 /);
@@ -97,7 +97,7 @@ test('4 a pick after a build clears the build', async () => {
   p.btn('Check and build').click();
   p.choose(p.aria('Clinical item'), 'creatinine');
   p.btn('Save to work file').click();
-  assert.equal(p.status(), 'Build the element first.');
+  assert.equal(p.status(), 'Build the question set first.');
 });
 
 test('5 Add field gives two entries; a pick on field 2 leaves field 1 without a concept', async () => {
@@ -109,7 +109,7 @@ test('5 Add field gives two entries; a pick on field 2 leaves field 1 without a 
   assert.equal(fieldSel.querySelectorAll('option').length, 2);
   p.choose(fieldSel, '1');
   p.choose(p.aria('Clinical item'), 'glucose');
-  assert.equal(p.status(), 'Set concept Glucose (glucose) on field 2.');
+  assert.equal(p.status(), 'Set clinical item Glucose (glucose) on field 2.');
   p.choose(fieldSel, '0');
   assert.equal(p.aria('Clinical item').value, '');
   p.choose(fieldSel, '1');

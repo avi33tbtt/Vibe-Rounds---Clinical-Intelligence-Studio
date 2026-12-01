@@ -56,7 +56,7 @@ test('3 picking a market shows a table and the loaded status', async () => {
   await pick(picked(market(['dm.core', 'ckd.core'])));
   assert.equal(document.querySelectorAll('#catalogue table').length, 1);
   assert.equal(document.querySelectorAll('#catalogue tbody tr').length, 2);
-  assert.equal(status(), 'Market loaded: 2 entries. Nothing has been run.');
+  assert.equal(status(), 'Shared library loaded: 2 entries. Nothing has been run.');
 });
 
 test('4 a changed byte shows the refusal box and the refused status, no table', async () => {
@@ -67,7 +67,7 @@ test('4 a changed byte shows the refusal box and the refused status, no table', 
   await pick(items);
   assert.ok(document.querySelector('#catalogue [role="alert"]'));
   assert.equal(document.querySelectorAll('table').length, 0);
-  assert.equal(status(), 'Market refused. Nothing was loaded.');
+  assert.equal(status(), 'Shared library refused. Nothing was loaded.');
 });
 
 test('5 Clear returns the status to ready and empties the view', async () => {
@@ -87,7 +87,7 @@ test('6 the banner is still first and the page has one script and one style', ()
 test('7 with network and storage APIs set to throw, pick and Clear still work', async () => {
   const { document, pick, status } = open();
   await pick(picked(market(['dm.core'])));
-  assert.match(status(), /^Market loaded/);
+  assert.match(status(), /^Shared library loaded/);
   [...document.querySelectorAll('#catalogue button')].find((b) => b.textContent === 'Clear').click();
   assert.equal(status(), READY);
   const src = readFileSync(new URL('../src/studio-app.js', import.meta.url), 'utf8').split('\n').filter((l) => !/^\s*\/\//.test(l)).join('\n');

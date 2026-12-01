@@ -15,7 +15,7 @@ export function mountPageSections({ document, getCatalogue, getWorkspace, setWor
     const r = putArtefact(getWorkspace(), artefact);
     if (!r.ok) return { ok: false, sentence: r.sentence };
     setWorkspace(r.workspace);
-    return { ok: true, sentence: `Saved ${artefact.manifest.id}@${artefact.manifest.version} to the workspace (${listArtefacts(r.workspace).length} artefacts). Nothing has been published.` };
+    return { ok: true, sentence: `Saved ${artefact.manifest.id}@${artefact.manifest.version} to the work file (${listArtefacts(r.workspace).length} items). Nothing has been published.` };
   };
   const mounted = [];
   for (const [id, mount] of SECTIONS) {

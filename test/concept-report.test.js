@@ -76,14 +76,14 @@ test('5 different keys are information only; two owner fields in one element are
 test('6 secondOwnerWarnings: a second owner is named; a new version, a user field and a free concept are not', () => {
   const base = [owner()];
   const w = secondOwnerWarnings(base, el('htn.core', '0.1.0', [fld('sbp', 'systolic-pressure')]));
-  assert.deepEqual(w, ['Concept systolic-pressure is already owned by core.vitals.bpSys. Make this field a user of it, or choose another concept.']);
+  assert.deepEqual(w, ['Clinical item systolic-pressure is already owned by core.vitals.bpSys. Make this field a user of it, or choose another clinical item.']);
   assert.deepEqual(secondOwnerWarnings(base, el('core.vitals', '0.2.0', [fld('bpSys', 'systolic-pressure')])), []);
   assert.deepEqual(secondOwnerWarnings(base, user()), []);
   assert.deepEqual(secondOwnerWarnings(base, el('htn.core', '0.1.0', [fld('pulse', 'pulse-rate')])), []);
   // Re-editing a saved draft at the same version: the candidate replaces its older copy and is still checked.
   const others = [owner(), el('htn.core', '0.1.0', [fld('creat', 'creatinine')])];
   const edited = el('core.vitals', '0.1.0', [fld('bpSys', 'systolic-pressure'), fld('creatB', 'creatinine')]);
-  assert.deepEqual(secondOwnerWarnings(others, edited), ['Concept creatinine is already owned by htn.core.creat. Make this field a user of it, or choose another concept.']);
+  assert.deepEqual(secondOwnerWarnings(others, edited), ['Clinical item creatinine is already owned by htn.core.creat. Make this field a user of it, or choose another clinical item.']);
   assert.deepEqual(secondOwnerWarnings(base, { manifest: { type: 'pathway' } }), []);
 });
 

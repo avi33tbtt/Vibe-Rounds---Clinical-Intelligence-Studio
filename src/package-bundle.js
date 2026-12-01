@@ -9,14 +9,14 @@ import { compareSemver } from '../vendor/ccis/ccis-validator.js';
 export const PACKAGE_FORMAT = 'ccis-package-bundle/1';
 export const PACKAGE_LIMITS = Object.freeze({ artefacts: 60, bytes: 1000000 }); // as the EMR reader (package-import.js)
 export const PACKAGE_SENTENCES = Object.freeze({
-  notReady: 'There is no publish bundle to turn into a package file. Build a publish bundle first.',
-  tooMany: 'The package file would hold more artefacts than the EMR reads in one go. Publish fewer artefacts at a time.',
-  tooLarge: 'The package file would be larger than the EMR reads in one go. Publish fewer artefacts at a time.',
-  missing: 'A pathway names an element that is neither in this bundle nor in the catalogue, so no package file was made.',
-  unreadable: 'An artefact could not be put in canonical form, so no package file was made.',
+  notReady: 'There is no share package to turn into a package file. Build a share package first.',
+  tooMany: 'The package file would hold more items than the EMR reads in one go. Publish fewer items at a time.',
+  tooLarge: 'The package file would be larger than the EMR reads in one go. Publish fewer items at a time.',
+  missing: 'A pathway names a question set that is neither in this share package nor in the catalogue, so no package file was made.',
+  unreadable: 'An item could not be put in canonical form, so no package file was made.',
   terminologyUnreadable: 'The terminology file could not be read as one JSON document, so no package file was made.',
   terminologyType: 'The terminology file is not a terminology package, so no package file was made.',
-  valueSetMissing: 'An element names a value set that the terminology package does not hold, so no package file was made.',
+  valueSetMissing: 'A question set names a value set that the terminology package does not hold, so no package file was made.',
 });
 
 const refuse = (code) => ({ ok: false, code, sentence: PACKAGE_SENTENCES[code], bundle: null, text: null });

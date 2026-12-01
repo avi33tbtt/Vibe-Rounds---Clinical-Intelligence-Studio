@@ -42,7 +42,7 @@ export function mountPathwaySections({ document, root, onEdit = () => {} }) {
       if (s.items.length === 0) d.append(el('p', EMPTY_NOTE, 'muted'));
       const list = el('ul');
       s.items.forEach((it, j) => {
-        const li = el('li', it.kind === 'element' ? `Element: ${it.element} ` : `Section item: ${it.section} `);
+        const li = el('li', it.kind === 'element' ? `Question set: ${it.element} ` : `Section item: ${it.section} `);
         const at = { section: i, item: j };
         if (j > 0) li.append(button('Up', 'move-item', { ...at, delta: -1 }));
         if (j < s.items.length - 1) li.append(button('Down', 'move-item', { ...at, delta: 1 }));

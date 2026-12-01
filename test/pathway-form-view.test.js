@@ -49,10 +49,10 @@ test('3 Remove and Add report remove-element and add-element', () => {
   const { q, click, events, change } = setup();
   click(q('button').find((b) => b.getAttribute('data-edit') === 'remove-element'));
   const s = q('select')[0]; s.value = 'demo.d'; change(s);
-  click(q('button').find((b) => b.textContent === 'Add element'));
+  click(q('button').find((b) => b.textContent === 'Add question set'));
   assert.deepEqual(events, [{ kind: 'remove-element', id: 'demo.a' }, { kind: 'add-element', id: 'demo.d' }]);
   const none = setup(two(), []);
-  none.click(none.q('button').find((b) => b.textContent === 'Add element'));
+  none.click(none.q('button').find((b) => b.textContent === 'Add question set'));
   assert.equal(none.events.length, 0);
 });
 

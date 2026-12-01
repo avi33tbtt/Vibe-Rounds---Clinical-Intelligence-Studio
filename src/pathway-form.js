@@ -12,14 +12,14 @@ export const PATHWAY_FORM_REFUSALS = Object.freeze([
   { code: 'P-001', sentence: 'This is not a pathway the composer can open.' },
   { code: 'P-002', sentence: 'Only a draft can be edited.' },
   { code: 'P-003', sentence: 'That name or position is not part of the form.' },
-  { code: 'P-004', sentence: 'That element is already in the pathway.' },
+  { code: 'P-004', sentence: 'That question set is already in the pathway.' },
   { code: 'P-005', sentence: 'That is not a known section name.' },
-  { code: 'P-006', sentence: 'That is not a contextual element the composer can use.' },
+  { code: 'P-006', sentence: 'That is not a question set the composer can use.' },
   { code: 'P-007', sentence: 'That is not a known context tag.' },
   { code: 'P-008', sentence: 'That context is already in the pathway.' },
   { code: 'P-009', sentence: 'That section is already in the pathway.' },
-  { code: 'P-010', sentence: 'That analytics package is already attached.' },
-  { code: 'P-011', sentence: 'That is not an analytics package.' },
+  { code: 'P-010', sentence: 'That analysis is already attached.' },
+  { code: 'P-011', sentence: 'That is not an analysis.' },
 ]);
 export const PATHWAY_TEXT_NAMES = Object.freeze(['id', 'name', 'version', 'publisherName', 'scope', 'intendedUse']);
 export const PLACEHOLDER_STAGE = Object.freeze({ id: 'entry', label: 'Entry', kind: 'report', entry: Object.freeze(['Pathway started.']), exit: Object.freeze(['Pathway ended.']) });

@@ -44,7 +44,7 @@ export function mountPublish({ document, root, getCatalogue, getWorkspace, say, 
     const view = renderPublishView(document, { result, packageResult, download });
     if (packageResult && !packageResult.ok) view.append(el('p', packageResult.sentence));
     area.replaceChildren(view);
-    say(result.ok ? `${result.sentence} Built from ${result.results.length} workspace artefacts. ${BUILT_NOTE}` : result.sentence);
+    say(result.ok ? `${result.sentence} Built from ${result.results.length} work file items. ${BUILT_NOTE}` : result.sentence);
   });
   return { refill: clear, clear };
 }

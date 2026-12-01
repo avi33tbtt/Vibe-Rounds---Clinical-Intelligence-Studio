@@ -10,7 +10,7 @@ import { bindRuleInputs } from '../vendor/ccis/ccis-rules-bind.js';
 import { evaluateRulePack } from '../vendor/ccis/ccis-rules.js';
 
 export const TESTER_REFUSALS = Object.freeze({
-  pack: 'The rule pack does not build yet, so it cannot be tested.',
+  pack: 'The record checks do not build yet, so they cannot be tested.',
   context: 'The sample is not a context the rules can read.',
   time: 'The time of the test is missing or is not a valid instant.',
 });

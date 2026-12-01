@@ -70,7 +70,7 @@ if (editorRoot) {
         built = r.ok ? r.artefact : null;
         check.clear();
         view.showResult(r);
-        say(r.ok ? 'Built the element. It has not been checked against the CCIS layers yet.' : 'The form could not be built.');
+        say(r.ok ? 'Built the question set. It has not been checked against the CCIS layers yet.' : 'The form could not be built.');
         return;
       }
       const a = applyEdit(form, edit);
@@ -96,17 +96,17 @@ if (editorRoot) {
   newBtn.addEventListener('click', () => { show(newForm()); say('New question set. Fill in the form, then Check and build.'); });
   openBtn.addEventListener('click', () => {
     const r = pick.value === '' ? { ok: false } : openFromCatalogue(current, pick.value);
-    if (!r.ok) { say('Choose an element from the loaded catalogue first.'); return; }
+    if (!r.ok) { say('Choose a question set from the loaded catalogue first.'); return; }
     show(r.form);
     say(r.form.editable ? `Opened ${pick.value}.` : `Opened ${pick.value} read-only. Only a draft can be edited.`);
   });
   saveBtn.addEventListener('click', () => {
     if (form !== null && !form.editable) { say('Only a draft can be edited. Nothing was saved.'); return; }
-    if (built === null) { say('Build the element first.'); return; }
+    if (built === null) { say('Build the question set first.'); return; }
     const r = putArtefact(workspace, built);
     if (!r.ok) { say(r.sentence); return; }
     workspace = r.workspace;
-    say(`Saved ${built.manifest.id}@${built.manifest.version} to the workspace (${listArtefacts(workspace).length} artefacts). Nothing has been published.`);
+    say(`Saved ${built.manifest.id}@${built.manifest.version} to the work file (${listArtefacts(workspace).length} items). Nothing has been published.`);
   });
   saveFileBtn.addEventListener('click', () => {
     const d = workspaceDownload(workspace);
@@ -117,17 +117,17 @@ if (editorRoot) {
     a.download = d.name;
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000); // revoking at once can cancel the download in Chrome
-    say(`Downloaded ${d.name} (${d.count} artefacts). Nothing has been published.`);
+    say(`Downloaded ${d.name} (${d.count} items). Nothing has been published.`);
   });
   openFile.addEventListener('change', async () => {
     const f = (openFile.files ?? [])[0];
     if (!f) return;
     let r;
     try { r = workspaceFromFileText(await f.text()); } catch { r = { ok: false, sentence: 'The file could not be read.' }; }
-    if (!r.ok) { say(`${r.sentence} The workspace was not changed.`); return; }
+    if (!r.ok) { say(`${r.sentence} The work file was not changed.`); return; }
     const replaced = listArtefacts(workspace).length > 0;
     workspace = r.workspace;
-    say(`Opened a workspace with ${r.count} artefacts.${replaced ? ' Your earlier workspace was replaced.' : ''}`);
+    say(`Opened a work file with ${r.count} items.${replaced ? ' Your earlier work file was replaced.' : ''}`);
   });
 }
 const sections = mountPageSections({ document, getCatalogue: () => current, getWorkspace: () => workspace, setWorkspace: (w) => { workspace = w; }, say });

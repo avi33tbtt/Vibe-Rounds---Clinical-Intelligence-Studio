@@ -9,7 +9,7 @@ import { SDK_REFUSALS, SdkError } from '../vendor/ccis/ccis-sdk.js';
 import { STANDARD_VERSION } from '../vendor/ccis/ccis-validation-record.js';
 
 export const ELEMENT_FORM_REFUSALS = Object.freeze([
-  { code: 'E-001', sentence: 'This is not a contextual element the editor can open.' },
+  { code: 'E-001', sentence: 'This is not a question set the editor can open.' },
   { code: 'E-002', sentence: 'Only a draft can be edited.' },
   { code: 'E-003', sentence: 'That name or position is not part of the form.' },
 ]);

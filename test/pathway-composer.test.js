@@ -33,7 +33,7 @@ const setup = ({ catalogue = null, elements = [A, B], save = () => ({ ok: true, 
   const where = (w) => q('[data-where]').find((c) => c.getAttribute('data-where') === w);
   const fire = (n, type = 'change') => n.dispatchEvent(new dom.window.Event(type, { bubbles: true }));
   const set = (w, v) => { const c = where(w); c.value = v; fire(c); };
-  const add = (id) => { const s = q('select').find((x) => x.getAttribute('data-edit') === 'pick'); s.value = id; fire(s); btn('Add element').click(); };
+  const add = (id) => { const s = q('select').find((x) => x.getAttribute('data-edit') === 'pick'); s.value = id; fire(s); btn('Add question set').click(); };
   return { dom, document, m, q, btn, where, fire, set, add, said, saved, setWorkspace: (w) => { workspace = w; } };
 };
 const fillText = (t) => { for (const [n, v] of Object.entries(TEXT)) t.set(`text.${n}`, v); };

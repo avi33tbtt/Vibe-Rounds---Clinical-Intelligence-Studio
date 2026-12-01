@@ -66,7 +66,7 @@ export function mountRuleTester({ document, root, getForm, run = runRuleTest }) 
       for (const text of [row.rule, row.outcome, detail]) tr.append(el('td', text));
       table.append(tr);
     }
-    out.replaceChildren(el('p', `Pack ${r.packChecksum} at ${r.asOf}`), table, el('p', `Prompts: ${r.prompts.length}`));
+    out.replaceChildren(el('p', `Record checks fingerprint ${r.packChecksum} at ${r.asOf}`), table, el('p', `Prompts: ${r.prompts.length}`));
   });
 
   return {

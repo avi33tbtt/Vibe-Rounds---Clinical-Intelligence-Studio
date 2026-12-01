@@ -69,7 +69,7 @@ const open = () => {
     cbtn('New pathway').click();
     for (const [n, v] of Object.entries(PTEXT)) { const t = c('[data-where]').find((y) => y.getAttribute('data-where') === `text.${n}`); t.value = v; fire(t); }
     const s = c('select').find((x) => x.getAttribute('data-edit') === 'pick'); s.value = 'demo.element'; fire(s);
-    cbtn('Add element').click(); cbtn('Build pathway').click(); cbtn('Save to work file').click();
+    cbtn('Add question set').click(); cbtn('Build pathway').click(); cbtn('Save to work file').click();
   };
   return { dom, document, q, r, c, rbtn, cbtn, rwhere, rset, rpick, feed, tick, fire, loadMarket, openPack, status, savePathway, calls };
 };
@@ -81,7 +81,7 @@ const pathwayFromCatalogue = (p, id) => {
   p.cbtn('New pathway').click();
   for (const [n, v] of Object.entries(PTEXT)) { const t = p.c('[data-where]').find((y) => y.getAttribute('data-where') === `text.${n}`); t.value = v; p.fire(t); }
   const s = p.c('select').find((x) => x.getAttribute('data-edit') === 'pick'); s.value = id; p.fire(s);
-  p.cbtn('Add element').click(); p.cbtn('Build pathway').click(); p.cbtn('Save to work file').click();
+  p.cbtn('Add question set').click(); p.cbtn('Build pathway').click(); p.cbtn('Save to work file').click();
 };
 
 test('1 the built page has the publish section with Build share package', () => {

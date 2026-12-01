@@ -45,7 +45,7 @@ const open = () => {
   const feed = async (input, items) => { Object.defineProperty(input, 'files', { value: items, configurable: true }); fire(input); await tick(); };
   const loadMarket = (list) => feed(q('#catalogue input')[0], picked(market(list)).map((i) => ({ webkitRelativePath: i.path, name: i.path, text: async () => i.text })));
   const fillTexts = () => { for (const [n, v] of Object.entries(TEXT)) cset(`text.${n}`, v); };
-  const pickAdd = (id) => { const s = c('select').find((x) => x.getAttribute('data-edit') === 'pick'); s.value = id; fire(s); cbtn('Add element').click(); };
+  const pickAdd = (id) => { const s = c('select').find((x) => x.getAttribute('data-edit') === 'pick'); s.value = id; fire(s); cbtn('Add question set').click(); };
   const saveElement = () => {
     ebtn('New question set').click();
     for (const [n, v] of Object.entries({ id: 'demo.element', name: 'Demo', version: '0.1.0', publisherName: 'Synthetic', purpose: 'P.', setting: 'S.', population: 'Q.', rationale: 'R.', origin: 'O', basis: 'B' })) eset(`text.${n}`, v);
@@ -90,9 +90,9 @@ test('4 Save puts the pathway in the workspace; Save work file reports the same 
   p.fillTexts(); p.pickAdd('demo.element');
   p.cbtn('Build pathway').click();
   p.cbtn('Save to work file').click();
-  assert.equal(p.status(), 'Saved demo.path@0.1.0 to the workspace (2 artefacts). Nothing has been published.');
+  assert.equal(p.status(), 'Saved demo.path@0.1.0 to the work file (2 items). Nothing has been published.');
   p.ebtn('Save work file').click();
-  assert.match(p.status(), /^Downloaded .* \(2 artefacts\)\./);
+  assert.match(p.status(), /^Downloaded .* \(2 items\)\./);
 });
 
 test('5 a loaded catalogue fills the composer select with pathways only and Open lists its elements', async () => {

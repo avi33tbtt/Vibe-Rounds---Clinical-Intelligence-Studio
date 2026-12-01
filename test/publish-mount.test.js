@@ -50,7 +50,7 @@ test('2 a click lists index.json, the artefact files and the EMR package file', 
   t.build();
   assert.deepEqual(t.rows().filter((n) => !n.startsWith('artefacts')), ['index.json', 'ccis-package-bundle.json']);
   assert.equal(t.rows().filter((n) => n.startsWith('artefacts')).length, 3);
-  assert.ok(t.said[0].includes('Built from 3 workspace artefacts.') && t.said[0].includes(BUILT_NOTE));
+  assert.ok(t.said[0].includes('Built from 3 work file items.') && t.said[0].includes(BUILT_NOTE));
 });
 
 test('3 an empty workspace says nothing to publish and lists no files', () => {

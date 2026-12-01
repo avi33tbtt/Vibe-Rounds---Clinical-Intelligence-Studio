@@ -4,7 +4,7 @@ import { conceptText, packageLabels } from './concept-label.js';
 import { makeDom } from '../vendor/ccis/ccis-app-dom.js';
 import { mountConceptPicker, setConcept, conceptOf } from './concept-picker.js';
 
-export const NO_FORM = 'Start or open an element first.';
+export const NO_FORM = 'Start or open a question set first.';
 
 export function mountFieldConcepts({ document, root, getForm, onChange, say }) {
   const { el, text } = makeDom(document);
@@ -32,7 +32,7 @@ export function mountFieldConcepts({ document, root, getForm, onChange, say }) {
       const r = setConcept(form, index(), key, picker.package());
       if (!r.ok) { say(r.sentence); refresh(); return; }
       onChange(r.form);
-      say(key === '' ? `Cleared the concept of field ${index() + 1}.` : `Set concept ${conceptText(packageLabels(picker.package()), key)} on field ${index() + 1}.`);
+      say(key === '' ? `Cleared the clinical item of field ${index() + 1}.` : `Set clinical item ${conceptText(packageLabels(picker.package()), key)} on field ${index() + 1}.`);
     },
   });
   fieldSel.addEventListener('change', refresh);

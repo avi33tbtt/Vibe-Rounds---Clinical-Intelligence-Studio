@@ -70,7 +70,7 @@ test('3 a changed byte shows the refusal box and no table', async () => {
   await pick(items);
   const box = document.querySelector('[role="alert"]');
   assert.ok(box);
-  assert.match(box.textContent, /Market refused \(M-/);
+  assert.match(box.textContent, /Shared library refused \(M-/);
   assert.ok(box.textContent.includes('Nothing was loaded.'));
   assert.equal(document.querySelectorAll('table').length, 0);
   assert.deepEqual([states.at(-1).loaded, states.at(-1).refused, states.at(-1).catalogue], [false, true, undefined]);

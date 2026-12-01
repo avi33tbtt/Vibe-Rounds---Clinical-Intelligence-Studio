@@ -17,23 +17,20 @@ Scanned: Studio index.html: 62 pieces of text on the first screen, 62 in the who
 
 | Term | On first screens | Elsewhere in the page (hidden until used) | In code | Apps | Proposed plain word (draft) |
 |---|---|---|---|---|---|
-| market / marketplace | 10 | 2 | 25 | CCIS, EMR, Studio | shared library |
-| element | 5 | 6 | 20 | CCIS, EMR, Studio | question set |
+| market / marketplace | 10 | 2 | 20 | CCIS, EMR | shared library |
+| element | 5 | 6 | 4 | CCIS, EMR | question set |
 | FHIR / LLM | 3 | 38 | 1 | EMR | (developer term: hide behind Advanced) |
 | context envelope | 3 | 2 | 7 | CCIS, EMR | case snapshot |
-| artefact | 2 | 0 | 18 | CCIS, Studio | item |
-| analytics package | 1 | 0 | 2 | CCIS, Studio | analysis |
+| artefact | 2 | 0 | 8 | CCIS | item |
 | VERIFY: PLANNED | 1 | 0 | 0 | EMR | (developer label: hide behind Advanced) |
-| bundle | 0 | 5 | 13 | EMR, Studio | share package |
+| analytics package | 1 | 0 | 0 | CCIS | analysis |
+| bundle | 0 | 5 | 8 | EMR | share package |
 | run record | 0 | 2 | 4 | CCIS, EMR | analysis result |
-| rule pack | 0 | 0 | 8 | Studio | record checks |
-| workspace | 0 | 0 | 7 | Studio | work file |
-| checksum | 0 | 0 | 6 | CCIS, Studio | fingerprint |
-| concept | 0 | 0 | 4 | EMR, Studio | clinical item (label first) |
+| checksum | 0 | 0 | 4 | CCIS, Studio | fingerprint |
 | blocker | 0 | 0 | 2 | EMR | problem to fix first |
-| publish bundle | 0 | 0 | 2 | Studio | share package |
+| concept | 0 | 0 | 1 | EMR | clinical item (label first) |
 
-Not found anywhere scanned: `concept ownership`, `pin / pinned`, `informatician`, `parameter not enabled`, `error code`.
+Not found anywhere scanned: `concept ownership`, `rule pack`, `publish bundle`, `pin / pinned`, `informatician`, `workspace`, `parameter not enabled`, `error code`.
 
 ## First screens: every hit
 
@@ -82,28 +79,16 @@ Not found anywhere scanned: `concept ownership`, `pin / pinned`, `informatician`
 |---|---|---|---|
 | EMR | modules/89-bundles.js | 9 | bundle: The staged bundles could not be loaded: / bundle: The bundle could not be loaded: / bundle: A FHIR Bundle is a JSON object. |
 | CCIS | ccis-app-remote-view.js | 8 | market / marketplace: Ready. No market is loaded and nothin… / market / marketplace: No marketplace address is set in this… / market / marketplace: Load from marketplace |
-| Studio | src/package-bundle.js | 8 | publish bundle: There is no publish bundle to turn into a p… / artefact: The package file would hold more artefacts than t… / artefact: The package file would be larger than the EMR rea… |
-| Studio | src/publish-bundle.js | 7 | artefact: There is nothing to publish. Save an artefact to … / artefact: Every chosen artefact is already published with t… / artefact: At least one artefact was refused, so no bundle w… |
-| Studio | src/workspace.js | 7 | workspace: The text is not a workspace file. / workspace: The workspace file is too large. / workspace: The workspace file has a format this version doe… |
 | CCIS | ccis-app-import-view.js | 6 | context envelope: No envelope is loaded. / artefact: Load a market first. An envelope is checked again… / context envelope: Choose envelope file |
 | CCIS | ccis-app-market-view.js | 6 | market / marketplace: Ready. No market is loaded and nothin… / market / marketplace: Choose market folder / market / marketplace: Market folder (a copy of the market/ … |
-| Studio | src/catalogue-view.js | 5 | artefact: This market holds no artefacts. / market / marketplace: A loaded market is not a trusted mark… / market / marketplace: Market refused. Nothing was loaded. |
-| Studio | src/rule-composer.js | 5 | rule pack: Build the rule pack first. / rule pack: Built the rule pack. It has not been checked aga… / rule pack: Start a rule pack first: New or Open. |
 | CCIS | ccis-app-run.js | 4 | market / marketplace: Load a market first. / market / marketplace: The chosen pathway is not in the mark… / context envelope: Import an envelope first. |
-| Studio | src/concept-report.js | 4 | element: No element in the workspace or the catalogue carri… / concept: Different field keys for one concept are informati… |
-| Studio | src/pathway-form.js | 4 | element: That element is already in the pathway. / element: That is not a contextual element the composer can … / analytics package: That analytics package is already attach… |
-| Studio | src/studio-app.js | 4 | element: Built the element. It has not been checked against… / element: Choose an element from the loaded catalogue first. / element: Build the element first. |
 | CCIS | ccis-app-ai.js | 3 | artefact: You draft a clinical-intelligence artefact for hu… / artefact: Reply with one JSON object with exactly the membe… / artefact: Every member of the artefact must trace to a supp… |
-| Studio | src/publish-view.js | 3 | market / marketplace: Download one file for the Marketplace / publish bundle: Nothing has been built yet. Build a publish… |
 | CCIS | ccis-app-catalogue.js | 2 | market / marketplace: Load a market first. / market / marketplace: The chosen pathway is not in the mark… |
 | CCIS | ccis-app-diff.js | 2 | artefact: The previous or the new version is not an artefac… / artefact: not an artefact |
 | CCIS | ccis-app-preview.js | 2 | element: The preview needs a contextual element document. / element: not an element |
 | CCIS | ccis-app-run-view.js | 2 | market / marketplace: Load a market, choose a pathway and i… |
 | EMR | modules/82-insights.js | 2 | run record: That file is not a CCIS run record (a JSON obje… / run record: This run record was already imported. |
 | EMR | modules/91-packages.js | 2 | bundle: A package bundle is a JSON object. / blocker: This proposal has blockers and cannot be accepted. |
-| Studio | src/pathway-form-view.js | 2 | element: add element / element: Add element |
-| Studio | src/rule-form.js | 2 | rule pack: This is not a rule pack the form can open. / rule pack: Only a data-quality rule pack can be edited here. |
-| Studio | src/workspace-file.js | 2 | element: The workspace is empty. Save an element to it firs… |
 | CCIS | ccis-app-draft-view.js | 1 | artefact: Artefact type |
 | CCIS | ccis-app-draft.js | 1 | artefact: The request is incomplete or out of bounds. Check… |
 | CCIS | ccis-app-export-view.js | 1 | run record: Download run record |
@@ -114,13 +99,6 @@ Not found anywhere scanned: `concept ownership`, `pin / pinned`, `informatician`
 | CCIS | ccis-app-selector-view.js | 1 | market / marketplace: Load a market to choose a context and… |
 | CCIS | ccis-app.js | 1 | market / marketplace: Ready. No market is loaded and nothin… |
 | EMR | modules/79-longitudinal.js | 1 | concept: ) · concept |
-| Studio | src/check-panel.js | 1 | element: Build the element first. |
-| Studio | src/concept-picker.js | 1 | concept: That concept is not in the package or is deprecate… |
-| Studio | src/element-form.js | 1 | element: This is not a contextual element the editor can op… |
-| Studio | src/field-concepts.js | 1 | element: Start or open an element first. |
-| Studio | src/pathway-contexts-view.js | 1 | element: The element tags and the contexts differ. |
-| Studio | src/rule-tester.js | 1 | rule pack: The rule pack does not build yet, so it cannot b… |
 | Studio | src/sha256.js | 1 | checksum: Only sha256 is supported. |
-| Studio | src/validate-panel.js | 1 | element: There is no built element to check. Build the elem… |
 
 Files read: Studio 47, CCIS 30, EMR 38.

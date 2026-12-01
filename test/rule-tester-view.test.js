@@ -84,7 +84,7 @@ test('6 a real result draws one row per rule with outcome, message and checksum 
   await t.pick(EMPTY); t.when(AS_OF); t.go();
   const cells = [...t.root.querySelectorAll('tbody tr, table tr')].map((tr) => [...tr.children].map((c) => c.textContent));
   assert.deepEqual(cells, [['rMissing', 'fired', 'info: No demo.a ()']]);
-  assert.match(t.text(), /Pack \S+ at 2026-02-01T00:00:00Z/);
+  assert.match(t.text(), /Record checks fingerprint \S+ at 2026-02-01T00:00:00Z/);
   assert.equal(t.text().includes('Prompts: 1'), true);
 });
 

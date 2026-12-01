@@ -83,7 +83,7 @@ test('5 a good pick reports a sentence and a changed form; a key outside the pac
   await t.load(JSON.stringify(pkgDoc(GOOD)));
   t.pick('glucose');
   assert.equal(t.log.changed.length, 1);
-  assert.equal(t.log.said.at(-1), 'Set concept Glucose (glucose) on field 1.');
+  assert.equal(t.log.said.at(-1), 'Set clinical item Glucose (glucose) on field 1.');
   const o = t.document.createElement('option'); o.value = H; o.textContent = 'x'; t.concept().append(o);
   t.pick(H);
   assert.equal(t.log.changed.length, 1);

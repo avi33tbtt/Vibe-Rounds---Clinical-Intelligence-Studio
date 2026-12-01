@@ -14,7 +14,7 @@ export const PICKER_SENTENCES = Object.freeze({
   read: 'The file could not be read.',
   notEditable: 'Only a draft can be edited.',
   badField: 'That field does not exist.',
-  badConcept: 'That concept is not in the package or is deprecated.',
+  badConcept: 'That clinical item is not in the package or is deprecated.',
 });
 const isObj = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
 const refuse = (sentence) => ({ ok: false, sentence });
@@ -70,7 +70,7 @@ export function mountConceptPicker({ document, root, onState = () => {}, onPick 
     select.replaceChildren(none, ...rows);
     select.value = selected;
   };
-  const setPackage = (p) => { pkg = p; fill(); note.textContent = p ? `Loaded ${p.id}@${p.version}: ${p.concepts.length} concepts.` : 'No clinical item package is loaded.'; onState({ package: p }); };
+  const setPackage = (p) => { pkg = p; fill(); note.textContent = p ? `Loaded ${p.id}@${p.version}: ${p.concepts.length} clinical items.` : 'No clinical item package is loaded.'; onState({ package: p }); };
   input.addEventListener('change', async () => {
     const f = (input.files ?? [])[0];
     if (!f) return;

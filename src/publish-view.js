@@ -8,11 +8,13 @@ import { checksumOf } from '../vendor/ccis/ccis-compile.js';
 import { BUNDLE_SENTENCES } from './publish-bundle.js';
 import { shareFile } from './publish-share.js';
 
-export const SHARE_BUTTON = 'Download one file for the Marketplace';
+export const SHARE_BUTTON = 'Download one file for the shared library';
 export const ALL_BUTTON = 'Download all as separate files';
-export const EMPTY_PUBLISH = 'Nothing has been built yet. Build a publish bundle first.';
+export const EMPTY_PUBLISH = 'Nothing has been built yet. Build a share package first.';
 export const PACKAGE_FILE_NAME = 'ccis-package-bundle.json';
-const HEAD = ['File', 'Kind', 'Characters', 'Checksum'];
+// Display words for the file kinds; the kind values themselves ('market', 'emr') are unchanged.
+const KIND_WORDS = Object.freeze({ market: 'shared library', emr: 'EMR' });
+const HEAD = ['File', 'Kind', 'Characters', 'Fingerprint'];
 
 // -> [{ name, path, text, kind }]: index.json, one file per new entry (entry order), then the EMR file when it was built.
 export function publishFiles(bundle, packageResult = null) {
@@ -54,7 +56,7 @@ export function renderPublishView(document, { result = null, packageResult = nul
     }
     return root;
   }
-  root.append(el('p', `Manifest checksum ${result.manifestChecksum}.`));
+  root.append(el('p', `Manifest fingerprint ${result.manifestChecksum}.`));
   const table = el('table');
   const head = el('tr');
   for (const t of [...HEAD, 'Download']) head.append(el('th', t));
@@ -62,7 +64,7 @@ export function renderPublishView(document, { result = null, packageResult = nul
   table.tHead.append(head);
   for (const f of files) {
     const tr = el('tr');
-    for (const v of [f.name, f.kind, f.text.length, checksumOf(f.text)]) tr.append(el('td', v));
+    for (const v of [f.name, KIND_WORDS[f.kind] ?? f.kind, f.text.length, checksumOf(f.text)]) tr.append(el('td', v));
     const b = el('button', 'Download');
     b.addEventListener('click', () => download(f));
     const td = el('td');

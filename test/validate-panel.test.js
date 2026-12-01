@@ -96,7 +96,7 @@ test('7 null, a string and an array give the fixed sentence and do not throw', (
   for (const bad of [null, 'text', [], undefined, 5]) {
     const r = validatePanel(bad);
     assert.equal(r.ok, false);
-    assert.equal(r.sentence, 'There is no built element to check. Build the element first.');
+    assert.equal(r.sentence, 'There is no built question set to check. Build the question set first.');
   }
 });
 

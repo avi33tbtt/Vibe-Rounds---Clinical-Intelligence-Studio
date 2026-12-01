@@ -23,7 +23,7 @@ test('1 a good draft: passed, eight layer rows, the checksum equals the model', 
   const node = renderValidatePanel(d, r);
   assert.equal(rows(node).length, 8);
   assert.match(node.textContent, /Checked demo\.one@0\.1\.0: passed\. 0 errors, 0 warnings\./);
-  assert.ok(node.textContent.includes(`Checksum ${r.compile.checksum}, ${r.compile.bytes} bytes.`));
+  assert.ok(node.textContent.includes(`Fingerprint ${r.compile.checksum}, ${r.compile.bytes} bytes.`));
 });
 
 test('2 a broken element: failed, later layers say not run with reasons, compile sentence shown', () => {

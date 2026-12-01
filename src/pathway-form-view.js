@@ -47,7 +47,7 @@ export function mountPathwayBasics({ document, root, onEdit = () => {} }) {
     const picked = new Set(form.elements.map((e) => e.id));
     const select = mark(el('select'), 'pick', undefined, 'pick');
     for (const a of available.filter((x) => !picked.has(x.id))) { const o = el('option', `${a.id} (${a.version})`); o.value = a.id; select.append(o); }
-    kids.push(el('p', 'Elements'), list, labelled('add element', select), button('Add element', 'add-element'));
+    kids.push(el('p', 'Question sets'), list, labelled('add question set', select), button('Add question set', 'add-element'));
     if (Object.keys(form.kept.root).length > 0) kids.push(el('p', KEPT_NOTE, 'muted'));
     kids.push(el('p', `Stages: ${form.stages.length} (not edited here).`, 'muted'));
     area.replaceChildren(...kids);
