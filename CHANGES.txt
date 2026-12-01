@@ -1,3 +1,4 @@
-U3.1b (Studio part: plan only)
-CHANGED  INTEGRATION_UX_PLAN.md
+U3.1c (Studio part: plan and notes only; the code is in the EMR zip)
+CHANGED  INTEGRATION_UX_PLAN.md   (U3.1c and U3.1 ticked; open rows split; session guide; progress log)
+CHANGED  docs/DESIGN-TOKENS.md
 CHANGED  CHANGES.txt

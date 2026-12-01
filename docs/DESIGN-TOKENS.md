@@ -28,5 +28,8 @@ Prototype. Synthetic data only. Not for clinical use.
 ## How the EMR look was used
 The palette, card, chip and table shapes follow the EMR page. Three deliberate differences: field and button borders use a stronger grey (the EMR's `#d8e0ec` is 1.3:1 on white, below the 3:1 for control edges); dark-mode buttons use dark text on the teal (`--vr-on-accent`) instead of white; warning text uses a darker amber than the EMR's `#d68910` (2.9:1 on white).
 
+## How the EMR uses it (U3.1c)
+The EMR takes only the **variable part** of the file (colours, type scale, spacing) into a generated block of its page style; its older short names (`--bg`, `--ac`, ...) point at the shared names. The shared component rules (global `button`, `table`, `label`, cards) are not pasted into the EMR, because its own rules and tests already cover those parts.
+
 ## Not done here
-CCIS and EMR copies, staleness checks (U3.1b, U3.1c); the page shell and step bar (U3.2); status icons (U3.5); screenshots (U3.10).
+The page shell and step bar (U3.2); status icons (U3.5); screenshots (U3.10).

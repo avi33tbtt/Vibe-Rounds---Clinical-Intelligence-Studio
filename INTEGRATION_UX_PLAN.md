@@ -50,6 +50,31 @@ Suggested home for this file: the Studio repo root, with each phase mirrored as 
 
 Tags: **(YOU)** = only you can do it (clinical judgement, accounts, decisions, real users). **S/M/L** = rough size.
 
+
+### Session guide for free-plan limits (added 2026-12-01)
+
+Each row below is sized for **one short session**. Rules I follow to keep a session cheap: clone **only** the repos the row names; read only the files the row needs; run only the tests that apply plus the one build check; do not re-run the full suites (the full EMR suite needs PostgreSQL and is done only when a row says so); give one zip per changed repo and a short note. You can answer **\"do next\"** and nothing else; if a row waits on you, I tell you which one and take the next row that does not.
+
+**Next rows in order** (repos to clone in brackets; rows marked YOU need you, not me):
+
+| Order | Row | Size | Repos | Notes |
+|---|---|---|---|---|
+| 1 | U3.2a | S | Studio | shell master, Studio page only |
+| 2 | U3.2b, U3.2c | S, S | CCIS, EMR | copies |
+| 3 | U4.2a, U4.2b, U4.2c | M, M, S | Studio, CCIS, EMR | sample data before first-run cards |
+| 4 | U3.3a, U3.3b, U3.3c | S each | one per app | |
+| 5 | U3.6a, U3.6b, U3.6c | S each | EMR | can run any time after U3.1c; independent of 1 to 4 |
+| 6 | U3.4a to U3.4e | M each | Studio | one screen per session |
+| 7 | U3.5a, U3.5b, U3.5c | S, M, S | CCIS | |
+| 8 | U4.3a, U4.3b, U4.3c | M, M, S | Studio, then CCIS and EMR | |
+| 9 | U4.1a to c, U4.4 to U4.7, U4.8a to c | | | tours need U4.2 and U4.3 |
+| 10 | U3.7, U3.8, U3.9, U3.10 | | | |
+| 11 | U4.9a to c, U4.10 to U4.13, U4.15 | S | Studio (docs) | |
+| YOU | U2.2, U2.6, D-U2 to D-U6, U4.14, U5.1, U5.3, U5.5 | | | only you can do these |
+| Optional, waiting for your yes | U2.5g (scoped `R-` codes), U2.4e (plain labels for two CCIS dropdown options), U1.4b (older DM/CKD demo bridge), U1.5d (file-based compat sentences) | S each | | not built unless you say so |
+
+The order is a suggestion; the first row whose `Needs` are done is still the default for \"do next\".
+
 ---
 
 ## 1. What I found (the evidence behind the plan)
@@ -249,47 +274,81 @@ Target: **one command sets up and starts everything locally, one scripted run pr
 
 ### Phase 3: UI (one look, guided flow)
 
-- [ ] **U3.1 (M)** **Design tokens and one shared stylesheet**: colours, type scale, spacing, buttons, cards, badges, form fields, focus ring. Take the EMR's look as the reference (it already works). System fonts only. Vendored into Studio and CCIS builds.
+- [x] **U3.1 (M)** **Design tokens and one shared stylesheet**: colours, type scale, spacing, buttons, cards, badges, form fields, focus ring. Take the EMR's look as the reference (it already works). System fonts only. Vendored into Studio and CCIS builds.
   - *Done when:* same tokens file builds into all three pages; CSP hash rebuild passes (`build:check`).
   *Split 2026-12-01 into U3.1a (Studio master file and build), U3.1b (CCIS copy and build) and U3.1c (EMR copy); tick U3.1 when all three are done.*
   - [x] **U3.1a (M)** Studio: master `design/tokens.css`, Studio build reads it, contrast and self-containment tests, `docs/DESIGN-TOKENS.md`.
     - *Done 2026-12-01 in the sandbox:* `design/tokens.css` (tokens for colour in light and dark, type scale, spacing, radius; shared banner, buttons, fields, cards, notes, badges, refusal box, tables, focus ring, reduced motion, print). `scripts/build-app.js` now joins it with `src/studio-app.css` (Studio-only, nearly empty) into the one inline style, and the CSP hash covers the joined text; `index.html` rebuilt. New `test/design-tokens.test.js` (6 cases): **27 colour pairs meet WCAG 2.2 AA in both modes** (4.5:1 text, 3:1 borders, focus ring and badge outlines), the file has no import, `url()`, external reference or tag, every `var(--vr-x)` is defined, the built page holds the shared file first with a matching CSP hash, the banner is unchanged. Breakage check: lightening `--vr-muted` fails case 1. Studio `npm test`: 607 pass, 0 fail, 12 skipped (not from this change); `build:check` ok. **Visible change:** the Studio page now has the EMR-style colours, button, field, card (each non-empty section) and table look; no text, id or behaviour changed. **Deliberate differences from the EMR** (written in `docs/DESIGN-TOKENS.md`): stronger control borders, dark-on-teal buttons in dark mode, darker amber warning text. Not proven: a real browser look (no Chrome here; screenshots are U3.10); `<select>` and `<input type=file>` button looks differ between browsers. The class names `.badge-*`, `.card`, `.btn-secondary` are defined but no Studio view uses them yet (U3.2, U3.4). No CCIS, EMR or Marketplace file changed.
   - [x] **U3.1b (S)** CCIS: byte copy of `design/tokens.css` with hash file and staleness test (as U2.3b); `build:app` joins it with `ccis-app.css`; CSP hash covers it. *Needs:* U3.1a applied.
     - *Done 2026-12-01 in the sandbox:* CCIS `ccis-design-tokens.css` is a byte copy of Studio `design/tokens.css` (hash in `ccis-design-tokens-source.json`; test 1 fails if the copy is edited, test 2 with `STUDIO_DIR` fails if it differs from Studio and passed here). `scripts/build-app.js` joins it with `ccis-app.css` (now two lines, CCIS-only) into the one inline style and the CSP hash covers the joined text; `index.html` rebuilt (`build:app --check` ok). New `test/ccis-design-tokens.test.js` (5 cases: hash, equality with Studio, self-contained, every `--vr-` var defined, page built from it with matching CSP hash and the banner kept). CCIS `npm test`: 2040 pass, 0 fail, 29 skipped (not from this change), 2 known `# TODO F-6` gaps unchanged; `npm run accept` PASS 6/6. Breakage check: one added space in the copy fails test 1. One older test, the contrast check in `ccis-app-clinician-a11y.test.js`, read the old `--warn-bg` colours; it now checks the same things (refusal and muted text at 4.5:1 or better, light and dark) against the shared tokens, without the old hand-computed exact ratios. **Visible change:** the CCIS page now has the Studio colours, button, field, card (each non-empty section), table and refusal-box look; no text, id or behaviour changed. Not proven: a real browser look (screenshots are U3.10). Studio code not changed. Still to do on your side when Studio tokens change: copy again and update the hash.
-  - [ ] **U3.1c (S)** EMR: byte copy, generator that writes the token block into `emr-enhancer.html`'s style, staleness test; EMR keeps its own component rules where its tests quote them. *Needs:* U3.1a applied.
-- [ ] **U3.2 (M)** **Common page shell**: header with app name, "synthetic" banner, a simple "where am I" step bar, help button (links to Phase 4 content).
-  - *Needs:* U3.1.
-- [ ] **U3.3 (M)** **First-run card on every empty screen.** Replace "No market is loaded and nothing has been run" with: one sentence, one primary button. Add **"Load the built-in sample"** (bundled synthetic market) so nobody has to know what a market folder is.
-  - *Needs:* U3.2, U4.2 (sample data). *Done when:* a new user reaches a working screen with one click.
+  - [x] **U3.1c (S)** EMR: byte copy, generator that writes the token block into `emr-enhancer.html`'s style, staleness test; EMR keeps its own component rules where its tests quote them. *Needs:* U3.1a applied.
+    - *Done 2026-12-01 in the sandbox (no PostgreSQL, no Docker):* EMR `shared/design-tokens.css` is a byte copy of Studio `design/tokens.css` (hash in `shared/DESIGN-TOKENS-SOURCE.json`; test 1 fails if the copy is edited, test 2 with `STUDIO_PATH` fails if it differs from Studio and passed here). `scripts/sync-design-tokens.js` writes the **variable part** of the tokens (colours, type scale, spacing) into a marked block at the top of the page `<style>` (`--check` fails when stale); the EMR's own short names (`--bg`, `--ac`, `--cd`, ...) now point at the shared `--vr-*` names, so every EMR component rule and test keeps working. **Decision taken:** the shared *component* rules (global `button`, `table`, `label`, `main>section` ...) are **not** pasted into the EMR page, because they would restyle EMR parts its tests quote; the EMR already is the reference look. Three small changes ride along: the banner and the main button use the shared warning and on-accent colours (the main button was white text on light teal in dark mode), one visible focus ring, and a reduced-motion rule. New `test/design-tokens.test.js` 6 of 6 (5 pass, 1 skipped without `STUDIO_PATH`); breakage check: one changed hex in the block fails tests 1 and 3. Related page tests pass (`display-names`, `modules-wire`, `glossary`, `status-words`, `plain-errors`, `package-page`, `concept-label`, `modules-insights`); `lint.js` clean. `ccis-page`, `context-page` and `pins-page` need PostgreSQL (`TEST_DATABASE_URL`); they fail the same way on the untouched repo here, so please run the EMR suite with PostgreSQL on your side. Not proven: a real browser look (screenshots are U3.10). Studio, CCIS and Marketplace code unchanged.
+- [ ] **U3.2 (M)** **Common page shell**: header with app name, "synthetic" banner, a simple "where am I" step bar, help button (links to Phase 4 content). *Needs:* U3.1. *Split 2026-12-01 (one app per session); tick U3.2 when all three are done. The shell is a small shared piece (master in Studio, byte copies, as U2.3).*
+  - [ ] **U3.2a (S)** Studio: master `design/shell.css` plus a pure `src/shell-model.js` (step list, current step, help link target) and its test; wired into the Studio page header only. Banner text unchanged.
+  - [ ] **U3.2b (S)** CCIS: byte copy of the two shell files, hash file, staleness test, wired into the CCIS page. *Needs:* U3.2a applied.
+  - [ ] **U3.2c (S)** EMR: byte copy, generator block (as U3.1c), wired into the EMR header without moving existing ids or tabs. *Needs:* U3.2a applied.
+- [ ] **U3.3 (M)** **First-run card on every empty screen.** Replace "No shared library is loaded and nothing has been run" with one sentence and one primary button, plus **"Load the built-in sample"** so nobody has to know what a shared library folder is. *Needs:* U3.2 **and U4.2 (sample data; do U4.2 first)*. *Split 2026-12-01 per app; tick U3.3 when all three are done.*
+  - [ ] **U3.3a (S)** Studio: first-run card on the catalogue screen, "Load the built-in sample" button using the U4.2a sample through the existing loader. Hostile-string test.
+  - [ ] **U3.3b (S)** CCIS: first-run card on the load screen and in each empty section (one shared card function), sample through the existing loader. *Needs:* U4.2b.
+  - [ ] **U3.3c (S)** EMR: first-run card when there are no cases ("Open a case" primary; demo fields secondary, overlaps U3.6b: do U3.6b first or say so). *Needs:* U4.2c.
 - [ ] **U3.4 (L, split by screen)** **Studio restyle**, one row per screen, each with a jsdom test and a real-Chrome screenshot:
   - [ ] U3.4a Catalogue: table/cards with type, version, status badges instead of raw dropdowns
   - [ ] U3.4b Element editor: grouped fields, inline help from glossary
   - [ ] U3.4c Pathway composer: ordered sections list, drag-free (buttons), plain "who owns this question" table (concept ownership)
   - [ ] U3.4d Rule builder and tester: readable sentences ("If creatinine is missing...") above the form
   - [ ] U3.4e Publish: a 3-step view (Check, Build, Download) with the next steps shown right there
-- [ ] **U3.5 (M)** **CCIS app as a 4-step guided flow** (Load -> Check fit -> Run -> Read results). Keep the CLI and file semantics unchanged. Results view uses the shared status vocabulary (U1.6), status shown by **icon + word + colour** (never colour alone).
-- [ ] **U3.6 (M)** **EMR clean-up for clinicians:**
-  - hide developer items behind an "Advanced" switch (reuse the existing mode logic in `59-mode.js`): "Codes & FHIR", "VERIFY: PLANNED", raw pins/versions detail;
-  - fix first-screen confusion: "Demo patient fields (not linked to a registered patient)" vs real case; make "Open a case" the primary action;
-  - rename roles visibly (see Appendix A) but not permission ids;
-  - banner shortened to one line, details behind "Read more".
-- [ ] **U3.7 (M)** **Run summary a clinician can print**: one page, plain words, "what is recorded / what is missing / what was not enabled", provenance footer. No values beyond what the record shows (existing rule).
-- [ ] **U3.8 (M)** **Accessibility pass**: keyboard-only for every flow, visible focus, labels on all inputs, 200% zoom, contrast, no information by colour alone. Add automated checks (D-U5) and a manual checklist (WCAG 2.2 AA).
-- [ ] **U3.9 (M)** **Tablet/phone layout** (ward rounds are on tablets): EMR case screen and CCIS results usable at 768 px and 390 px wide.
+- [ ] **U3.5 (M)** **CCIS app as a 4-step guided flow** (Load -> Check fit -> Run -> Read results). CLI and file semantics unchanged. Status by **icon + word + colour**, never colour alone. *Split 2026-12-01; tick U3.5 when all three are done.*
+  - [ ] **U3.5a (S)** Status badge function: icon + word + colour from `ccis-status-words.json` (U1.6), pure, with hostile test and a test that every one of the seven statuses has an icon and a word. No screen change yet.
+  - [ ] **U3.5b (M)** The four-step bar and the sections shown per step (uses the U3.2b shell); existing section ids kept so older tests stand. *Needs:* U3.2b, U3.5a.
+  - [ ] **U3.5c (S)** Results view uses the badge (U3.5a) in the clinician view and the run view; rebuild `index.html`; update the tests that quote the old status text.
+- [ ] **U3.6 (M)** **EMR clean-up for clinicians.** *Split 2026-12-01 into three; tick U3.6 when all are done.*
+  - [ ] **U3.6a (S)** Hide developer items behind an "Advanced" switch (reuse `59-mode.js`): "Codes & FHIR" tab, "VERIFY: PLANNED", raw pins/versions detail, the FHIR Bundle screen (`89-bundles.js`). Language audit EMR first-screen hits go to 0.
+  - [ ] **U3.6b (S)** First-screen confusion: "Open a case" becomes the primary action; "Demo patient fields (not linked to a registered patient)" is moved under a clearly named secondary heading.
+  - [ ] **U3.6c (S)** Visible role names (Appendix A) without changing permission ids; banner shortened to one line with "Read more" (words "Synthetic data only. Not for clinical use" stay in the line).
+- [ ] **U3.7 (M)** **Run summary a clinician can print**: one page, plain words, "what is recorded / what is missing / what was not enabled", provenance footer. No values beyond what the record shows. *Split 2026-12-01; tick U3.7 when both are done.*
+  - [ ] **U3.7a (S)** Pure model in CCIS (`ccis-run-summary.js`): run record in, three lists and a footer out, using the shared status words and concept labels; hostile test; a test that it never adds a number the record does not hold.
+  - [ ] **U3.7b (S)** The print view and `@media print` rules in CCIS, a "Print summary" button; rebuild `index.html`. (EMR copy only if you ask: U3.7c.)
+- [ ] **U3.8 (M)** **Accessibility pass** (keyboard only, visible focus, labels on all inputs, 200% zoom, contrast, no information by colour alone). Needs **D-U5** answered first (axe-core). *Split 2026-12-01 per app; tick U3.8 when all three are done.*
+  - [ ] **U3.8a (S)** Studio: automated checks (jsdom now; axe-core in real Chrome only if D-U5 is yes) plus a written manual checklist `docs/A11Y-CHECKLIST.md` (WCAG 2.2 AA, shared by all three apps).
+  - [ ] **U3.8b (S)** CCIS: run the checks, fix what they find.
+  - [ ] **U3.8c (S)** EMR: run the checks, fix what they find.
+- [ ] **U3.9 (M)** **Tablet/phone layout** (ward rounds are on tablets). Usable at 768 px and 390 px wide. *Split 2026-12-01; tick U3.9 when both are done.*
+  - [ ] **U3.9a (S)** EMR case screen: side panel stacks, tabs scroll, tables scroll inside their box. Layout rules only; no text change.
+  - [ ] **U3.9b (S)** CCIS results and compatibility views at the same two widths.
 - [ ] **U3.10 (S)** **Screenshot baseline**: real-Chrome screenshots of every key screen committed or stored as test artefacts; a changed screen must be reviewed. (Existing puppeteer setup.)
 
 ### Phase 4: Tutorials and help (in the app, role-based, safe sample data)
 
-- [ ] **U4.1 (M)** **"Start here" page in each app** with three cards: *I record and read cases* / *I build pathways and rules* / *I review and publish*. Each links to its 5-minute tour and its how-to list.
-- [ ] **U4.2 (M)** **Built-in synthetic sample data**, clearly labelled, one per app: sample market (the ecosystem draft set), sample envelope (snake case and a DM/CKD case), sample workspace file. All through the existing loaders; no new data paths.
-  - *Done when:* every tour below runs from a clean page with zero setup.
-- [ ] **U4.3 (M)** **Guided tour engine**: tiny, bundled, CSP-safe, keyboard accessible, stateless (D-U3). Tours are **data** (step text + target selector + "next when" condition). Uses the safe-DOM helpers.
-- [ ] **U4.4 (M)** **Tour: Clinician, "Record a case and read the result" (about 5 min).** Mirrors your DEMO-SCRIPT clinician cut: open case, apply pathway, enter values, see "needs data" vs "unknown", run result, acknowledge.
-- [ ] **U4.5 (M)** **Tour: Informatician, "Build a pathway" (about 10 min).** Create an element, choose a concept, check it, compose a pathway, try a rule on sample context, download the publish bundle.
-- [ ] **U4.6 (M)** **Tour: Informatician, "Review a package" (about 7 min)** in the EMR: import, read blockers in plain words, accept sets, approve (explain the two-reviewer rule).
+- [ ] **U4.1 (M)** **"Start here" page in each app** with three cards: *I record and read cases* / *I build pathways and rules* / *I review and publish*. Each links to its tour and its how-to list. *Split 2026-12-01 per app (the links to tours are filled in by U4.4 to U4.6); tick U4.1 when all three are done.*
+  - [ ] **U4.1a (S)** Studio: card function (pure, data-driven) and the Start here view; hostile test.
+  - [ ] **U4.1b (S)** CCIS: same, shared card data copied. *Needs:* U4.1a.
+  - [ ] **U4.1c (S)** EMR: same. *Needs:* U4.1a.
+- [ ] **U4.2 (M)** **Built-in synthetic sample data**, clearly labelled, one per app, all through the existing loaders. *Do before U3.3. Split 2026-12-01; tick U4.2 when all three are done. Done when every tour runs from a clean page with zero setup.*
+  - [ ] **U4.2a (M)** Studio: sample work file and sample shared library as bundled data (built once from the ecosystem fixtures by a script, with a staleness test; not typed by hand). Labelled "Sample data, synthetic".
+  - [ ] **U4.2b (M)** CCIS: sample shared library, snake and DM/CKD case snapshots (from the U1.3 real exports), through the existing loaders. *Needs:* U4.2a (reuse the same built library).
+  - [ ] **U4.2c (S)** EMR: the sample case and package come from the existing seed scripts; add a one-click "Load the sample" in the UI that calls the same routes the stack script uses (admin only).
+- [ ] **U4.3 (M)** **Guided tour engine**: tiny, bundled, CSP-safe, keyboard accessible, stateless (D-U3). Tours are **data** (step text + target selector + "next when" condition). Safe-DOM helpers only. *Split 2026-12-01; master in Studio, byte copies after (as U2.3); tick U4.3 when all three are done.*
+  - [ ] **U4.3a (M)** Pure tour model and data format (`tour-model.js`): validates a tour, steps through it, evaluates "next when" on a given document. Tests with hostile step text.
+  - [ ] **U4.3b (M)** The view: a small panel plus highlight, keyboard (Esc, Enter, arrows), focus returns on close, reduced motion. Wired into Studio only; one tiny demo tour of 3 steps.
+  - [ ] **U4.3c (S)** Byte copies and hashes in CCIS and EMR, staleness tests, generator for the EMR page module. *Needs:* U4.3b.
+- [ ] **U4.4 (M)** **Tour: Clinician, "Record a case and read the result" (about 5 min).** Mirrors the DEMO-SCRIPT clinician cut. *Needs:* U4.2c, U4.3. *Split 2026-12-01; tick U4.4 when both are done.*
+  - [ ] **U4.4a (M)** Tour data, part 1 (EMR): open the sample case, apply the pathway, enter values. Wording `draft-unreviewed`, no clinical advice.
+  - [ ] **U4.4b (M)** Part 2: see "needs data" vs "cannot be given", import the analysis result, acknowledge. Wire the tour into "Start here".
+- [ ] **U4.5 (M)** **Tour: Informatician, "Build a pathway" (about 10 min)** in Studio. *Needs:* U4.2a, U4.3. *Split 2026-12-01; tick U4.5 when both are done.*
+  - [ ] **U4.5a (M)** Tour data, part 1: create a question set, choose a clinical item, check it.
+  - [ ] **U4.5b (M)** Part 2: compose a pathway, try a record check on sample context, download the share package. Wire into "Start here".
+- [ ] **U4.6 (M)** **Tour: Informatician, "Review a package" (about 7 min)** in the EMR. *Needs:* U4.2c, U4.3. *Split 2026-12-01; tick U4.6 when both are done.*
+  - [ ] **U4.6a (M)** Tour data, part 1: import, read the problems to fix first in plain words.
+  - [ ] **U4.6b (M)** Part 2: accept sets, approve (explain the two-reviewer rule). Wire into "Start here".
 - [ ] **U4.7 (S)** **Tour: "How to read a result"** built from the existing CCIS guidance (missing is not absent; unknown is not normal; never a verdict).
-- [ ] **U4.8 (M)** **Inline "what's this?"** next to each glossary term in every UI (small `?` button -> short popover from `glossary.json`).
-- [ ] **U4.9 (M)** **Task-based guides** in `docs/guides/`, each one screen long, "I want to...": record a case; apply a pathway; see why a result says "needs data"; build a pathway; test a rule; publish to the Marketplace; review a package; reset the demo; fix "nothing happens when I click Run".
+- [ ] **U4.8 (M)** **Inline "what's this?"** next to each glossary term in every UI (small `?` button opening a short popover from the glossary). *Split 2026-12-01 per app; tick U4.8 when all three are done.*
+  - [ ] **U4.8a (S)** Studio: one popover function (pure content, view, keyboard, hostile test) and the buttons on the first screen's headings.
+  - [ ] **U4.8b (S)** CCIS: byte copy of the popover files, wired to its headings. *Needs:* U4.8a.
+  - [ ] **U4.8c (S)** EMR: same, as a generated page module. *Needs:* U4.8a.
+- [ ] **U4.9 (M)** **Task-based guides** in `docs/guides/`, each one screen long, "I want to...". *Split 2026-12-01 into three batches of three (docs only; no clone of the other repos needed); tick U4.9 when all are done.*
+  - [ ] **U4.9a (S)** Record a case; apply a pathway; see why a result says "needs data".
+  - [ ] **U4.9b (S)** Build a pathway; test a record check; publish to the shared library.
+  - [ ] **U4.9c (S)** Review a package; reset the demo; fix "nothing happens when I click Run".
 - [ ] **U4.10 (S)** **One-page "How the pieces fit"** for clinicians, no architecture words. Proposed frame: **Write** (Studio) -> **Share** (Marketplace) -> **Use** (EMR) -> **Understand** (CCIS results). One diagram, one paragraph each.
 - [ ] **U4.11 (M)** **Clinical informatics primer** with the DM/CKD example in clinical terms: what is an element, a pathway, a concept, a rule (missing/conflicting only), an analytics package, what "owner of a concept" means and why two pathways share one question.
 - [ ] **U4.12 (S)** **Troubleshooting** page: turn the "where it can go wrong" table in `E2E-RUNBOOK.md` and the DEMO-RUNBOOK limits into plain "if you see X" entries (uses U2.5 messages).
@@ -407,3 +466,4 @@ Display only. Ids, file names and checksums do not change.
 | 2026-12-01 | U2.5f, U2.5 | Verified the Marketplace plain-words check codes (already applied in Marketplace `00ac17d`) and logged them; U2.5f and U2.5 ticked. No code written this round. | Studio: `INTEGRATION_UX_PLAN.md`, `CHANGES.txt`. Marketplace: nothing changed. | Marketplace tests 56/56 at the CI-pinned CCIS `590dd54` with `STUDIO_DIR` set; copies byte-equal to the Studio master; real broken-market run shows the plain line. Not proven: GitHub Actions, a clinician reading the text. Open: U2.5g (scoped `R-` codes) not built. Wording is `draft-unreviewed` (U2.2, U2.6). |
 | 2026-12-01 | U3.1a | Shared design tokens and stylesheet, joined into the Studio build; contrast test. U3.1 split into a, b, c. | Studio: `design/tokens.css` (new), `src/studio-app.css`, `scripts/build-app.js`, `test/design-tokens.test.js` (new), `docs/DESIGN-TOKENS.md` (new), `index.html` (generated by `npm run build`), `INTEGRATION_UX_PLAN.md`, `CHANGES.txt` | Studio `npm test`: 607 pass, 0 fail, 12 skipped; `build:check` ok. No CCIS, EMR or Marketplace file changed. Not proven: a real browser look. U2.2 and U2.6 still wait for you (wording stays `draft-unreviewed`). |
 | 2026-12-01 | U3.1b | Shared design tokens copied into CCIS and joined into its build; contrast test moved to the tokens. | CCIS: `ccis-design-tokens.css` (new), `ccis-design-tokens-source.json` (new), `ccis-app.css`, `scripts/build-app.js`, `index.html` (generated by `npm run build:app`), `test/ccis-design-tokens.test.js` (new), `test/ccis-app-clinician-a11y.test.js`, `CCIS_TASK_TRACKER.md`, `CHANGES.txt`. Studio: `INTEGRATION_UX_PLAN.md`, `CHANGES.txt` | CCIS `npm test`: 2040 pass, 0 fail, 29 skipped, 2 known `# TODO F-6`; accept 6/6; `build:app --check` ok. No Studio code, EMR or Marketplace file changed. Not proven: a real browser look. Next open code row: U3.1c (EMR). |
+| 2026-12-01 | U3.1c, U3.1 | Shared design tokens in the EMR page (byte copy, generated variable block, legacy names aliased, banner and main button colours, focus ring, reduced motion). U3.1 ticked. Also: the plan's open rows were audited and split into session-sized rows (U3.2, U3.3, U3.5 to U3.9, U4.1 to U4.6, U4.8, U4.9), U4.2 now comes before U3.3, and a session guide was added. | EMR: `shared/design-tokens.css`, `shared/DESIGN-TOKENS-SOURCE.json`, `scripts/sync-design-tokens.js`, `test/design-tokens.test.js` (all new), `emr-enhancer.html`, `README.md`, `EMR_TASK_TRACKER.md`, `CHANGES.txt`. Studio: `INTEGRATION_UX_PLAN.md`, `docs/DESIGN-TOKENS.md`, `CHANGES.txt` | EMR new test 5 pass, 1 skipped (passes with `STUDIO_PATH`); related page tests pass; PostgreSQL-backed page tests not run (same failure on untouched repo). No Studio code, CCIS or Marketplace file changed. Not proven: a real browser look. |
