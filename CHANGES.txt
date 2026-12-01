@@ -1,10 +1,6 @@
-Studio changes for task U1.6 (shared result status words), 2026-12-01
-Paths are relative to the Studio repo root. Apply AFTER the CCIS and EMR zips.
-Then run: npm test
+Studio changes for task U1.7a (plan file only; the work is in the CCIS zip), 2026-12-01
+Paths are relative to the Studio repo root.
 
-changed  scripts/e2e-panel.js
-changed  scripts/e2e.js
-changed  test/e2e.test.js
 changed  INTEGRATION_UX_PLAN.md
 
 Deleted: none.
