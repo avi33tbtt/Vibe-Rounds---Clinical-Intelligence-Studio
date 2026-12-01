@@ -37,7 +37,8 @@ export function bundleScript() {
 
 export function buildApp() {
   const script = bundleScript();
-  const style = readFileSync(here('src/studio-app.css'), 'utf8');
+  // U3.1: the shared design file first, then the Studio-only additions. One inline style, hashed into the CSP as before.
+  const style = readFileSync(here('design/tokens.css'), 'utf8') + readFileSync(here('src/studio-app.css'), 'utf8');
   const csp = `default-src 'none'; script-src 'sha256-${b64(script)}'; style-src 'sha256-${b64(style)}'; ` +
     CSP_DIRECTIVES.slice(1).map((d) => `${d} 'none'`).join('; ') + "; script-src-attr 'none'; style-src-attr 'none'";
   const template = readFileSync(here('src/studio-app.template.html'), 'utf8');
