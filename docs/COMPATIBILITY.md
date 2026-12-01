@@ -53,6 +53,18 @@ node scripts/check-pins.js --markdown      # table in the form used on this page
 
 Exit code `0` = all places name the same commit, `1` = they disagree, `2` = a checkout or pin file could not be read. It reads local checkouts only (no network).
 
+## What CI checks (task U1.8)
+
+| Repo | Check | Blocks a push? |
+|---|---|---|
+| Studio | CCIS is checked out at the commit in `vendor/ccis/PIN.json`; `test/vendor-ccis.test.js` case 8 compares every copied file with it, byte for byte | Yes |
+| EMR | CCIS is checked out at the commit in `contracts/SOURCE.json`; `contracts-pin` and `vendor-ccis` case 8 compare every copied schema and module; `pin-agreement` checks the two EMR pins name the same commit | Yes |
+| Marketplace | `test/ci-pin.test.js` keeps `CCIS_SHA` one well-formed commit; a `pins` job runs `scripts/check-pins.js` on all four repos at their default branches and prints the table in the job summary | **No** (report only) |
+
+Why the last row is report only: the four repos name **different** CCIS commits today (table above), so a blocking check would be red from the first run. When you move the pins together on purpose, change `continue-on-error: true` on the Marketplace `pins` job to `false` (or delete the line) and the cross-repo comparison starts blocking.
+
+What this catches: a copied file edited by hand (hash and byte checks), a new CCIS schema copied in **without** moving the pin (the pin still names the old commit, so the bytes differ), and the two EMR pins drifting apart. What it does not catch: CCIS changing while every copy and pin stays as is (that is the lag the table above shows, and is by design until you decide to move).
+
 ## Moving a pin (on purpose, all together)
 
 1. Studio: `node scripts/vendor-ccis.js --from <CCIS checkout>`, then `npm test`.

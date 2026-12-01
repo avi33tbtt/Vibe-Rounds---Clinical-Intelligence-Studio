@@ -17,3 +17,20 @@ jobs:
           node-version: 22
       - run: npm ci
       - run: npm test
+      # U1.8 drift guard. The CCIS commit is read from vendor/ccis/PIN.json (never typed here). With CCIS_CHECKOUT set,
+      # test/vendor-ccis.test.js case 8 compares every copied file with CCIS at that commit, byte for byte.
+      # Why a separate step: other tests (e2e, run-bundle) also read CCIS_CHECKOUT and expect a current CCIS, and
+      # `node --test` would run CCIS's own tests if its folder sat inside this one, so the copy is moved out first.
+      - name: Read the pinned CCIS commit
+        id: ccis_pin
+        run: echo "sha=$(node -p "require('./vendor/ccis/PIN.json').commit")" >> "$GITHUB_OUTPUT"
+      - name: Check out CCIS at the pinned commit
+        uses: actions/checkout@v4
+        with:
+          repository: avi33tbtt/Vibe-Rounds---CCIS
+          ref: ${{ steps.ccis_pin.outputs.sha }}
+          path: _ccis
+      - name: Vendored CCIS files equal CCIS at the pinned commit
+        run: |
+          mv _ccis "$RUNNER_TEMP/ccis-pinned"
+          CCIS_CHECKOUT="$RUNNER_TEMP/ccis-pinned" node --test test/vendor-ccis.test.js

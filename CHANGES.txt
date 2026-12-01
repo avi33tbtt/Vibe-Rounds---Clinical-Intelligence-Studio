@@ -1,5 +1,8 @@
-Studio changes for task U1.7c (plan bookkeeping only), 2026-12-01
-Paths are relative to the Studio repo root. No code changed. Apply with or without the EMR zip.
+Studio changes for task U1.8 (drift guard in CI), 2026-12-01
+Paths are relative to the Studio repo root. No generated file changed.
 
-changed  INTEGRATION_UX_PLAN.md   (U1.7c and U1.7 ticked; Done note and Progress log row added)
-changed  CHANGES.txt              (this file)
+changed  .github/workflows/ci.yml      (checks CCIS out at the commit in vendor/ccis/PIN.json; runs vendor-ccis.test.js against it)
+new      test/ci-pin-guard.test.js      (keeps that CI step in place)
+changed  docs/COMPATIBILITY.md          (new section: What CI checks)
+changed  INTEGRATION_UX_PLAN.md         (U1.8 ticked; Done note and Progress log row)
+changed  CHANGES.txt                    (this file)
