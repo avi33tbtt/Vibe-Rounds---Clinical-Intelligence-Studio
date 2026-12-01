@@ -1,10 +1,5 @@
-Studio changes for task U2.3a (glossary master file and lookup), 2026-12-01
-Paths are relative to the Studio repo root. No generated app page changed.
+Studio changes for task U2.3b (glossary copy in CCIS), 2026-12-01
+Paths are relative to the Studio repo root. Only the plan file changes in Studio; the work is in the CCIS zip.
 
-new      glossary.json                (17 terms, draft-unreviewed)
-new      src/glossary.js              (pure: parseGlossary, lookup, describe)
-new      test/glossary.test.js        (8 cases)
-changed  INTEGRATION_UX_PLAN.md       (U2.3 split; U2.3a ticked; Progress log row)
+changed  INTEGRATION_UX_PLAN.md       (U2.3b ticked; Progress log row)
 changed  CHANGES.txt                  (this file)
-
-After unzipping: npm test   (expect 575 pass, 0 fail)
