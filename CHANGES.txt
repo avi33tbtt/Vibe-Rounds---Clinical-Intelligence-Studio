@@ -1,5 +1,5 @@
-Studio changes for task U2.3b (glossary copy in CCIS), 2026-12-01
-Paths are relative to the Studio repo root. Only the plan file changes in Studio; the work is in the CCIS zip.
+Studio changes for task U2.3c (glossary in the EMR page), 2026-12-01
+Paths are relative to the Studio repo root. Only the plan file changes in Studio; the work is in the EMR zip.
 
-changed  INTEGRATION_UX_PLAN.md       (U2.3b ticked; Progress log row)
+changed  INTEGRATION_UX_PLAN.md       (U2.3c and U2.3 ticked; Progress log row)
 changed  CHANGES.txt                  (this file)
