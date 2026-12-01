@@ -1,63 +1,8 @@
-Studio changes for task U2.4b (plain display names in Studio messages and table headings), 2026-12-01
-Paths are relative to the Studio repo root. index.html and docs/LANGUAGE-AUDIT.md are GENERATED (npm run build; node scripts/language-audit.js).
-After unzipping: npm run build:check ; npm test   (expect 585 pass, 0 fail, 12 skipped)
-Also run on your machine (needs Chrome): node --test test/studio-browser.test.js
+Studio changes for task U2.4c (the CCIS page uses plain display names; Studio files only record it), 2026-12-01
+Paths are relative to the Studio repo root. docs/LANGUAGE-AUDIT.md is GENERATED (node scripts/language-audit.js). No Studio code changed.
+After unzipping: npm test   (nothing to rebuild; expect the same counts as before: 585 pass, 0 fail, 12 skipped)
 No files deleted.
 
 changed  CHANGES.txt
-new      test/display-names-messages.test.js
 changed  INTEGRATION_UX_PLAN.md
-changed  docs/E2E-RUNBOOK.md
 changed  docs/LANGUAGE-AUDIT.md
-changed  docs/PUBLISH-TO-MARKETPLACE.md
-changed  index.html
-changed  src/catalogue-view.js
-changed  src/check-panel.js
-changed  src/concept-picker.js
-changed  src/concept-report.js
-changed  src/element-form-view.js
-changed  src/element-form.js
-changed  src/field-concepts.js
-changed  src/package-bundle.js
-changed  src/page-mounts.js
-changed  src/pathway-contexts-view.js
-changed  src/pathway-form-view.js
-changed  src/pathway-form.js
-changed  src/pathway-sections-view.js
-changed  src/publish-bundle.js
-changed  src/publish-mount.js
-changed  src/publish-view.js
-changed  src/rule-composer.js
-changed  src/rule-form-view.js
-changed  src/rule-form.js
-changed  src/rule-tester-view.js
-changed  src/rule-tester.js
-changed  src/studio-app.js
-changed  src/validate-panel-view.js
-changed  src/validate-panel.js
-changed  src/workspace-file.js
-changed  src/workspace.js
-changed  test/catalogue-view.test.js
-changed  test/concept-label.test.js
-changed  test/concept-report.test.js
-changed  test/element-form-view.test.js
-changed  test/field-concepts.test.js
-changed  test/file-fed-hostile.test.js
-changed  test/page-mounts.test.js
-changed  test/pathway-composer.test.js
-changed  test/pathway-form-view.test.js
-changed  test/publish-mount.test.js
-changed  test/rule-tester-view.test.js
-changed  test/studio-browser.test.js
-changed  test/validate-panel-view.test.js
-changed  test/validate-panel.test.js
-changed  test/wire-analytics.test.js
-changed  test/wire-catalogue.test.js
-changed  test/wire-check.test.js
-changed  test/wire-composer.test.js
-changed  test/wire-composition.test.js
-changed  test/wire-concepts.test.js
-changed  test/wire-editor.test.js
-changed  test/wire-publish.test.js
-changed  test/wire-rules.test.js
-changed  test/workspace-file.test.js

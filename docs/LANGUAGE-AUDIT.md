@@ -17,17 +17,17 @@ Scanned: Studio index.html: 62 pieces of text on the first screen, 62 in the who
 
 | Term | On first screens | Elsewhere in the page (hidden until used) | In code | Apps | Proposed plain word (draft) |
 |---|---|---|---|---|---|
-| market / marketplace | 10 | 2 | 20 | CCIS, EMR | shared library |
-| element | 5 | 6 | 4 | CCIS, EMR | question set |
 | FHIR / LLM | 3 | 38 | 1 | EMR | (developer term: hide behind Advanced) |
-| context envelope | 3 | 2 | 7 | CCIS, EMR | case snapshot |
-| artefact | 2 | 0 | 8 | CCIS | item |
+| element | 3 | 6 | 0 | CCIS, EMR | question set |
 | VERIFY: PLANNED | 1 | 0 | 0 | EMR | (developer label: hide behind Advanced) |
 | analytics package | 1 | 0 | 0 | CCIS | analysis |
 | bundle | 0 | 5 | 8 | EMR | share package |
-| run record | 0 | 2 | 4 | CCIS, EMR | analysis result |
-| checksum | 0 | 0 | 4 | CCIS, Studio | fingerprint |
+| run record | 0 | 2 | 2 | EMR | analysis result |
+| context envelope | 0 | 2 | 0 | EMR | case snapshot |
+| market / marketplace | 0 | 2 | 0 | EMR | shared library |
+| artefact | 0 | 0 | 3 | CCIS | item |
 | blocker | 0 | 0 | 2 | EMR | problem to fix first |
+| checksum | 0 | 0 | 1 | Studio | fingerprint |
 | concept | 0 | 0 | 1 | EMR | clinical item (label first) |
 
 Not found anywhere scanned: `concept ownership`, `rule pack`, `publish bundle`, `pin / pinned`, `informatician`, `workspace`, `parameter not enabled`, `error code`.
@@ -36,25 +36,8 @@ Not found anywhere scanned: `concept ownership`, `rule pack`, `publish bundle`, 
 
 | App | Term | Where | Text |
 |---|---|---|---|
-| CCIS | market / marketplace | p#status | Ready. No market is loaded and nothing has been run. |
-| CCIS | market / marketplace | h2 | Market |
-| CCIS | market / marketplace | label | Market folder (a copy of the market/ folder on this device): |
-| CCIS | market / marketplace | input[aria-label] | Choose market folder |
-| CCIS | market / marketplace | h2 | Marketplace |
-| CCIS | market / marketplace | p | No marketplace address is set in this build. |
-| CCIS | context envelope | label | Envelope file (an export from the EMR Enhancer, on this device): |
-| CCIS | context envelope | input[aria-label] | Choose envelope file |
-| CCIS | market / marketplace | p | Load a market to choose a context and a pathway. Nothing has been run. |
-| CCIS | market / marketplace | p | Load a market first. |
-| CCIS | market / marketplace | p | Load a market first. |
-| CCIS | market / marketplace | p | Load a market, choose a pathway and import an envelope first. |
-| CCIS | context envelope | p | Load a market, choose a pathway and import an envelope first. |
-| CCIS | artefact | label | Artefact type: |
-| CCIS | artefact | select[aria-label] | Artefact type |
 | CCIS | element | option | contextual-element |
 | CCIS | analytics package | option | analytics-package |
-| CCIS | element | h2 | Form (contextual element) |
-| CCIS | element | p | Refused. No element was produced. |
 | EMR | FHIR / LLM | div | Not for clinical use. LLM fields and codes are drafts until verified. Internal model is t… |
 | EMR | FHIR / LLM | span | context-aware · pathways · codes · FHIR |
 | EMR | FHIR / LLM | button | Codes & FHIR |
@@ -78,26 +61,9 @@ Not found anywhere scanned: `concept ownership`, `rule pack`, `publish bundle`, 
 | App | File | Hits | Examples (term: text) |
 |---|---|---|---|
 | EMR | modules/89-bundles.js | 9 | bundle: The staged bundles could not be loaded: / bundle: The bundle could not be loaded: / bundle: A FHIR Bundle is a JSON object. |
-| CCIS | ccis-app-remote-view.js | 8 | market / marketplace: Ready. No market is loaded and nothin… / market / marketplace: No marketplace address is set in this… / market / marketplace: Load from marketplace |
-| CCIS | ccis-app-import-view.js | 6 | context envelope: No envelope is loaded. / artefact: Load a market first. An envelope is checked again… / context envelope: Choose envelope file |
-| CCIS | ccis-app-market-view.js | 6 | market / marketplace: Ready. No market is loaded and nothin… / market / marketplace: Choose market folder / market / marketplace: Market folder (a copy of the market/ … |
-| CCIS | ccis-app-run.js | 4 | market / marketplace: Load a market first. / market / marketplace: The chosen pathway is not in the mark… / context envelope: Import an envelope first. |
 | CCIS | ccis-app-ai.js | 3 | artefact: You draft a clinical-intelligence artefact for hu… / artefact: Reply with one JSON object with exactly the membe… / artefact: Every member of the artefact must trace to a supp… |
-| CCIS | ccis-app-catalogue.js | 2 | market / marketplace: Load a market first. / market / marketplace: The chosen pathway is not in the mark… |
-| CCIS | ccis-app-diff.js | 2 | artefact: The previous or the new version is not an artefac… / artefact: not an artefact |
-| CCIS | ccis-app-preview.js | 2 | element: The preview needs a contextual element document. / element: not an element |
-| CCIS | ccis-app-run-view.js | 2 | market / marketplace: Load a market, choose a pathway and i… |
 | EMR | modules/82-insights.js | 2 | run record: That file is not a CCIS run record (a JSON obje… / run record: This run record was already imported. |
 | EMR | modules/91-packages.js | 2 | bundle: A package bundle is a JSON object. / blocker: This proposal has blockers and cannot be accepted. |
-| CCIS | ccis-app-draft-view.js | 1 | artefact: Artefact type |
-| CCIS | ccis-app-draft.js | 1 | artefact: The request is incomplete or out of bounds. Check… |
-| CCIS | ccis-app-export-view.js | 1 | run record: Download run record |
-| CCIS | ccis-app-export.js | 1 | checksum: Verified: id and results checksum match. |
-| CCIS | ccis-app-form-results-view.js | 1 | element: Refused. No element was produced. |
-| CCIS | ccis-app-form-view.js | 1 | element: Form (contextual element) |
-| CCIS | ccis-app-import-report.js | 1 | context envelope: The envelope was refused. |
-| CCIS | ccis-app-selector-view.js | 1 | market / marketplace: Load a market to choose a context and… |
-| CCIS | ccis-app.js | 1 | market / marketplace: Ready. No market is loaded and nothin… |
 | EMR | modules/79-longitudinal.js | 1 | concept: ) · concept |
 | Studio | src/sha256.js | 1 | checksum: Only sha256 is supported. |
 
