@@ -65,6 +65,12 @@ Why the last row is report only: the four repos name **different** CCIS commits 
 
 What this catches: a copied file edited by hand (hash and byte checks), a new CCIS schema copied in **without** moving the pin (the pin still names the old commit, so the bytes differ), and the two EMR pins drifting apart. What it does not catch: CCIS changing while every copy and pin stays as is (that is the lag the table above shows, and is by design until you decide to move).
 
+## The nightly all-four run (task U1.9)
+
+`.github/workflows/all-four.yml` runs every night and on demand (Actions tab, **All four apps**, Run workflow). It checks out Studio (the commit it runs on) and CCIS, EMR and Marketplace at the commits in `scripts/all-four-pins.json`, runs `node scripts/stack.js setup --no-start`, starts the EMR, and runs `node scripts/e2e.js`. It never runs on a push or pull request, so it cannot block anyone. The log lists the four commits tested; the E2E output and the EMR log are kept as the artifact `all-four-output`. Tick **use_latest** when you run it by hand to test the newest commit of each other repo instead.
+
+These commits are about what is **run together**; the pins in the table above are about what each app was **built against**. Move `scripts/all-four-pins.json` on purpose, when you want the nightly run to test newer code.
+
 ## Moving a pin (on purpose, all together)
 
 1. Studio: `node scripts/vendor-ccis.js --from <CCIS checkout>`, then `npm test`.

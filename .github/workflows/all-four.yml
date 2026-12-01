@@ -1,0 +1,79 @@
+name: All four apps
+
+# U1.9. Clones Studio (this commit), CCIS, EMR and Marketplace at the commits in scripts/all-four-pins.json, sets up the
+# stack and runs the whole path (node scripts/e2e.js). REPORT ONLY: it runs nightly and on demand, never on a push or a
+# pull request, so it cannot block anyone. A red run means the four, put together, do not complete the path.
+on:
+  schedule:
+    - cron: '17 2 * * *'
+  workflow_dispatch:
+    inputs:
+      use_latest:
+        description: 'Test the newest commit of each other repo instead of the commits in scripts/all-four-pins.json'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: work/studio
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Read the commits to test
+        id: pins
+        working-directory: work/studio
+        env:
+          USE_LATEST: ${{ inputs.use_latest }}
+        run: |
+          for k in ccis emr marketplace; do
+            if [ "$USE_LATEST" = "true" ]; then v=""; else v=$(node -p "require('./scripts/all-four-pins.json').$k"); fi
+            echo "$k=$v" >> "$GITHUB_OUTPUT"
+          done
+      - uses: actions/checkout@v4
+        with:
+          repository: avi33tbtt/Vibe-Rounds---CCIS
+          ref: ${{ steps.pins.outputs.ccis }}
+          path: work/Vibe-Rounds---CCIS
+      - uses: actions/checkout@v4
+        with:
+          repository: avi33tbtt/Vibe-Rounds---EMR-Enhancer-App
+          ref: ${{ steps.pins.outputs.emr }}
+          path: work/Vibe-Rounds---EMR-Enhancer-App
+      - uses: actions/checkout@v4
+        with:
+          repository: avi33tbtt/Vibe-Rounds---Marketplace
+          ref: ${{ steps.pins.outputs.marketplace }}
+          path: work/Vibe-Rounds---Marketplace
+          fetch-depth: 0
+      - name: Commits under test
+        run: |
+          for d in work/*/; do echo "$(git -C "$d" rev-parse HEAD)  $(basename "$d")"; done | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Set up the stack (installs, database in Docker, migrate, demo users, sample package)
+        working-directory: work/studio
+        run: node scripts/stack.js setup --no-start
+      - name: Start the EMR and wait for it
+        working-directory: work/Vibe-Rounds---EMR-Enhancer-App
+        run: |
+          nohup node --env-file=.env server.js > ../emr.log 2>&1 &
+          for i in $(seq 1 60); do curl -fsS http://127.0.0.1:3000/ > /dev/null 2>&1 && exit 0; sleep 1; done
+          echo "The EMR did not answer within 60 seconds"; cat ../emr.log; exit 1
+      - name: The whole path
+        working-directory: work/studio
+        run: node scripts/e2e.js --out ../e2e-out
+      - name: Keep the output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: all-four-output
+          path: |
+            work/e2e-out
+            work/emr.log
+          if-no-files-found: ignore

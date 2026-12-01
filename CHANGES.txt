@@ -1,8 +1,9 @@
-Studio changes for task U1.8 (drift guard in CI), 2026-12-01
+Studio changes for task U1.9 (nightly all-four job), 2026-12-01
 Paths are relative to the Studio repo root. No generated file changed.
 
-changed  .github/workflows/ci.yml      (checks CCIS out at the commit in vendor/ccis/PIN.json; runs vendor-ccis.test.js against it)
-new      test/ci-pin-guard.test.js      (keeps that CI step in place)
-changed  docs/COMPATIBILITY.md          (new section: What CI checks)
-changed  INTEGRATION_UX_PLAN.md         (U1.8 ticked; Done note and Progress log row)
-changed  CHANGES.txt                    (this file)
+new      .github/workflows/all-four.yml     (nightly and manual; report only)
+new      scripts/all-four-pins.json         (the CCIS, EMR and Marketplace commits it tests)
+new      test/ci-all-four.test.js
+changed  docs/COMPATIBILITY.md              (new section: The nightly all-four run)
+changed  INTEGRATION_UX_PLAN.md             (U1.9 ticked; Done note and Progress log row)
+changed  CHANGES.txt                        (this file)
