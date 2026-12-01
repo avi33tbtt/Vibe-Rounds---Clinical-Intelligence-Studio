@@ -1,3 +1,3 @@
-U2.5e (Studio part: plan file only)
+U2.5f, U2.5 (Studio part: plan file only; no Marketplace change this round)
 CHANGED  INTEGRATION_UX_PLAN.md
 CHANGED  CHANGES.txt
