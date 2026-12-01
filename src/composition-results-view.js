@@ -3,13 +3,14 @@
 //
 // The view holds no state and calls no model function: it renders the `composeAll` result it is given and reports each choice
 // through `onEdit`. Text reaches the page only through textContent or a control's .value. One change-free click listener; no inline handlers.
+import { conceptText } from './concept-label.js';
 import { makeDom } from '../vendor/ccis/ccis-app-dom.js';
 
 export const HINT_NOTE = 'A hint only: not shared until the authors agree.';
 const arr = (x) => (Array.isArray(x) ? x : []);
 const ref = (r) => (r ? `${r.element}.${r.key ?? r.field}` : 'none');
 
-export function mountCompositionResults({ document, root, onEdit = () => {} }) {
+export function mountCompositionResults({ document, root, onEdit = () => {}, getConceptLabel = () => undefined }) {
   const { el } = makeDom(document);
   const area = el('div');
   root.append(area);
@@ -30,7 +31,7 @@ export function mountCompositionResults({ document, root, onEdit = () => {} }) {
     for (const r of rows) {
       const tr = el('tr', undefined, r.status === 'possible-duplicate' ? 'hint' : undefined);
       const users = arr(r.users).map(ref).join(', ');
-      tr.append(el('td', r.concept), el('td', r.status), el('td', ref(r.owner)), el('td', users), el('td', r.unit ?? ''));
+      tr.append(el('td', conceptText(getConceptLabel(), r.concept)), el('td', r.status), el('td', ref(r.owner)), el('td', users), el('td', r.unit ?? ''));
       const act = el('td');
       if (r.status === 'second-owner') {
         const select = mark(el('select'), 'pick', r.concept);
@@ -57,7 +58,7 @@ export function mountCompositionResults({ document, root, onEdit = () => {} }) {
     if (group.ok === false && group.sentence) kids.push(el('p', group.sentence, 'error'));
     kids.push(table);
     const seen = new Set(rows.map((r) => r.concept));
-    for (const concept of Object.keys(choices).filter((k) => !seen.has(k))) { const p = el('p', `Choice for ${concept} is not used. `); p.append(button('Clear choice', 'clear-choice', concept)); kids.push(p); }
+    for (const concept of Object.keys(choices).filter((k) => !seen.has(k))) { const p = el('p', `Choice for ${conceptText(getConceptLabel(), concept)} is not used. `); p.append(button('Clear choice', 'clear-choice', concept)); kids.push(p); }
     kids.push(list(blockers, 'error'), list(revisions), list(notes, 'muted'));
     area.replaceChildren(...kids);
   }

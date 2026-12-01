@@ -1,6 +1,8 @@
 // COMPOSITION MOUNT (row F19a): the inputs and results views joined to the F17 composition model, with New, Compose and Save.
 // Prototype. Synthetic data only. Not for clinical use. Text only through textContent and .value; nothing is stored, published
 // or sent. Not on the page yet (F19b).
+import { displaysFromElements } from './concept-label.js';
+import { elementsFrom } from './concept-report.js';
 import { makeDom } from '../vendor/ccis/ccis-app-dom.js';
 import { mountCompositionInputs } from './composition-view.js';
 import { mountCompositionResults } from './composition-results-view.js';
@@ -25,7 +27,7 @@ export function mountComposition({ document, root, getCatalogue, getWorkspace, o
   let result = null;
   const sources = () => ({ catalogue: getCatalogue(), workspace: getWorkspace() });
   const inputs = mountCompositionInputs({ document, root: inputsRoot, onEdit: (e) => onEdit(e) });
-  const results = mountCompositionResults({ document, root: resultsRoot, onEdit: (e) => onEdit(e) });
+  const results = mountCompositionResults({ document, root: resultsRoot, onEdit: (e) => onEdit(e), getConceptLabel: () => displaysFromElements(elementsFrom(sources())) });
   const redraw = () => inputs.setComposition(c, { available: pathwaysFrom(sources()) });
 
   function compose() {

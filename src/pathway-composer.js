@@ -1,6 +1,7 @@
 // PATHWAY COMPOSER MOUNT (row F16b): the three composer views joined to the F16a state, with New, Open, Build, Check and Save.
 // Prototype. Synthetic data only. Not for clinical use. Text only through textContent and .value; nothing is stored, published
 // or sent. Not on the page yet (F16c).
+import { displaysFromElements } from './concept-label.js';
 import { makeDom } from '../vendor/ccis/ccis-app-dom.js';
 import { mountPathwayBasics } from './pathway-form-view.js';
 import { mountPathwaySections } from './pathway-sections-view.js';
@@ -43,7 +44,7 @@ export function mountPathwayComposer({ document, root, getCatalogue, getWorkspac
   let report = null; // the static analytics report of the last Build, cleared by any edit
   const elements = () => elementsFrom({ catalogue: getCatalogue(), workspace: getWorkspace() });
   const packages = () => packagesFrom({ catalogue: getCatalogue(), workspace: getWorkspace() });
-  const check = mountCheckPanel({ document, root: checkRoot, getBuilt: () => built, getKnown: elements, say });
+  const check = mountCheckPanel({ document, root: checkRoot, getBuilt: () => built, getKnown: elements, say, getConceptLabel: () => displaysFromElements(elements()) });
   const views = [
     mountPathwayBasics({ document, root: basicsRoot, onEdit: (e) => onEdit(e) }),
     mountPathwaySections({ document, root: sectionsRoot, onEdit: (e) => onEdit(e) }),

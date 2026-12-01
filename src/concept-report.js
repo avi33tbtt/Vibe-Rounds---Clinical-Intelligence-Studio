@@ -1,6 +1,7 @@
 // CONCEPT REPORT (row F11a): who owns each concept, who uses it, and a warning before a second owner. Not wired (F13).
 // Prototype. Synthetic data only. Not for clinical use. Ownership comes from the vendored CCIS `conceptOwners` (B2a, ED-12),
 // never from a label or a key. Element text is untrusted: textContent only. Pure apart from the view.
+import { conceptText } from './concept-label.js';
 import { makeDom } from '../vendor/ccis/ccis-app-dom.js';
 import { conceptOwners } from '../vendor/ccis/ccis-concept-owners.js';
 import { listByType, artefactOf } from './catalogue.js';
@@ -34,7 +35,7 @@ export function ownershipReport(artefacts) {
 }
 
 // `candidate` is a built element. Its own older versions are ignored; two owner fields in one element are not a second owner.
-export function secondOwnerWarnings(artefacts, candidate) {
+export function secondOwnerWarnings(artefacts, candidate, labelOf) {
   if (!isElement(candidate)) return [];
   const id = candidate.manifest.id;
   const rows = conceptOwners([...(Array.isArray(artefacts) ? artefacts : []).filter((a) => isElement(a) && a.manifest.id !== id), candidate]);
@@ -42,7 +43,7 @@ export function secondOwnerWarnings(artefacts, candidate) {
   for (const r of rows) {
     if (!r.owners.some((o) => o.element === id)) continue;
     const other = r.owners.find((o) => o.element !== id);
-    if (other) out.push(`Concept ${r.concept} is already owned by ${other.element}.${other.key}. Make this field a user of it, or choose another concept.`);
+    if (other) out.push(`Concept ${conceptText(labelOf, r.concept)} is already owned by ${other.element}.${other.key}. Make this field a user of it, or choose another concept.`);
   }
   return out;
 }
@@ -50,7 +51,7 @@ export function secondOwnerWarnings(artefacts, candidate) {
 const names = (list) => list.map((x) => `${x.element}.${x.key}`).join(', ');
 const FLAG_WORDS = { 'second-owner': 'second owner', 'needs-owner': 'needs owner', 'different-keys': 'different keys' };
 
-export function renderOwnershipReport(document, report) {
+export function renderOwnershipReport(document, report, labelOf) {
   const { el } = makeDom(document);
   const root = el('div');
   if (report.rows.length === 0) { root.append(el('p', EMPTY_REPORT)); return root; }
@@ -63,7 +64,7 @@ export function renderOwnershipReport(document, report) {
   table.tHead.append(head);
   for (const r of report.rows) {
     const tr = el('tr');
-    for (const v of [r.concept, names(r.owners), names(r.users), r.keys.join(', '), r.flags.map((f) => FLAG_WORDS[f]).join(', ')]) tr.append(el('td', v));
+    for (const v of [conceptText(labelOf, r.concept), names(r.owners), names(r.users), r.keys.join(', '), r.flags.map((f) => FLAG_WORDS[f]).join(', ')]) tr.append(el('td', v));
     table.tBodies[0].append(tr);
   }
   wrap.append(table);

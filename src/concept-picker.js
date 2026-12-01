@@ -1,5 +1,6 @@
 // CONCEPT PICKER (row F11): the concepts of a `local` terminology package, and a field's `concept` binding. Not wired (F11b).
 // Prototype. Synthetic data only. Not for clinical use. Package text is untrusted: textContent only; nothing stored, no network.
+import { labelFirst } from './concept-label.js';
 import { makeDom } from '../vendor/ccis/ccis-app-dom.js';
 import { canonicalize } from '../vendor/ccis/ccis-compile.js';
 import { validateArtefact } from '../vendor/ccis/ccis-validator.js';
@@ -65,7 +66,7 @@ export function mountConceptPicker({ document, root, onState = () => {}, onPick 
   const fill = (selected = '') => {
     const none = el('option', '(no concept)');
     none.value = '';
-    const rows = (pkg?.concepts ?? []).map((k) => { const o = el('option', `${k.key}: ${k.display}${k.deprecated ? ' (deprecated)' : ''}`); o.value = k.key; o.disabled = k.deprecated; return o; });
+    const rows = (pkg?.concepts ?? []).map((k) => { const o = el('option', `${labelFirst(k.display, k.key)}${k.deprecated ? ' (deprecated)' : ''}`); o.value = k.key; o.disabled = k.deprecated; return o; });
     select.replaceChildren(none, ...rows);
     select.value = selected;
   };

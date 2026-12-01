@@ -21,7 +21,7 @@ export function unresolvedOwners(built, known) {
   return seen.map((id) => `Owner element ${id} is not loaded, so its owner check was skipped.`);
 }
 
-export function mountCheckPanel({ document, root, getBuilt, getKnown, say }) {
+export function mountCheckPanel({ document, root, getBuilt, getKnown, say, getConceptLabel = () => undefined }) {
   const { el, text } = makeDom(document);
   const button = el('button', 'Check');
   button.type = 'button';
@@ -41,8 +41,8 @@ export function mountCheckPanel({ document, root, getBuilt, getKnown, say }) {
     const known = (getKnown() ?? []).filter((a) => idOf(a) !== idOf(built));
     const result = validatePanel(built, { known });
     view.show(result);
-    const sentences = [...secondOwnerWarnings(known, built), ...unresolvedOwners(built, known)];
-    ownership.replaceChildren(renderWarnings(document, sentences), renderOwnershipReport(document, ownershipReport([...known, built])));
+    const sentences = [...secondOwnerWarnings(known, built, getConceptLabel()), ...unresolvedOwners(built, known)];
+    ownership.replaceChildren(renderWarnings(document, sentences), renderOwnershipReport(document, ownershipReport([...known, built]), getConceptLabel()));
     say(result.ok ? `Checked: ${result.outcome}, ${result.summary.errors} errors, ${result.summary.warnings} warnings. Software checks only.` : result.sentence);
   });
   return { clear };

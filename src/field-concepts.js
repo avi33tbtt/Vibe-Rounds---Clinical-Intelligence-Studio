@@ -1,5 +1,6 @@
 // FIELD CONCEPTS (row F11b): picks a `local` concept for one field of the element being edited. DOM wiring over the F11 picker.
 // Prototype. Synthetic data only. Not for clinical use. Text only through textContent; nothing stored, no network.
+import { conceptText, packageLabels } from './concept-label.js';
 import { makeDom } from '../vendor/ccis/ccis-app-dom.js';
 import { mountConceptPicker, setConcept, conceptOf } from './concept-picker.js';
 
@@ -31,10 +32,10 @@ export function mountFieldConcepts({ document, root, getForm, onChange, say }) {
       const r = setConcept(form, index(), key, picker.package());
       if (!r.ok) { say(r.sentence); refresh(); return; }
       onChange(r.form);
-      say(key === '' ? `Cleared the concept of field ${index() + 1}.` : `Set concept ${key} on field ${index() + 1}.`);
+      say(key === '' ? `Cleared the concept of field ${index() + 1}.` : `Set concept ${conceptText(packageLabels(picker.package()), key)} on field ${index() + 1}.`);
     },
   });
   fieldSel.addEventListener('change', refresh);
   refresh();
-  return { refresh };
+  return { refresh, package: () => picker.package() };
 }

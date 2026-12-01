@@ -103,7 +103,7 @@ test('4 a second owner shows the warning and a flagged report row, and still com
   await pickConcept(p, 'glucose');
   p.btn('Check and build').click();
   p.btn('Check').click();
-  assert.match(p.panel(), /Concept glucose is already owned by core\.labs\.glu\./);
+  assert.match(p.panel(), /Concept Glucose \(glucose\) is already owned by core\.labs\.glu\./);
   assert.match(p.panel(), /second owner/);
   assert.match(p.panel(), /Compiled\./);
   const report = p.q('#editor details').find((d) => d.querySelector('summary')?.textContent === 'Concept ownership').textContent;

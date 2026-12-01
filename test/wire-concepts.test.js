@@ -80,7 +80,7 @@ test('3 New, load a package, pick: built field carries the binding in the saved 
   p.fill();
   await p.loadPackage();
   p.choose(p.aria('Concept'), 'glucose');
-  assert.equal(p.status(), 'Set concept glucose on field 1.');
+  assert.equal(p.status(), 'Set concept Glucose (glucose) on field 1.');
   p.btn('Check and build').click();
   p.btn('Save to workspace').click();
   assert.match(p.status(), /^Saved demo\.element@0\.1\.0 /);
@@ -109,7 +109,7 @@ test('5 Add field gives two entries; a pick on field 2 leaves field 1 without a 
   assert.equal(fieldSel.querySelectorAll('option').length, 2);
   p.choose(fieldSel, '1');
   p.choose(p.aria('Concept'), 'glucose');
-  assert.equal(p.status(), 'Set concept glucose on field 2.');
+  assert.equal(p.status(), 'Set concept Glucose (glucose) on field 2.');
   p.choose(fieldSel, '0');
   assert.equal(p.aria('Concept').value, '');
   p.choose(fieldSel, '1');

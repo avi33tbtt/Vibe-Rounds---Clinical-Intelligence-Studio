@@ -1,5 +1,6 @@
 // Studio page entry (rows F7, F10, F10a, F11b, F16c, F19b): the catalogue, the element editor, the pathway composer and the composition. Prototype. Synthetic data only. Not for clinical use.
 // Nothing is stored in the browser. Memory only: the loaded catalogue, the form being edited, the last good build and the workspace.
+import { firstLabel, packageLabels, displaysFromElements } from './concept-label.js';
 import { makeDom } from '../vendor/ccis/ccis-app-dom.js';
 import { mountCatalogueView, READY } from './catalogue-view.js';
 import { listByType } from './catalogue.js';
@@ -82,7 +83,8 @@ if (editorRoot) {
     },
   });
   const concepts = mountFieldConcepts({ document, root: conceptRoot, getForm: () => form, onChange: (f) => { form = f; built = null; check.clear(); }, say });
-  const check = mountCheckPanel({ document, root: checkRoot, getBuilt: () => built, getKnown: () => elementsFrom({ catalogue: current, workspace }), say });
+  const check = mountCheckPanel({ document, root: checkRoot, getBuilt: () => built, getKnown: () => elementsFrom({ catalogue: current, workspace }), say,
+    getConceptLabel: () => firstLabel(packageLabels(concepts.package()), displaysFromElements(elementsFrom({ catalogue: current, workspace }))) });
   const show = (f) => { form = f; built = null; check.clear(); view.setForm(f); concepts.refresh(); };
 
   refill = () => {
