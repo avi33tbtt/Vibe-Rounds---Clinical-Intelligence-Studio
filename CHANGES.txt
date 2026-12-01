@@ -1,8 +1,2 @@
-Studio changes for task U2.4c (the CCIS page uses plain display names; Studio files only record it), 2026-12-01
-Paths are relative to the Studio repo root. docs/LANGUAGE-AUDIT.md is GENERATED (node scripts/language-audit.js). No Studio code changed.
-After unzipping: npm test   (nothing to rebuild; expect the same counts as before: 585 pass, 0 fail, 12 skipped)
-No files deleted.
-
-changed  CHANGES.txt
-changed  INTEGRATION_UX_PLAN.md
-changed  docs/LANGUAGE-AUDIT.md
+U2.4d1 (and U2.4d split into d1 to d3)
+CHANGED  INTEGRATION_UX_PLAN.md
