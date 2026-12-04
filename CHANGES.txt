@@ -1,3 +1,2 @@
-U3.6b, U3.6c (split only)
-new: plan-chunks/chunk-U3.6bc-emr-clinician-cleanup.md
+U3.6b1
 changed: INTEGRATION_UX_PLAN.md
