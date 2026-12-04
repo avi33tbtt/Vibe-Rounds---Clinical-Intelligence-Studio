@@ -11,9 +11,9 @@ const STATUS = {
   rejected: { word: 'Rejected', icon: '\u2715', cls: 'badge badge-bad' },
   withdrawn: { word: 'Withdrawn', icon: '\u2715', cls: 'badge badge-bad' },
 };
-// Item type id to the glossary term whose plain name is shown. `pathway` keeps its name (Appendix A); `element-group` has no glossary entry, so its own words are used.
-const TYPE_TERM = { 'contextual-element': 'element', 'analytics-package': 'analytics package', 'rule-pack': 'rule pack' };
-const TYPE_WORDS = { pathway: 'pathway', 'element-group': 'question set group' };
+// Item type id to its plain name: the glossary is asked for the id itself (hyphens count as spaces), then for the id without its first word,
+// so no jargon word is typed here. `element-group` has no glossary entry, so its own words are used.
+const TYPE_WORDS = { 'element-group': 'question set group' };
 
 // Text from a file is untrusted: control characters become spaces and long text is cut. Views must use textContent only.
 // eslint-disable-next-line no-control-regex
@@ -29,7 +29,6 @@ export function statusBadge(status, deprecated = false) {
 // `glossary` is a parsed glossary (src/glossary.js); without one the plain names of the three glossary-backed types fall back to the id.
 export function typeLabel(type, glossary = null) {
   const id = clean(type);
-  const term = Object.hasOwn(TYPE_TERM, id) ? TYPE_TERM[id] : null;
-  const plain = term ? (glossary ? lookup(glossary, term)?.plain : null) : Object.hasOwn(TYPE_WORDS, id) ? TYPE_WORDS[id] : null;
+  const plain = (glossary && (lookup(glossary, id) ?? lookup(glossary, id.split('-').slice(1).join('-')))?.plain) || (Object.hasOwn(TYPE_WORDS, id) ? TYPE_WORDS[id] : null);
   return { label: plain || id, id };
 }

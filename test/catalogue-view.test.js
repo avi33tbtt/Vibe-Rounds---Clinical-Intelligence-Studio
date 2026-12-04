@@ -53,7 +53,7 @@ test('2 picking a market renders one table per type and reports loaded with the 
   const { document, states, pick } = setup();
   await pick(picked(market(SET)));
   assert.equal(document.querySelectorAll('table').length, 1);
-  assert.equal(document.querySelectorAll('h3')[0].textContent, 'contextual-element');
+  assert.equal(document.querySelectorAll('h3')[0].textContent, 'question set (contextual-element)');
   assert.equal(document.querySelectorAll('tbody tr').length, 3);
   assert.ok(document.body.textContent.includes(NOTICE));
   const s = states.at(-1);
@@ -110,14 +110,24 @@ test('6 Clear empties the view and reports not loaded', async () => {
   assert.deepEqual([states.at(-1).loaded, states.at(-1).entries, states.at(-1).message], [false, 0, READY]);
 });
 
-test('7 a deprecated row says deprecated in text', async () => {
+test('7 a deprecated row shows a Deprecated badge with icon and word', async () => {
   const { document, pick } = setup();
   await pick(picked(market(SET)));
   const cells = [...document.querySelectorAll('td')].map((c) => c.textContent);
-  assert.ok(cells.some((c) => /deprecated/.test(c)));
+  assert.ok(cells.some((c) => /Deprecated/.test(c)));
 });
 
 test('8 the source has no inline handler, innerHTML, storage, clock, network or randomness', () => {
   const src = readFileSync(new URL('../src/catalogue-view.js', import.meta.url), 'utf8').split('\n').filter((l) => !/^\s*\/\//.test(l)).join('\n');
   for (const re of [/\sonclick|\sonerror|\.on[a-z]+\s*=/, /innerHTML|outerHTML|insertAdjacentHTML|document\.write/, /localStorage|sessionStorage|indexedDB|document\.cookie/, /Date\.now|new Date|performance\.now/, /fetch\(|XMLHttpRequest|WebSocket/, /Math\.random|crypto\.getRandomValues/]) assert.doesNotMatch(src, re);
+});
+
+test('9 the status cell is a badge with icon, word and style class; the stored status is its tooltip (row U3.4a2)', async () => {
+  const { document, pick } = setup();
+  await pick(picked(market(SET)));
+  const badges = [...document.querySelectorAll('td span.badge')];
+  assert.equal(badges.length, 3);
+  assert.ok(badges.every((b) => /^\S+ \S+/.test(b.textContent) && b.title.length > 0));
+  assert.ok(badges.some((b) => b.className === 'badge badge-warn' && /Deprecated/.test(b.textContent)));
+  assert.ok(badges.some((b) => b.className === 'badge badge-info' && b.title === 'draft'));
 });

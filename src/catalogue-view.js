@@ -6,6 +6,8 @@
 import { makeDom } from '../vendor/ccis/ccis-app-dom.js';
 import { loadCatalogue, listByType } from './catalogue.js';
 import { plainErrorNode } from './plain-error-node.js';
+import { statusBadge, typeLabel } from './catalogue-badges.js';
+import { GLOSSARY } from './glossary-data.js';
 
 export const READY = 'Ready. No shared library is loaded and nothing has been run.';
 export const EMPTY = 'This shared library holds no items.';
@@ -29,13 +31,25 @@ export function renderCatalogue(document, catalogue) {
     for (const row of g.rows) {
       const tr = el('tr');
       for (const [key] of COLUMNS) {
-        const value = key === 'status' && row.deprecated ? `${row.status} (deprecated)` : row[key];
-        tr.append(el('td', String(value ?? '')));
+        if (key === 'status') {
+          // Icon + word + colour (never colour alone). The stored status is the badge's tooltip; an unknown status is shown as stored.
+          const b = statusBadge(row.status, row.deprecated === true);
+          const badge = el('span', `${b.icon} ${b.word}`, b.cls);
+          badge.title = String(row.status ?? '');
+          const td = el('td');
+          td.append(badge);
+          tr.append(td);
+          continue;
+        }
+        tr.append(el('td', String(row[key] ?? '')));
       }
       table.tBodies[0].append(tr);
     }
     wrap.append(table);
-    root.append(el('h3', g.type), wrap);
+    const t = typeLabel(g.type, GLOSSARY);
+    const h = el('h3', t.label);
+    if (t.label !== t.id) h.append(el('span', ` (${t.id})`, 'muted'));
+    root.append(h, wrap);
   }
   return root;
 }
