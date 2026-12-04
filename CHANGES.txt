@@ -1,3 +1,2 @@
-Docs only (U4.2c split, 2026-12-05)
-new:     plan-chunks/chunk-U4.2c-emr-sample-load.md
+U4.2c1 (docs)
 changed: INTEGRATION_UX_PLAN.md
