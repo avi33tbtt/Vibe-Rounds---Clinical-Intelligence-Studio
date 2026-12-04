@@ -1,3 +1,4 @@
-U3.4 (split only)
-new: plan-chunks/chunk-U3.4-studio-restyle.md
+U3.4a1
+new: src/catalogue-badges.js
+new: test/catalogue-badges.test.js
 changed: INTEGRATION_UX_PLAN.md
