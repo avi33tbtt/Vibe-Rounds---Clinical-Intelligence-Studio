@@ -12,6 +12,8 @@ import { plainErrorNode } from './plain-error-node.js';
 export const READ_ONLY = 'Only a draft can be edited.';
 export const KEPT_NOTE = 'Also holds members this form does not edit.';
 const LONG = ['purpose', 'setting', 'population', 'rationale', 'basis'];
+export const ABOUT = Object.freeze(['id', 'name', 'version', 'publisherName']);
+export const GROUP_TITLES = Object.freeze({ about: 'What it is called', purpose: 'What it is for', exclusions: 'When it does not apply', questions: 'Questions' });
 const SETS = { epistemic: EPISTEMIC_STATES, sourceClasses: SOURCE_CLASSES };
 const lines = (v) => String(v).split('\n').filter((l) => l.trim() !== '');
 
@@ -64,8 +66,23 @@ export function mountElementEditor({ document, root, onEdit = () => {} }) {
     controls = [];
     const kids = [];
     if (!form.editable) kids.push(el('p', READ_ONLY));
-    for (const n of TEXT_NAMES) kids.push(labelled(n, (LONG.includes(n) ? area_ : input)(form.text[n], 'text', n, undefined, `text.${n}`)), el('br'));
-    kids.push(labelled('exclusions (one per line)', area_(form.exclusions.join('\n'), 'exclusions', undefined, undefined, 'exclusions')));
+    // Row U3.4b2: the boxes sit in named groups (a heading plus role="group"). Names, data- attributes and tab order are unchanged.
+    const group = (id, title, ...nodes) => {
+      const g = el('div', undefined, 'card');
+      g.setAttribute('role', 'group');
+      g.setAttribute('aria-labelledby', `ef-${id}`);
+      const h = el('h3', title);
+      h.id = `ef-${id}`;
+      g.append(h, ...nodes);
+      return g;
+    };
+    const textBox = (n) => [labelled(n, (LONG.includes(n) ? area_ : input)(form.text[n], 'text', n, undefined, `text.${n}`)), el('br')];
+    kids.push(
+      group('about', GROUP_TITLES.about, ...TEXT_NAMES.filter((n) => ABOUT.includes(n)).flatMap(textBox)),
+      group('purpose', GROUP_TITLES.purpose, ...TEXT_NAMES.filter((n) => !ABOUT.includes(n)).flatMap(textBox)),
+      group('exclusions', GROUP_TITLES.exclusions, labelled('exclusions (one per line)', area_(form.exclusions.join('\n'), 'exclusions', undefined, undefined, 'exclusions'))),
+      el('h3', GROUP_TITLES.questions),
+    );
     form.fields.forEach((f, i) => {
       const w = (n) => `fields.${i}.${n}`;
       const d = el('details');
