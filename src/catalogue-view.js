@@ -9,6 +9,7 @@ import { plainErrorNode } from './plain-error-node.js';
 
 export const READY = 'Ready. No shared library is loaded and nothing has been run.';
 export const EMPTY = 'This shared library holds no items.';
+export const FIRST_RUN = 'New here? Load the built-in sample to look around. It is made-up data for learning, and nothing is published.';
 export const NOTICE = 'A loaded shared library is not a trusted one: a fingerprint shows the same bytes, not who published them or that they are safe. Validation records are software checks, not clinical safety.';
 const COLUMNS = [['id', 'ID'], ['version', 'Version'], ['status', 'Status'], ['checksumShort', 'Fingerprint'], ['validationSummary', 'Validation record'], ['warningCount', 'Warnings']];
 
@@ -49,7 +50,8 @@ export function renderRefusal(document, refusal) {
   return box;
 }
 
-export function mountCatalogueView({ document, root, onState = () => {} }) {
+// `sample` (row U3.3a, optional): { label, items(), onLoaded?() }. items() gives [{ path, text }] for the same loader the folder picker uses.
+export function mountCatalogueView({ document, root, onState = () => {}, sample = null }) {
   const { el, text } = makeDom(document);
   const input = el('input');
   input.type = 'file';
@@ -62,36 +64,52 @@ export function mountCatalogueView({ document, root, onState = () => {} }) {
   result.setAttribute('aria-live', 'polite');
   const label = el('label', 'Shared library folder (a copy of the shared library folder on this device): ');
   label.append(input);
-  root.append(el('h2', 'Catalogue'), label, text(' '), clear, result);
+  // First-run card: one sentence and one button, shown until a shared library is loaded. Text is fixed here; the label comes from the sample file but goes in as text.
+  const firstRun = el('div', undefined, 'note first-run');
+  if (sample) {
+    const go = el('button', 'Load the built-in sample');
+    go.type = 'button';
+    firstRun.append(el('p', FIRST_RUN), el('p', String(sample.label ?? ''), 'muted'), go);
+    go.addEventListener('click', () => { void applyOutcome(Promise.resolve().then(() => loadCatalogue(sample.items())), true); });
+  } else firstRun.hidden = true;
+  root.append(el('h2', 'Catalogue'), firstRun, label, text(' '), clear, result);
 
   let ticket = 0;
   const report = (s) => onState({ loaded: false, entries: 0, refused: false, message: READY, ...s });
 
-  input.addEventListener('change', async () => {
+  const showCard = (on) => { if (sample) firstRun.hidden = !on; };
+  async function applyOutcome(pending, fromSample = false) {
     const mine = ++ticket;
     let outcome;
-    try {
-      const items = [];
-      for (const f of Array.from(input.files ?? [])) items.push({ path: f.webkitRelativePath || f.name, text: await f.text() });
-      outcome = loadCatalogue(items);
-    } catch {
+    try { outcome = await pending; } catch {
       outcome = { ok: false, refusal: { id: 'M-001', sentence: 'The picked files could not be read.', detail: [] } };
     }
     if (mine !== ticket) return; // a newer pick or Clear came first
     if (outcome.ok) {
       const n = outcome.catalogue.rows.length;
       result.replaceChildren(renderCatalogue(document, outcome.catalogue));
+      showCard(false);
+      if (fromSample && typeof sample.onLoaded === 'function') { try { sample.onLoaded(); } catch { /* the library is loaded either way */ } }
       report({ loaded: true, entries: n, message: `Shared library loaded: ${n} entries. Nothing has been run.`, catalogue: outcome.catalogue });
     } else {
       result.replaceChildren(renderRefusal(document, outcome.refusal));
+      showCard(true);
       report({ refused: true, message: 'Shared library refused. Nothing was loaded.' });
     }
+  }
+  input.addEventListener('change', () => {
+    void applyOutcome((async () => {
+      const items = [];
+      for (const f of Array.from(input.files ?? [])) items.push({ path: f.webkitRelativePath || f.name, text: await f.text() });
+      return loadCatalogue(items);
+    })());
   });
   clear.addEventListener('click', () => {
     ticket += 1;
     input.value = '';
     result.replaceChildren();
+    showCard(true);
     report({});
   });
-  return { reset: () => { ticket += 1; input.value = ''; result.replaceChildren(); } };
+  return { reset: () => { ticket += 1; input.value = ''; result.replaceChildren(); showCard(true); } };
 }

@@ -3,6 +3,7 @@
 import { firstLabel, packageLabels, displaysFromElements } from './concept-label.js';
 import { makeDom } from '../vendor/ccis/ccis-app-dom.js';
 import { mountCatalogueView, READY } from './catalogue-view.js';
+import { SAMPLE_LABEL, libraryItems, workspaceText } from './sample.js';
 import { listByType } from './catalogue.js';
 import { mountElementEditor } from './element-form-view.js';
 import { newForm, elementFromForm } from './element-form.js';
@@ -32,6 +33,8 @@ if (!root) {
   mountCatalogueView({
     document,
     root,
+    // Row U3.3a: the built-in sample. The library goes through the same loader as a picked folder; the sample work file goes through the same reader as Open.
+    sample: { label: SAMPLE_LABEL, items: libraryItems, onLoaded: () => { const r = workspaceFromFileText(workspaceText()); if (r.ok) workspace = r.workspace; } },
     onState: (state) => {
       current = state.catalogue ?? null;
       refill();
