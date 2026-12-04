@@ -27,7 +27,7 @@ const spec = () => ({
 
 test('1 a new form gives one control per name, a label for each and one field section', () => {
   const { q } = setup();
-  assert.equal(q('details').length, 1);
+  assert.equal(q('details[data-where]').length, 1); // the closed help sections (class help) are not field sections
   assert.equal(q('[data-edit="text"]').length, 10);
   assert.equal(q('select').length, 2);
   assert.equal(q('input[type="checkbox"]').length, 6 + 8);

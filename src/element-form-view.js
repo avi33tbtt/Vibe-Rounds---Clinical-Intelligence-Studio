@@ -7,11 +7,13 @@
 import { makeDom } from '../vendor/ccis/ccis-app-dom.js';
 import { FIELD_TYPES, EPISTEMIC_STATES, SOURCE_CLASSES, TIME_SEMANTICS } from '../vendor/ccis/ccis-sdk-element.js';
 import { TEXT_NAMES, FIELD_NAMES } from './element-form.js';
+import { helpFor } from './field-help.js';
 import { plainErrorNode } from './plain-error-node.js';
 
 export const READ_ONLY = 'Only a draft can be edited.';
 export const KEPT_NOTE = 'Also holds members this form does not edit.';
 const LONG = ['purpose', 'setting', 'population', 'rationale', 'basis'];
+export const HELP_TITLE = 'What is this?';
 export const ABOUT = Object.freeze(['id', 'name', 'version', 'publisherName']);
 export const GROUP_TITLES = Object.freeze({ about: 'What it is called', purpose: 'What it is for', exclusions: 'When it does not apply', questions: 'Questions' });
 const SETS = { epistemic: EPISTEMIC_STATES, sourceClasses: SOURCE_CLASSES };
@@ -67,21 +69,30 @@ export function mountElementEditor({ document, root, onEdit = () => {} }) {
     const kids = [];
     if (!form.editable) kids.push(el('p', READ_ONLY));
     // Row U3.4b2: the boxes sit in named groups (a heading plus role="group"). Names, data- attributes and tab order are unchanged.
+    // Row U3.4b3: a closed "What is this?" section (plain details, no script) listing the help sentence of each box. Not a form control.
+    const help = (pairs) => {
+      const d = el('details', undefined, 'help');
+      const list = el('ul');
+      for (const [where, name] of pairs) { const h = helpFor(where, name); if (h) { const li = el('li'); li.append(el('strong', `${h.name}: `), text(h.sentence)); list.append(li); } }
+      d.append(el('summary', HELP_TITLE), list);
+      return d;
+    };
     const group = (id, title, ...nodes) => {
       const g = el('div', undefined, 'card');
       g.setAttribute('role', 'group');
       g.setAttribute('aria-labelledby', `ef-${id}`);
       const h = el('h3', title);
       h.id = `ef-${id}`;
-      g.append(h, ...nodes);
+      g.append(h, ...nodes.filter((n) => n.nodeType === 1 && n.classList.contains('help')), ...nodes.filter((n) => !(n.nodeType === 1 && n.classList.contains('help'))));
       return g;
     };
     const textBox = (n) => [labelled(n, (LONG.includes(n) ? area_ : input)(form.text[n], 'text', n, undefined, `text.${n}`)), el('br')];
     kids.push(
-      group('about', GROUP_TITLES.about, ...TEXT_NAMES.filter((n) => ABOUT.includes(n)).flatMap(textBox)),
-      group('purpose', GROUP_TITLES.purpose, ...TEXT_NAMES.filter((n) => !ABOUT.includes(n)).flatMap(textBox)),
-      group('exclusions', GROUP_TITLES.exclusions, labelled('exclusions (one per line)', area_(form.exclusions.join('\n'), 'exclusions', undefined, undefined, 'exclusions'))),
+      group('about', GROUP_TITLES.about, help(TEXT_NAMES.filter((n) => ABOUT.includes(n)).map((n) => ['text', n])), ...TEXT_NAMES.filter((n) => ABOUT.includes(n)).flatMap(textBox)),
+      group('purpose', GROUP_TITLES.purpose, help(TEXT_NAMES.filter((n) => !ABOUT.includes(n)).map((n) => ['text', n])), ...TEXT_NAMES.filter((n) => !ABOUT.includes(n)).flatMap(textBox)),
+      group('exclusions', GROUP_TITLES.exclusions, help([['exclusions']]), labelled('exclusions (one per line)', area_(form.exclusions.join('\n'), 'exclusions', undefined, undefined, 'exclusions'))),
       el('h3', GROUP_TITLES.questions),
+      help(FIELD_NAMES.map((n) => ['field', n])),
     );
     form.fields.forEach((f, i) => {
       const w = (n) => `fields.${i}.${n}`;
