@@ -1,3 +1,3 @@
-U4.2b (Studio side): plan update only. Copy over the Studio repo keeping paths.
-CHANGED  INTEGRATION_UX_PLAN.md  (U4.2b ticked; Done note; progress log row)
-CHANGED  CHANGES.txt
+Docs only (U4.2c split, 2026-12-05)
+new:     plan-chunks/chunk-U4.2c-emr-sample-load.md
+changed: INTEGRATION_UX_PLAN.md
