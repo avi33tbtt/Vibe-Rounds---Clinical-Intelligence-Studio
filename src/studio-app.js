@@ -18,10 +18,15 @@ import { mountShell } from './studio-shell.js';
 import { mountTour } from './tour-panel.js';
 import { DEMO_TOUR } from './demo-tour.js';
 import * as tourModel from './tour-model.js';
+import { mountStartHere } from './start-here-view.js';
+import { START_HERE, QUICK_LOOK_TOUR } from './start-here-data.js';
 
 const shellSteps = document.getElementById('shell-steps');
 const shellHelp = document.getElementById('shell-help');
 const tour = mountTour({ document, el: makeDom(document).el, model: tourModel });
+const startRoot = document.getElementById('start-here');
+const TOURS = { demo: DEMO_TOUR }; // the tours that exist; the cards' own tours are added by U4.4 to U4.6
+if (startRoot) mountStartHere({ document, root: startRoot, config: START_HERE, ready: Object.keys(TOURS), onTour: (id) => { if (TOURS[id]) tour.start(TOURS[id]); }, quick: { id: QUICK_LOOK_TOUR, label: 'Take a quick look at this page' } });
 if (shellSteps && shellHelp) mountShell({ document, stepsRoot: shellSteps, helpRoot: shellHelp, onTour: () => tour.start(DEMO_TOUR) });
 
 let current = null;
