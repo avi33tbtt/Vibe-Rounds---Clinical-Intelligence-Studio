@@ -8,6 +8,7 @@ import { makeDom } from '../vendor/ccis/ccis-app-dom.js';
 import { FORM_RULE_KINDS, RULE_EDIT_NAMES, MAX_RULES, ruleShape, ruleInputs } from './rule-form-rules.js';
 import { READ_ONLY } from './rule-form-view.js';
 import { plainErrorNode } from './plain-error-node.js';
+import { ruleSentence } from './rule-sentence.js';
 
 export const RULE_NOTE = 'A rule describes what to check. It never changes data.';
 export const KEPT_RULE = 'Kept as it is. It can only be removed.';
@@ -43,11 +44,11 @@ export function mountRuleList({ document, root, onEdit = () => {} }) {
     li.setAttribute('data-where', `rules.${i}`);
     const kind = ruleShape(rule);
     if (kind === null) {
-      li.append(el('span', `${rule.id} `), el('span', KEPT_RULE, 'muted'), button('Remove', { edit: 'remove-rule', index: i }));
+      li.append(el('p', ruleSentence(rule), 'rule-sentence'), el('span', `${rule.id} `), el('span', KEPT_RULE, 'muted'), button('Remove', { edit: 'remove-rule', index: i }));
       return li;
     }
     const slots = ruleInputs(rule).map((id, s) => labelled(`input ${s + 1}`, select([...new Set([...inputIds, id])], id, { edit: 'rule-input', index: i, slot: s })));
-    li.append(el('span', `${kind} `), labelled('id', field('input', rule.id, { edit: 'rule', name: 'id', index: i })),
+    li.append(el('p', ruleSentence(rule), 'rule-sentence'), el('span', `${kind} `), labelled('id', field('input', rule.id, { edit: 'rule', name: 'id', index: i })),
       labelled('severity', select(SEVERITIES, rule.severity, { edit: 'rule', name: 'severity', index: i })), ...slots,
       labelled('template', field('textarea', rule.message?.template ?? '', { edit: 'rule', name: 'template', index: i })),
       button('Remove', { edit: 'remove-rule', index: i }));

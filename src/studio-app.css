@@ -2,3 +2,4 @@
 .table-wrap{margin:var(--vr-space-2) 0}
 ul.ordered{list-style:decimal;padding-left:1.6em}
 .actions{display:flex;flex-wrap:wrap;gap:var(--vr-space-2);align-items:center;margin:var(--vr-space-2) 0}
+.rule-sentence{font-weight:600;margin:var(--vr-space-1) 0}

@@ -117,3 +117,19 @@ test('8 showErrors marks rules.0 and form; a second call clears; clear empties; 
   t.view.clear();
   assert.equal(t.one('[data-where="form"]').children.length, 0);
 });
+
+test('d2 each rule shows its plain sentence first; a kept rule shows the general sentence; the edit controls are unchanged', () => {
+  const { document } = setup();
+  const s = [...document.querySelectorAll('li > p.rule-sentence')].map((p) => p.textContent);
+  assert.deepEqual(s, ['If creat is missing from the record, show an information note.', 'If creat and seq disagree in the record, show an attention note.']);
+  assert.ok([...document.querySelectorAll('li')].every((li) => li.firstChild.classList.contains('rule-sentence')));
+  assert.ok(document.querySelector('[data-edit="rule"][data-name="template"]'));
+});
+
+test('d2 the sentence follows an edit and hostile text in an input id stays text', () => {
+  const f = form();
+  const hostile = { ...f, inputs: [{ id: '<b>x</b>', concept: 'c', read: 'latest' }], rules: [{ id: 'r', kind: 'missing', severity: 'info', when: { op: 'not', args: [{ op: 'is-present', args: [ref('<b>x</b>')] }] }, message: { template: 't' } }] };
+  const { document } = setup(hostile);
+  assert.equal(document.querySelectorAll('li b').length, 0);
+  assert.ok(document.querySelector('p.rule-sentence').textContent.includes('<b>x</b>'));
+});
