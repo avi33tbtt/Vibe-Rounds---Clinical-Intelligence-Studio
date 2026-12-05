@@ -1,7 +1,6 @@
-U3.9a (plan) and cleanup of files committed here by mistake
+U3.9b (Studio repo: plan only)
 changed: INTEGRATION_UX_PLAN.md
-changed: test/a11y.test.js (restore the Studio version; it had been overwritten by the EMR one)
-deleted: emr-enhancer.html
-deleted: modules/90-wire.js
-deleted: EMR_TASK_TRACKER.md
+deleted (still to be removed): emr-enhancer.html
+deleted (still to be removed): modules/90-wire.js
+deleted (still to be removed): EMR_TASK_TRACKER.md
 changed: CHANGES.txt
