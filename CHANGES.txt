@@ -1,6 +1,7 @@
-U3.8c (apply after the earlier zips)
-changed: EMR_TASK_TRACKER.md
-changed: emr-enhancer.html
-changed: modules/90-wire.js
-new: test/a11y.test.js
+U3.9a (plan) and cleanup of files committed here by mistake
+changed: INTEGRATION_UX_PLAN.md
+changed: test/a11y.test.js (restore the Studio version; it had been overwritten by the EMR one)
+deleted: emr-enhancer.html
+deleted: modules/90-wire.js
+deleted: EMR_TASK_TRACKER.md
 changed: CHANGES.txt
