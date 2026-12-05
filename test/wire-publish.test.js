@@ -148,7 +148,7 @@ test('7 hostile strings from a loaded catalogue create no node and no storage or
   pathwayFromCatalogue(p, 'demo.a');
   build(p);
   const tags = new Set(p.q('#publish *').map((x) => x.tagName));
-  assert.deepEqual([...tags].sort(), ['BUTTON', 'DIV', 'INPUT', 'P', 'SPAN', 'TABLE', 'TBODY', 'TD', 'TH', 'THEAD', 'TR']);
+  assert.deepEqual([...tags].sort(), ['BUTTON', 'DIV', 'INPUT', 'LI', 'P', 'SPAN', 'TABLE', 'TBODY', 'TD', 'TH', 'THEAD', 'TR', 'UL']);
   assert.ok(pub(p).length > 0);
 });
 
