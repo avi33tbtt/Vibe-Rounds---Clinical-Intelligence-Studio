@@ -9,6 +9,7 @@ import { SECTION_NAMES } from '../vendor/ccis/ccis-validator-entryform.js';
 import { READ_ONLY } from './pathway-form-view.js';
 import { plainErrorNode } from './plain-error-node.js';
 
+export const ORDER_NOTE = 'Sections are built in this order. Use Move section up and Move section down to change it.';
 export const EMPTY_NOTE = 'Empty sections are left out when the pathway is built.';
 
 export function mountPathwaySections({ document, root, onEdit = () => {} }) {
@@ -34,8 +35,15 @@ export function mountPathwaySections({ document, root, onEdit = () => {} }) {
     const kids = [];
     const n = form.sections.length;
     if (!form.editable) kids.push(el('p', READ_ONLY));
+    // Row U3.4c1: a numbered overview of the sections in build order, above the section forms. Read only: it holds no control and no data-edit.
+    kids.push(el('h3', 'Sections'));
+    if (n > 0) {
+      const order = el('ul', undefined, 'order'); // the DOM helper has no ol; the numbers come from the .order style
+      form.sections.forEach((s, i) => order.append(el('li', `${s.id}: ${s.label === '' ? '(no label)' : s.label} (${s.items.length} ${s.items.length === 1 ? 'item' : 'items'})`)));
+      kids.push(el('p', ORDER_NOTE, 'muted'), order);
+    }
     form.sections.forEach((s, i) => {
-      const d = el('details');
+      const d = el('details', undefined, 'card');
       d.setAttribute('data-where', `sections.${i}`);
       d.open = true;
       d.append(el('summary', `Section ${i + 1}: ${s.id}`), el('label', 'label: '));
