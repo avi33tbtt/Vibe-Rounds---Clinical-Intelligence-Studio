@@ -34,8 +34,8 @@ test('1 draws a details per section with the right buttons', () => {
   const [main, second] = q('details');
   assert.equal(q('details').length, 2);
   assert.equal(main.querySelectorAll('li').length, 3);
-  assert.equal(btn('Up', main).length, 2);
-  assert.equal(btn('Down', main).length, 2);
+  assert.equal(btn('Move up', main).length, 2);
+  assert.equal(btn('Move down', main).length, 2);
   assert.equal(btn('Remove', main).length, 1);
   assert.ok(main.querySelectorAll('li')[2].textContent.startsWith('Section item: core.problems'));
   assert.ok(second.textContent.includes(EMPTY_NOTE));
@@ -55,8 +55,8 @@ test('2 rename, move-section and remove-section report the right shape and apply
 test('3 Up, Down and Move to section report move-item with the right to', () => {
   const { q, btn, fire, events } = setup();
   const [main] = q('details');
-  fire(btn('Up', main)[0], 'click');   // item 1 up
-  fire(btn('Down', main)[0], 'click'); // item 0 down
+  fire(btn('Move up', main)[0], 'click');   // item 1 up
+  fire(btn('Move down', main)[0], 'click'); // item 0 down
   const s = q('[data-edit="move-to"]')[0]; s.value = '1'; fire(s, 'change');
   assert.deepEqual(events, [
     { kind: 'move-item', from: { section: 0, item: 1 }, to: { section: 0, item: 0 } },
@@ -115,4 +115,11 @@ test('7 hostile strings appear as text, errors mark sections.1, setForm twice ke
 test('8 the module has no inline handler, no innerHTML and no browser storage', () => {
   const src = readFileSync(new URL('../src/pathway-sections-view.js', import.meta.url), 'utf8').split('\n').filter((l) => !l.trim().startsWith('//')).join('\n');
   for (const bad of ['innerHTML', 'outerHTML', 'insertAdjacentHTML', 'localStorage', 'sessionStorage', 'onclick', 'eval(', 'fetch(']) assert.ok(!src.includes(bad), bad);
+});
+
+test('c1 each section is a card and its items are an ordered list (class only; data-edit values unchanged)', () => {
+  const { document } = setup();
+  assert.equal(document.querySelectorAll('details.card').length, 2);
+  assert.equal(document.querySelectorAll('ul.ordered').length, 2);
+  assert.ok([...document.querySelectorAll('[data-edit]')].every((n) => /^[a-z-]+$/.test(n.getAttribute('data-edit'))));
 });

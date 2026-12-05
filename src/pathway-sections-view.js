@@ -9,7 +9,6 @@ import { SECTION_NAMES } from '../vendor/ccis/ccis-validator-entryform.js';
 import { READ_ONLY } from './pathway-form-view.js';
 import { plainErrorNode } from './plain-error-node.js';
 
-export const ORDER_NOTE = 'Sections are built in this order. Use Move section up and Move section down to change it.';
 export const EMPTY_NOTE = 'Empty sections are left out when the pathway is built.';
 
 export function mountPathwaySections({ document, root, onEdit = () => {} }) {
@@ -35,13 +34,6 @@ export function mountPathwaySections({ document, root, onEdit = () => {} }) {
     const kids = [];
     const n = form.sections.length;
     if (!form.editable) kids.push(el('p', READ_ONLY));
-    // Row U3.4c1: a numbered overview of the sections in build order, above the section forms. Read only: it holds no control and no data-edit.
-    kids.push(el('h3', 'Sections'));
-    if (n > 0) {
-      const order = el('ul', undefined, 'order'); // the DOM helper has no ol; the numbers come from the .order style
-      form.sections.forEach((s, i) => order.append(el('li', `${s.id}: ${s.label === '' ? '(no label)' : s.label} (${s.items.length} ${s.items.length === 1 ? 'item' : 'items'})`)));
-      kids.push(el('p', ORDER_NOTE, 'muted'), order);
-    }
     form.sections.forEach((s, i) => {
       const d = el('details', undefined, 'card');
       d.setAttribute('data-where', `sections.${i}`);
@@ -49,12 +41,12 @@ export function mountPathwaySections({ document, root, onEdit = () => {} }) {
       d.append(el('summary', `Section ${i + 1}: ${s.id}`), el('label', 'label: '));
       d.lastChild.append(input(s.label, 'rename-section', { index: i }));
       if (s.items.length === 0) d.append(el('p', EMPTY_NOTE, 'muted'));
-      const list = el('ul');
+      const list = el('ul', undefined, 'ordered');
       s.items.forEach((it, j) => {
         const li = el('li', it.kind === 'element' ? `Question set: ${it.element} ` : `Section item: ${it.section} `);
         const at = { section: i, item: j };
-        if (j > 0) li.append(button('Up', 'move-item', { ...at, delta: -1 }));
-        if (j < s.items.length - 1) li.append(button('Down', 'move-item', { ...at, delta: 1 }));
+        if (j > 0) li.append(button('Move up', 'move-item', { ...at, delta: -1 }));
+        if (j < s.items.length - 1) li.append(button('Move down', 'move-item', { ...at, delta: 1 }));
         if (it.kind === 'section') li.append(button('Remove', 'remove-section-item', at));
         if (n > 1) li.append(select([['', '(move to section)'], ...form.sections.map((o, k) => [String(k), o.id]).filter(([k]) => Number(k) !== i)], 'move-to', at));
         list.append(li);
