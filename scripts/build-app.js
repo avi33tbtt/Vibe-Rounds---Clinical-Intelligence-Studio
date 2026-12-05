@@ -38,7 +38,7 @@ export function bundleScript() {
 export function buildApp() {
   const script = bundleScript();
   // U3.1, U3.2: the shared design files first (tokens, the page shell, the tour panel), then the Studio-only additions. One inline style, hashed into the CSP as before.
-  const style = ['design/tokens.css', 'design/shell.css', 'design/tour.css', 'src/studio-app.css'].map((f) => readFileSync(here(f), 'utf8')).join('');
+  const style = ['design/tokens.css', 'design/shell.css', 'design/tour.css', 'design/term-help.css', 'src/studio-app.css'].map((f) => readFileSync(here(f), 'utf8')).join('');
   const csp = `default-src 'none'; script-src 'sha256-${b64(script)}'; style-src 'sha256-${b64(style)}'; ` +
     CSP_DIRECTIVES.slice(1).map((d) => `${d} 'none'`).join('; ') + "; script-src-attr 'none'; style-src-attr 'none'";
   const template = readFileSync(here('src/studio-app.template.html'), 'utf8');

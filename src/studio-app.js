@@ -21,6 +21,11 @@ import { BUILDER_TOUR } from './builder-tour.js';
 import * as tourModel from './tour-model.js';
 import { mountStartHere } from './start-here-view.js';
 import { START_HERE, QUICK_LOOK_TOUR } from './start-here-data.js';
+import { mountTermHelp } from './term-help-panel.js';
+import * as termHelpModel from './term-help-model.js';
+import { GLOSSARY } from './glossary-data.js';
+import { describe as describeTerm } from './glossary.js';
+import { TERM_HELP } from './glossary-help-data.js';
 
 const shellSteps = document.getElementById('shell-steps');
 const shellHelp = document.getElementById('shell-help');
@@ -28,6 +33,9 @@ const tour = mountTour({ document, el: makeDom(document).el, model: tourModel })
 const startRoot = document.getElementById('start-here');
 const TOURS = { demo: DEMO_TOUR, 'builder-pathway': BUILDER_TOUR }; // the tours that exist; the cards' own tours are added by U4.4 to U4.6
 if (startRoot) mountStartHere({ document, root: startRoot, config: START_HERE, ready: Object.keys(TOURS), onTour: (id) => { if (TOURS[id]) tour.start(TOURS[id]); }, quick: { id: QUICK_LOOK_TOUR, label: 'Take a quick look at this page' } });
+// U4.8a: a "?" after the Catalogue headings opens the glossary meaning. The catalogue redraws its headings, so the helper watches the section.
+const catalogueRoot = document.getElementById('catalogue');
+if (catalogueRoot) mountTermHelp({ document, el: makeDom(document).el, root: catalogueRoot, items: TERM_HELP, describe: (name) => describeTerm(GLOSSARY, name), model: termHelpModel });
 if (shellSteps && shellHelp) mountShell({ document, stepsRoot: shellSteps, helpRoot: shellHelp, onTour: () => tour.start(DEMO_TOUR) });
 
 let current = null;
