@@ -152,9 +152,9 @@ test('7 Run with a sample context file and a time shows the trace rows', async (
   await p.feed(file, [{ text: async () => JSON.stringify({ contextForm: 'ccis-context/1', observations: [] }) }]);
   when.value = '2026-02-01T00:00:00Z';
   p.rbtn('Run').click();
-  const rows = p.r('[data-rule-tester] tr').map((t) => t.textContent);
+  const rows = p.r('[data-rule-tester] ul.results li').map((t) => t.textContent);
   assert.equal(rows.length, 1, JSON.stringify(rows));
-  assert.match(rows[0], /^rMissing/);
+  assert.match(rows[0], /^! Fired rMissing/);
 });
 
 test('8 hostile typed text creates no node, storage or network call', async () => {

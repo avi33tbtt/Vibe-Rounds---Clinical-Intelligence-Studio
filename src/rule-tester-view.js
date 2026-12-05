@@ -16,6 +16,13 @@ export const TESTER_SENTENCES = Object.freeze({
   prompt: 'A prompt is shown, never acted on.',
   sample: 'Sample data only. Nothing is stored.',
 });
+// Outcome to icon + word + style (display only; an outcome we do not know is shown as stored, never guessed).
+const OUTCOMES = {
+  fired: { word: 'Fired', icon: '!', cls: 'badge badge-warn' },
+  'did-not-fire': { word: 'Did not fire', icon: '\u2713', cls: 'badge badge-ok' },
+  'not-evaluated': { word: 'Not evaluated', icon: '\u2013', cls: 'badge badge-info' },
+};
+export const outcomeBadge = (o) => (Object.hasOwn(OUTCOMES, o) ? { ...OUTCOMES[o] } : { word: String(o).replace(/[\u0000-\u001f\u007f-\u009f]/g, ' ').slice(0, 40) || 'Unknown', icon: '?', cls: 'badge' });
 const isObj = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
 
 export function parseSample(text) {
@@ -59,14 +66,15 @@ export function mountRuleTester({ document, root, getForm, run = runRuleTest }) 
     if (context === null) { say(TESTER_SENTENCES.pick); return; }
     const r = run({ form: getForm(), context, asOf: when.value });
     if (!r.ok) { say(r.sentence); return; }
-    const table = el('table');
+    const list = el('ul', undefined, 'results');
     for (const row of r.rows) {
-      const tr = el('tr');
-      const detail = row.outcome === 'fired' ? `${row.severity}: ${row.message} (${row.recordRefs.join(', ')})` : '';
-      for (const text of [row.rule, row.outcome, detail]) tr.append(el('td', text));
-      table.append(tr);
+      const b = outcomeBadge(row.outcome);
+      const li = el('li');
+      li.append(el('span', `${b.icon} ${b.word}`, b.cls), el('strong', ` ${row.rule} `));
+      if (row.outcome === 'fired') li.append(el('span', `${row.severity}: ${row.message} (${row.recordRefs.join(', ')})`));
+      list.append(li);
     }
-    out.replaceChildren(el('p', `Record checks fingerprint ${r.packChecksum} at ${r.asOf}`), table, el('p', `Prompts: ${r.prompts.length}`));
+    out.replaceChildren(el('p', `Record checks fingerprint ${r.packChecksum} at ${r.asOf}`), list, el('p', `Prompts: ${r.prompts.length}`));
   });
 
   return {

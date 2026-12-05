@@ -82,8 +82,9 @@ test('5 a refusal is shown as its sentence with no table', async () => {
 test('6 a real result draws one row per rule with outcome, message and checksum line', async () => {
   const t = setup();
   await t.pick(EMPTY); t.when(AS_OF); t.go();
-  const cells = [...t.root.querySelectorAll('tbody tr, table tr')].map((tr) => [...tr.children].map((c) => c.textContent));
-  assert.deepEqual(cells, [['rMissing', 'fired', 'info: No demo.a ()']]);
+  const cells = [...t.root.querySelectorAll('ul.results li')].map((li) => [...li.children].map((c) => c.textContent.trim()));
+  assert.deepEqual(cells, [['! Fired', 'rMissing', 'info: No demo.a ()']]);
+  assert.equal(t.root.querySelectorAll('table').length, 0);
   assert.match(t.text(), /Record checks fingerprint \S+ at 2026-02-01T00:00:00Z/);
   assert.equal(t.text().includes('Prompts: 1'), true);
 });
@@ -116,4 +117,13 @@ test('8 a late read is dropped, setEnabled disables, clear empties, mounting twi
   assert.equal(t.root.querySelector('table'), null);
   mountRuleTester({ document: t.document, root: t.root, getForm: form });
   assert.equal(t.root.querySelectorAll('input[type="file"]').length, 1);
+});
+
+test('d3 each outcome is a badge with icon and word; an unknown outcome is shown as stored', async () => {
+  const rows = [{ rule: 'a', outcome: 'fired', message: 'm', severity: 'info', recordRefs: [] }, { rule: 'b', outcome: 'did-not-fire' }, { rule: 'c', outcome: 'not-evaluated' }, { rule: 'd', outcome: 'odd\u0000x' }];
+  const t = setup(() => ({ ok: true, packChecksum: 'x', asOf: 'y', rows, prompts: [] }));
+  await t.pick(EMPTY); t.go();
+  const b = [...t.root.querySelectorAll('ul.results li .badge')];
+  assert.deepEqual(b.map((x) => x.textContent), ['! Fired', '\u2713 Did not fire', '\u2013 Not evaluated', '? odd x']);
+  assert.deepEqual(b.map((x) => x.className), ['badge badge-warn', 'badge badge-ok', 'badge badge-info', 'badge']);
 });
