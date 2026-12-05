@@ -1,3 +1,6 @@
-U3.8b (plan only) (apply after the earlier zips)
-changed: INTEGRATION_UX_PLAN.md
+U3.8c (apply after the earlier zips)
+changed: EMR_TASK_TRACKER.md
+changed: emr-enhancer.html
+changed: modules/90-wire.js
+new: test/a11y.test.js
 changed: CHANGES.txt
