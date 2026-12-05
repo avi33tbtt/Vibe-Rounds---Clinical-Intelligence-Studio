@@ -1,5 +1,3 @@
-U3.8a and plan (apply after the earlier zips)
+U3.8b (plan only) (apply after the earlier zips)
 changed: INTEGRATION_UX_PLAN.md
-new: docs/A11Y-CHECKLIST.md
-new: test/a11y.test.js
 changed: CHANGES.txt
