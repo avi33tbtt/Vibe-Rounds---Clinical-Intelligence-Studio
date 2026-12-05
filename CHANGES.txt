@@ -1,3 +1,5 @@
-U3.6c4
+U3.6d
+changed: scripts/language-audit.js
+changed: test/language-audit.test.js
 changed: docs/LANGUAGE-AUDIT.md
 changed: INTEGRATION_UX_PLAN.md

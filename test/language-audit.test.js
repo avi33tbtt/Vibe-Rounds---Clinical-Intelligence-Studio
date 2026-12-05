@@ -90,3 +90,12 @@ test('8 on this repo alone: the run is repeatable, the first screen no longer sh
   const src = readFileSync(new URL('../scripts/language-audit.js', import.meta.url), 'utf8').replace(/^\s*\/\/.*$/gm, '');
   for (const bad of [/\bDate\b/, /Math\.random/, /node:(?:https?|net|dgram|dns)/, /\beval\b/]) assert.doesNotMatch(src, bad);
 });
+
+test('3b closed details text is hidden from the first screen but its summary is shown; open details is shown; still found with includeHidden', () => {
+  const html = '<body><details><summary>Read more</summary><span>FHIR text</span></details><details open><summary>Open</summary><p>Visible text</p></details></body>';
+  const dom = new JSDOM(html);
+  const shown = extractVisible(dom.window.document, dom.window).map((x) => x.text);
+  assert.deepEqual(shown, ['Read more', 'Open', 'Visible text']);
+  const all = extractVisible(dom.window.document, dom.window, { includeHidden: true }).map((x) => x.text);
+  assert.ok(all.includes('FHIR text'));
+});

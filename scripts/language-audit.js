@@ -68,6 +68,7 @@ export function extractVisible(document, view = document.defaultView, { includeH
     if (SKIP_TAGS.has(el.tagName)) h = true;
     else if (includeHidden) h = false;
     else if (el.hasAttribute('hidden') || el.getAttribute('aria-hidden') === 'true') h = true;
+    else if (el.parentElement && el.parentElement.tagName === 'DETAILS' && !el.parentElement.hasAttribute('open') && el !== el.parentElement.querySelector(':scope > summary')) h = true; // closed details: only its summary is on screen
     else {
       try { h = view.getComputedStyle(el).display === 'none'; } catch { h = false; }
       if (!h) h = isHidden(el.parentElement);
