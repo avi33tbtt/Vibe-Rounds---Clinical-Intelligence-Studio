@@ -6,7 +6,8 @@ import jsdom from 'jsdom';
 import { makeDom } from '../vendor/ccis/ccis-app-dom.js';
 import { mountTour } from '../src/tour-panel.js';
 import { DEMO_TOUR } from '../src/demo-tour.js';
-import { checkTour } from '../src/tour-model.js';
+import * as model from '../src/tour-model.js';
+const { checkTour } = model;
 import { buildApp } from '../scripts/build-app.js';
 
 const { JSDOM } = jsdom;
@@ -18,7 +19,7 @@ const t3 = (over = []) => ({ id: 'demo', title: 'A demo', steps: [
 function setup(html = PAGE, opts = {}) {
   const dom = new JSDOM(html, opts);
   const { document } = dom.window;
-  const tour = mountTour({ document, el: makeDom(document).el, view: dom.window });
+  const tour = mountTour({ document, el: makeDom(document).el, model, view: dom.window });
   return { dom, document, tour, q: (s) => document.querySelector(s), key: (node, k) => node.dispatchEvent(new dom.window.KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true })) };
 }
 const tick = () => new Promise((r) => setTimeout(r, 10));
@@ -135,7 +136,7 @@ test('7 hostile text in a title or step stays text: no element, no handler, no e
 test('8 the panel sets no inline style and no handler attribute (the page forbids both)', () => {
   const src = readFileSync(new URL('../src/tour-panel.js', import.meta.url), 'utf8');
   assert.doesNotMatch(src, /\.style\b|setAttribute\(\s*'style'|innerHTML|insertAdjacentHTML|localStorage|sessionStorage|fetch\(|XMLHttpRequest|eval\(|new Function/);
-  assert.deepEqual([...src.matchAll(/^import .* from '(.+)';$/gm)].map((m) => m[1]), ['./tour-model.js']);
+  assert.deepEqual([...src.matchAll(/^import .* from '(.+)';$/gm)].map((m) => m[1]), []);
 });
 
 test('9 reduced motion: the CSS has no animation, and the scroll is not smooth when the person asks for less motion', () => {
@@ -147,12 +148,12 @@ test('9 reduced motion: the CSS has no animation, and the scroll is not smooth w
   const { document } = dom.window;
   dom.window.matchMedia = (q) => ({ matches: /reduce/.test(q) });
   document.querySelector('#a').scrollIntoView = (o) => calls.push(o.behavior);
-  mountTour({ document, el: makeDom(document).el, view: dom.window }).start(t3());
+  mountTour({ document, el: makeDom(document).el, model, view: dom.window }).start(t3());
   assert.deepEqual(calls, ['auto']);
   const dom2 = new JSDOM(PAGE);
   dom2.window.matchMedia = () => ({ matches: false });
   dom2.window.document.querySelector('#a').scrollIntoView = (o) => calls.push(o.behavior);
-  mountTour({ document: dom2.window.document, el: makeDom(dom2.window.document).el, view: dom2.window }).start(t3());
+  mountTour({ document: dom2.window.document, el: makeDom(dom2.window.document).el, model, view: dom2.window }).start(t3());
   assert.deepEqual(calls, ['auto', 'smooth']);
 });
 

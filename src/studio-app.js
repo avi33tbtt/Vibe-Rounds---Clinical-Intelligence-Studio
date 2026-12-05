@@ -17,10 +17,11 @@ import { mountPageSections } from './page-mounts.js';
 import { mountShell } from './studio-shell.js';
 import { mountTour } from './tour-panel.js';
 import { DEMO_TOUR } from './demo-tour.js';
+import * as tourModel from './tour-model.js';
 
 const shellSteps = document.getElementById('shell-steps');
 const shellHelp = document.getElementById('shell-help');
-const tour = mountTour({ document, el: makeDom(document).el });
+const tour = mountTour({ document, el: makeDom(document).el, model: tourModel });
 if (shellSteps && shellHelp) mountShell({ document, stepsRoot: shellSteps, helpRoot: shellHelp, onTour: () => tour.start(DEMO_TOUR) });
 
 let current = null;

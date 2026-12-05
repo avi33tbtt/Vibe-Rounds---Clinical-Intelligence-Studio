@@ -1,13 +1,12 @@
 // Guided tour view (plan row U4.3b): a small panel, a highlight on the target, keyboard use. Prototype. Synthetic data only. Not for clinical use.
 // MASTER FILE: it lives in the Studio repo (src/tour-panel.js). CCIS and the EMR take byte copies (U4.3c); do not edit a copy.
-// The only import is the pure model. The DOM helper `el` is handed in (it only sets textContent), so tour text can never become markup.
+// No imports, so one byte copy works in all three apps. The pure model (src/tour-model.js: tourState, moveIndex, nextWhenMet) and the DOM helper `el` (it only sets textContent, so tour text can never become markup) are handed in.
 // Nothing is stored: a tour starts at step 1 each time (decision D-U3 default). No inline style is set; the look is design/tour.css.
-import { tourState, moveIndex, nextWhenMet } from './tour-model.js';
-
 const TARGET_CLASS = 'vr-tour-target';
 
-// mountTour({ document, el, view? }) -> { start(tour), close(), isOpen() }. start() returns { ok: true } or { ok: false, sentence } and draws nothing for a bad tour.
-export function mountTour({ document, el, view = document.defaultView }) {
+// mountTour({ document, el, model, view? }), model = { tourState, moveIndex, nextWhenMet } -> { start(tour), close(), isOpen() }. start() returns { ok: true } or { ok: false, sentence } and draws nothing for a bad tour.
+export function mountTour({ document, el, model, view = document.defaultView }) {
+  const { tourState, moveIndex, nextWhenMet } = model;
   let tour = null, index = 0, panel = null, parts = null, lastFocus = null, observer = null, marked = null;
 
   const reduced = () => { try { return Boolean(view?.matchMedia && view.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch { return false; } };
