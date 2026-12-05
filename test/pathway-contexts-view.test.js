@@ -113,3 +113,11 @@ test('8 the module has no inline handler, no innerHTML and no browser storage', 
   const src = readFileSync(new URL('../src/pathway-contexts-view.js', import.meta.url), 'utf8').split('\n').filter((l) => !l.trim().startsWith('//')).join('\n');
   for (const bad of ['innerHTML', 'outerHTML', 'insertAdjacentHTML', 'localStorage', 'sessionStorage', 'onclick', 'eval(', 'fetch(']) assert.ok(!src.includes(bad), bad);
 });
+
+test('c2 each context is a card and its buttons sit in a button group (classes only; data-edit values unchanged)', () => {
+  const { q } = setup();
+  assert.equal(q('details.card').length, 2);
+  assert.equal(q('details.card > div.actions > button[data-edit="remove-context"]').length, 2);
+  assert.equal(q('div.actions > button[data-edit="add-context"]').length, 1);
+  assert.deepEqual(q('details summary').map((s) => s.textContent.slice(0, 9)), ['Context 1', 'Context 2']);
+});

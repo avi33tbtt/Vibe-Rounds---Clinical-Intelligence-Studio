@@ -34,7 +34,7 @@ export function mountPathwayContexts({ document, root, onEdit = () => {} }) {
     if (!form.editable) kids.push(el('p', READ_ONLY));
     if (form.contexts.length === 0) kids.push(el('p', 'No contexts yet.', 'muted'));
     form.contexts.forEach((c, i) => {
-      const d = el('details');
+      const d = el('details', undefined, 'card');
       d.setAttribute('data-where', `contexts.${i}`);
       d.open = true;
       const label = el('label', 'label: ');
@@ -51,13 +51,17 @@ export function mountPathwayContexts({ document, root, onEdit = () => {} }) {
         l.append(box, el('span', ` ${e.id} `));
         d.append(l);
       }
-      d.append(button('Remove context', 'remove-context', { index: i }));
+      const acts = el('div', undefined, 'actions');
+      acts.append(button('Remove context', 'remove-context', { index: i }));
+      d.append(acts);
       kids.push(d);
     });
     const used = new Set(form.contexts.map((c) => c.id));
     const select = mark(el('select'), 'tag');
     for (const t of KNOWN_CONTEXTS.filter((x) => !used.has(x))) { const o = el('option', t); o.value = t; select.append(o); }
-    kids.push(el('label', 'add context: '), select, button('Add context', 'add-context'));
+    const add = el('div', undefined, 'actions');
+    add.append(el('label', 'add context: '), select, button('Add context', 'add-context'));
+    kids.push(add);
     const rows = report.map((r) => {
       const tr = el('tr', undefined, r.agrees === false ? 'mismatch' : undefined);
       tr.append(el('td', r.element), el('td', r.tags === null ? 'not loaded' : list(r.tags)), el('td', list(r.listedUnder)), el('td', r.agrees === null ? 'Unknown' : r.agrees ? 'Yes' : 'No'));
