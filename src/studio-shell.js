@@ -18,14 +18,15 @@ export const STUDIO_SHELL = Object.freeze({
     lines: [
       'Work through the steps in order. Each step is a section further down this page.',
       'This page works on files on this device only. Nothing is kept in the browser, so use Save work file to keep your work.',
-      'Guided tours are planned and will start from this button.',
+      'A short demo tour is below. More guided tours are planned.',
     ],
     target: null,
   },
 });
 
 // Draws the step bar and the Help button into two empty places and keeps "where am I" in step with the link last used.
-export function mountShell({ document, stepsRoot, helpRoot, config = STUDIO_SHELL, view = document.defaultView }) {
+// `onTour` (optional): a function that starts the demo tour; with it the Help text gets a button.
+export function mountShell({ document, stepsRoot, helpRoot, config = STUDIO_SHELL, view = document.defaultView, onTour = null }) {
   const { el, text } = makeDom(document);
   const first = shellModel(config);
   if (!first.ok) { stepsRoot.textContent = first.sentence; return { ok: false, sentence: first.sentence }; }
@@ -48,6 +49,7 @@ export function mountShell({ document, stepsRoot, helpRoot, config = STUDIO_SHEL
   const details = el('details', undefined, 'vr-help');
   const body = el('div');
   body.append(...model.help.lines.map((l) => el('p', l)));
+  if (typeof onTour === 'function') { const b = el('button', 'Start the demo tour'); b.setAttribute('type', 'button'); b.addEventListener('click', () => { details.removeAttribute('open'); onTour(); }); body.append(b); }
   details.append(el('summary', model.help.title), body);
   helpRoot.replaceChildren(details);
   const follow = (hash) => { const id = stepIdFromHash(config, hash); if (id !== null) model = draw(id); };
