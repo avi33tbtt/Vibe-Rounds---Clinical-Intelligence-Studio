@@ -108,3 +108,15 @@ test('8 the report is deterministic, frozen, and leaves its input unchanged', ()
   assert.equal(JSON.stringify(input), before);
   assert.equal(Object.isFrozen(ownershipReport(input)), true);
 });
+
+test('c3 owner and user cells carry a defines / uses badge and each flag is a badge with its words (text still shown)', () => {
+  const { document } = new JSDOM('<!doctype html><body></body>').window;
+  const report = { rows: [{ concept: 'glucose', owners: [{ element: 'e.a', key: 'k' }], users: [{ element: 'e.b', key: 'm' }], keys: ['k', 'm'], flags: ['second-owner', 'different-keys'] }], summary: { concepts: 1, secondOwner: 1, needsOwner: 0 } };
+  const root = renderOwnershipReport(document, report);
+  const tds = [...root.querySelectorAll('tbody td')];
+  assert.equal(tds[1].querySelector('.badge').textContent, 'defines');
+  assert.equal(tds[2].querySelector('.badge').textContent, 'uses');
+  assert.ok(tds[1].textContent.includes('e.a.k') && tds[2].textContent.includes('e.b.m'));
+  assert.deepEqual([...tds[4].querySelectorAll('.badge')].map((b) => b.textContent), ['second owner', 'different keys']);
+  assert.ok(tds[4].querySelector('.badge-warn') && tds[4].querySelector('.badge-info'));
+});

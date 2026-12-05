@@ -28,10 +28,11 @@ export function mountCompositionResults({ document, root, onEdit = () => {}, get
     const { group, pathway, pathwayNote } = result;
     const tbody = el('tbody');
     const rows = rowsOf(group);
+    const statusCell = (st) => { const td = el('td'); td.append(el('span', st, st === 'ok' ? 'badge badge-ok' : 'badge badge-warn')); return td; };
     for (const r of rows) {
       const tr = el('tr', undefined, r.status === 'possible-duplicate' ? 'hint' : undefined);
       const users = arr(r.users).map(ref).join(', ');
-      tr.append(el('td', conceptText(getConceptLabel(), r.concept)), el('td', r.status), el('td', ref(r.owner)), el('td', users), el('td', r.unit ?? ''));
+      tr.append(el('td', conceptText(getConceptLabel(), r.concept)), statusCell(r.status), el('td', ref(r.owner)), el('td', users), el('td', r.unit ?? ''));
       const act = el('td');
       if (r.status === 'second-owner') {
         const select = mark(el('select'), 'pick', r.concept);

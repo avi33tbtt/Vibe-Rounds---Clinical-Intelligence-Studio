@@ -64,7 +64,10 @@ export function renderOwnershipReport(document, report, labelOf) {
   table.tHead.append(head);
   for (const r of report.rows) {
     const tr = el('tr');
-    for (const v of [conceptText(labelOf, r.concept), names(r.owners), names(r.users), r.keys.join(', '), r.flags.map((f) => FLAG_WORDS[f]).join(', ')]) tr.append(el('td', v));
+    const cell = (kind, text, list) => { const td = el('td'); if (list.length > 0) td.append(el('span', kind, 'badge badge-info'), el('span', ` ${text}`)); else td.append(el('span', text)); return td; };
+    const flags = el('td');
+    r.flags.forEach((f, i) => { if (i > 0) flags.append(el('span', ' ')); flags.append(el('span', FLAG_WORDS[f], f === 'different-keys' ? 'badge badge-info' : 'badge badge-warn')); });
+    tr.append(el('td', conceptText(labelOf, r.concept)), cell('defines', names(r.owners), r.owners), cell('uses', names(r.users), r.users), el('td', r.keys.join(', ')), flags);
     table.tBodies[0].append(tr);
   }
   wrap.append(table);

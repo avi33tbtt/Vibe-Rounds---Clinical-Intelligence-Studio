@@ -101,3 +101,12 @@ test('10 a choice for a concept that is not a row is listed as not used with Cle
   click(btn(q, 'Clear choice'));
   assert.deepEqual(events, [{ kind: 'clear-choice', concept: bad }]);
 });
+
+test('c3 the status cell is a badge: ok is green, any other status is a warning, and the status word is unchanged', () => {
+  const { document } = setup({ result: { group: ok(), pathway: { ok: true } } });
+  const b = document.querySelector('tbody td .badge');
+  assert.equal(b.textContent, 'ok');
+  assert.ok(b.classList.contains('badge-ok'));
+  const s = setup({ result: { group: second(), pathway: { ok: false, blockers: [] } } });
+  assert.ok(s.document.querySelector('tbody td .badge-warn'));
+});
