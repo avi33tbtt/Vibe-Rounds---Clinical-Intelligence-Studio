@@ -1,8 +1,5 @@
-U4.9c and U4.10 (Studio repo: docs only)
-new: docs/guides/review-a-package.md
-new: docs/guides/reset-the-demo.md
-new: docs/guides/run-does-nothing.md
-new: docs/guides/how-the-pieces-fit.md
+U4.11 (Studio repo: docs only)
+new: docs/INFORMATICS-PRIMER.md
 changed: docs/guides/README.md
 changed: test/guides.test.js
 changed: INTEGRATION_UX_PLAN.md

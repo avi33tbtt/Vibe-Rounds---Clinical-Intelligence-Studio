@@ -46,3 +46,13 @@ test('U4.10: the overview names the four steps in order, fits one screen, and us
   assert.ok(at.every((n) => n > 0) && at.every((n, i) => i === 0 || n > at[i - 1]), 'the four steps are missing or out of order');
   assert.doesNotMatch(t, /\b(API|endpoint|schema|JSON|checksum|envelope|bundle|artefact|artifact|FHIR|payload|repo|pull request|marketplace)\b/i);
 });
+
+test('U4.11: the primer defines every building block, names the DM and CKD example, and gives no advice or architecture words', () => {
+  const t = readFileSync('docs/INFORMATICS-PRIMER.md', 'utf8');
+  assert.ok(t.includes(BANNER) && t.includes('draft-unreviewed'));
+  for (const w of ['Question set (element)', 'Clinical item (concept)', 'Who defines this question (concept owner)', 'Pathway', 'Record checks (rule pack)', 'Analysis (analytics package)', 'Why two pathways share one question']) assert.ok(t.includes(`**${w}.**`), w);
+  for (const w of ['DM + CKD', 'dm.glycaemic-monitoring', 'ckd.kidney-function', 'core.vitals']) assert.ok(t.includes(w), w);
+  assert.doesNotMatch(t, /\b(dose|dosage|mg|prescribe|recommend|TODO|TBD|lorem|payload|endpoint|schema)\b/i);
+  assert.ok(t.includes('guides/how-the-pieces-fit.md') && existsSync('docs/guides/how-the-pieces-fit.md'));
+  assert.ok(readFileSync(join(DIR, 'README.md'), 'utf8').includes('INFORMATICS-PRIMER.md'));
+});

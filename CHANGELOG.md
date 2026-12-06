@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Clinical informatics primer with the diabetes and kidney example (row U4.11).
 - Task guides, batch c and the overview: review a package, reset the demo, fix "nothing happens when I click Run", and a one-page "How the pieces fit" (rows U4.9c, U4.9, U4.10).
 - Task guides, batch b: build a pathway, test a record check, publish to the shared library (row U4.9b).
 - Task guides: `docs/guides/` with record a case, apply a pathway, why a result says "Needs data", and an index; test (row U4.9a).

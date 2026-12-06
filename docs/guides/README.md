@@ -19,4 +19,5 @@ Each guide is one screen long. Words in **bold** are the button and heading name
 - [Fix "nothing happens when I click Run"](run-does-nothing.md)
 
 **The big picture**
+- [Clinical informatics primer](../INFORMATICS-PRIMER.md): the building blocks, with the diabetes and kidney example.
 - [How the pieces fit](how-the-pieces-fit.md): Write, Share, Use, Understand, on one page.
