@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Demo script retold with the DM/CKD story and sample data used by the tutorials, each step linked to its tutorial step; snake case kept as a variant (row U4.15, EMR repo).
 - Troubleshooting page (row U4.12) and a tour target and "next when" check for the Studio tours (row U4.13a).
 - Clinical informatics primer with the diabetes and kidney example (row U4.11).
 - Task guides, batch c and the overview: review a package, reset the demo, fix "nothing happens when I click Run", and a one-page "How the pieces fit" (rows U4.9c, U4.9, U4.10).

@@ -1,7 +1,4 @@
-U4.12 and U4.13a (Studio repo)
-new: docs/TROUBLESHOOTING.md
-new: test/tour-targets.test.js
-changed: test/guides.test.js
+U4.15 (Studio repo; EMR zip has the doc changes)
 changed: INTEGRATION_UX_PLAN.md
 changed: CHANGELOG.md
 changed: CHANGES.txt
