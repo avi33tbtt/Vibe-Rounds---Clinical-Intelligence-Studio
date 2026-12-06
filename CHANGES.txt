@@ -1,6 +1,6 @@
-U5.2 (Studio)
-new: docs/USER-TESTING.md
-changed: test/guides.test.js
+Phase 6 limitations pages (Studio; CCIS zip has its own page)
+changed: docs/LIMITATIONS.md
+new: test/limitations.test.js
 changed: INTEGRATION_UX_PLAN.md
 changed: CHANGELOG.md
 changed: CHANGES.txt

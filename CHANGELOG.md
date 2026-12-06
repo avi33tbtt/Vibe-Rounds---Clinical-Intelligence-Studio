@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Limitations page corrected and extended for the new screens, tutorials and testing state (Phase 6 gate).
 - User-testing task scripts, observer rules and understanding quiz (row U5.2).
 - Tour target and "next when" check for the EMR tours (row U4.13c, EMR repo); U4.13 done.
 - Tour target and "next when" check for the CCIS `read-result` tour (row U4.13b, CCIS repo).
