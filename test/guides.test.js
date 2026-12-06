@@ -56,3 +56,19 @@ test('U4.11: the primer defines every building block, names the DM and CKD examp
   assert.ok(t.includes('guides/how-the-pieces-fit.md') && existsSync('docs/guides/how-the-pieces-fit.md'));
   assert.ok(readFileSync(join(DIR, 'README.md'), 'utf8').includes('INFORMATICS-PRIMER.md'));
 });
+
+test('U4.12: every quoted message on the troubleshooting page is the exact sentence of that code in plain-errors.json', () => {
+  const t = readFileSync('docs/TROUBLESHOOTING.md', 'utf8');
+  assert.ok(t.includes(BANNER) && t.includes('draft-unreviewed'));
+  const by = new Map(JSON.parse(readFileSync('plain-errors.json', 'utf8')).entries.map((e) => [e.code, e]));
+  const found = [...t.matchAll(/"([^"]+)" \*\(([A-Z0-9-]+)\)\*/g)];
+  assert.ok(found.length >= 6, 'expected at least six coded messages');
+  for (const [, sentence, code] of found) {
+    assert.ok(by.has(code), `${code} is not a known code`);
+    assert.equal(sentence, by.get(code).what, `${code}: the page does not quote the shared message`);
+    const after = t.slice(t.indexOf(`*(${code})*`)); // the next line must carry that entry's "next" sentence
+    assert.ok(after.includes(by.get(code).next.replace(/\.$/, '')), `${code}: the advice differs from the shared message`);
+  }
+  assert.ok(t.includes('guides/run-does-nothing.md') && existsSync('docs/guides/run-does-nothing.md'));
+  assert.doesNotMatch(t, /\b(dose|dosage|prescribe|recommend|TODO|TBD|lorem)\b/i);
+});
