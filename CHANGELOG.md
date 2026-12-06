@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Screenshot baseline: `scripts/screenshots.js` with `--update` and `--check`, 16 pictures in `docs/screenshots/`, `npm run screenshots`, test (row U3.10).
 - Governance: `CONTRIBUTING.md` with the independence rule, pull request and release checklists; same rule in the Marketplace `CONTRIBUTING.md` (row G5).
 - Scaffold: package, CI, README with banners, scaffold test (row F1).
 - Vendored CCIS code with a pinned commit, `scripts/vendor-ccis.js` and a staleness test (row F2).

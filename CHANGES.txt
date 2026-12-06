@@ -1,6 +1,8 @@
-U3.9b (Studio repo: plan only)
+U3.10 (Studio repo)
+new: scripts/screenshots.js
+new: test/screenshots.test.js
+new: docs/screenshots/ (16 PNG files + MANIFEST.json)
+changed: package.json
 changed: INTEGRATION_UX_PLAN.md
-deleted (still to be removed): emr-enhancer.html
-deleted (still to be removed): modules/90-wire.js
-deleted (still to be removed): EMR_TASK_TRACKER.md
+changed: CHANGELOG.md
 changed: CHANGES.txt

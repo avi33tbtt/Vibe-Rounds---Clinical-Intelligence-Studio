@@ -10,7 +10,9 @@
     "start": "node scripts/serve.js",
     "test": "node --test",
     "build": "node scripts/build-app.js",
-    "build:check": "node scripts/build-app.js --check"
+    "build:check": "node scripts/build-app.js --check",
+    "screenshots": "node scripts/screenshots.js",
+    "screenshots:update": "node scripts/screenshots.js --update"
   },
   "devDependencies": {
     "esbuild": "0.28.2",

@@ -1,0 +1,82 @@
+{
+  "note": "Prototype. Synthetic data only. Not for clinical use. Made by scripts/screenshots.js --update; review the pictures before committing.",
+  "tolerance": 0.005,
+  "sizes": [
+    {
+      "name": "desktop",
+      "width": 1280,
+      "height": 900
+    },
+    {
+      "name": "phone",
+      "width": 390,
+      "height": 800
+    }
+  ],
+  "screens": {
+    "start-here.desktop.png": {
+      "sha": "8161c3474f22c120",
+      "bytes": 54004
+    },
+    "catalogue.desktop.png": {
+      "sha": "2666c6f1a685c123",
+      "bytes": 30032
+    },
+    "editor.desktop.png": {
+      "sha": "9a9a8d6497d40d84",
+      "bytes": 44760
+    },
+    "composer.desktop.png": {
+      "sha": "bc08baf05d992dad",
+      "bytes": 23778
+    },
+    "rules.desktop.png": {
+      "sha": "0a692e5f2ed9d27c",
+      "bytes": 48634
+    },
+    "composition.desktop.png": {
+      "sha": "d332cd620d3556c7",
+      "bytes": 8352
+    },
+    "publish.desktop.png": {
+      "sha": "4252d90ddb18c1e1",
+      "bytes": 36597
+    },
+    "shell-help.desktop.png": {
+      "sha": "0232cbef0fa99d55",
+      "bytes": 1321
+    },
+    "start-here.phone.png": {
+      "sha": "90a45c9b10430d8a",
+      "bytes": 56927
+    },
+    "catalogue.phone.png": {
+      "sha": "009e45b0b5d9a8f0",
+      "bytes": 31368
+    },
+    "editor.phone.png": {
+      "sha": "923620f5535f2e81",
+      "bytes": 44629
+    },
+    "composer.phone.png": {
+      "sha": "d765ef8aebf9d768",
+      "bytes": 23137
+    },
+    "rules.phone.png": {
+      "sha": "d9b404b084fedd85",
+      "bytes": 46731
+    },
+    "composition.phone.png": {
+      "sha": "8e6038d7ee8f2513",
+      "bytes": 7653
+    },
+    "publish.phone.png": {
+      "sha": "8cc69df7ce3a69ca",
+      "bytes": 35355
+    },
+    "shell-help.phone.png": {
+      "sha": "fa5b1474d25391a7",
+      "bytes": 1327
+    }
+  }
+}
