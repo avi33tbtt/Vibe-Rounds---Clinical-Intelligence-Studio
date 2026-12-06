@@ -1,7 +1,8 @@
-U4.9b (Studio repo: docs only)
-new: docs/guides/build-a-pathway.md
-new: docs/guides/test-a-record-check.md
-new: docs/guides/publish-to-the-shared-library.md
+U4.9c and U4.10 (Studio repo: docs only)
+new: docs/guides/review-a-package.md
+new: docs/guides/reset-the-demo.md
+new: docs/guides/run-does-nothing.md
+new: docs/guides/how-the-pieces-fit.md
 changed: docs/guides/README.md
 changed: test/guides.test.js
 changed: INTEGRATION_UX_PLAN.md

@@ -14,4 +14,9 @@ Each guide is one screen long. Words in **bold** are the button and heading name
 - [Test a record check](test-a-record-check.md)
 - [Publish to the shared library](publish-to-the-shared-library.md)
 
-More guides (review a package, reset the demo, fix "nothing happens when I click Run") come in the next batch.
+- [Review a package](review-a-package.md)
+- [Reset the demo](reset-the-demo.md)
+- [Fix "nothing happens when I click Run"](run-does-nothing.md)
+
+**The big picture**
+- [How the pieces fit](how-the-pieces-fit.md): Write, Share, Use, Understand, on one page.

@@ -6,7 +6,8 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 
 const DIR = 'docs/guides';
-const GUIDES = ['record-a-case.md', 'apply-a-pathway.md', 'why-needs-data.md', 'build-a-pathway.md', 'test-a-record-check.md', 'publish-to-the-shared-library.md']; // U4.9a and b; c adds its own here
+const GUIDES = ['record-a-case.md', 'apply-a-pathway.md', 'why-needs-data.md', 'build-a-pathway.md', 'test-a-record-check.md', 'publish-to-the-shared-library.md', 'review-a-package.md', 'reset-the-demo.md', 'run-does-nothing.md']; // U4.9a, b and c
+const ALL = [...GUIDES, 'how-the-pieces-fit.md']; // U4.10: the one-page overview is not an "I want to" guide
 const BANNER = 'Prototype. Synthetic data only. Not for clinical use.';
 const text = (f) => readFileSync(join(DIR, f), 'utf8');
 
@@ -21,18 +22,27 @@ test('each guide has the banner, the draft mark, a "I want to" title and fits on
 });
 
 test('no advice or dosing words, and no placeholder text', () => {
-  for (const f of GUIDES) assert.doesNotMatch(text(f), /\b(dose|dosage|mg|prescribe|recommend|should treat|diagnos\w*|TODO|TBD|lorem)\b/i, f);
+  for (const f of ALL) assert.doesNotMatch(text(f), /\b(dose|dosage|mg|prescribe|recommend|should treat|diagnos\w*|TODO|TBD|lorem)\b/i, f);
 });
 
 test('every relative link points at a file that exists, and the index lists every guide', () => {
   const index = text('README.md');
-  for (const f of [...GUIDES, 'README.md']) {
+  for (const f of [...ALL, 'README.md']) {
     for (const m of text(f).matchAll(/\]\(([^)#]+\.md)\)/g)) assert.ok(existsSync(join(DIR, dirname(m[1]) === '.' ? '' : '', m[1])), `${f} links to missing ${m[1]}`);
   }
-  for (const f of GUIDES) assert.ok(index.includes(`](${f})`), `README does not list ${f}`);
+  for (const f of ALL) assert.ok(index.includes(`](${f})`), `README does not list ${f}`);
 });
 
 test('the result guide names all seven status labels', () => {
   const t = text('why-needs-data.md');
   for (const label of ['Documented', 'Needs data', 'Cannot be given', 'Conflict', 'Does not apply', 'Setting off', 'Unreadable']) assert.ok(t.includes(`**${label}**`), label);
+});
+
+test('U4.10: the overview names the four steps in order, fits one screen, and uses no architecture words', () => {
+  const t = text('how-the-pieces-fit.md');
+  assert.ok(t.includes(BANNER) && t.includes('draft-unreviewed'));
+  assert.ok(t.split('\n').length <= 40);
+  const at = ['**Write', '**Share', '**Use', '**Understand'].map((w) => t.indexOf(w));
+  assert.ok(at.every((n) => n > 0) && at.every((n, i) => i === 0 || n > at[i - 1]), 'the four steps are missing or out of order');
+  assert.doesNotMatch(t, /\b(API|endpoint|schema|JSON|checksum|envelope|bundle|artefact|artifact|FHIR|payload|repo|pull request|marketplace)\b/i);
 });
