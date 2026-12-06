@@ -6,7 +6,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 
 const DIR = 'docs/guides';
-const GUIDES = ['record-a-case.md', 'apply-a-pathway.md', 'why-needs-data.md']; // U4.9a; b and c add theirs here
+const GUIDES = ['record-a-case.md', 'apply-a-pathway.md', 'why-needs-data.md', 'build-a-pathway.md', 'test-a-record-check.md', 'publish-to-the-shared-library.md']; // U4.9a and b; c adds its own here
 const BANNER = 'Prototype. Synthetic data only. Not for clinical use.';
 const text = (f) => readFileSync(join(DIR, f), 'utf8');
 

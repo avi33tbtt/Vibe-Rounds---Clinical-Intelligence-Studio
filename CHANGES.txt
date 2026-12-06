@@ -1,9 +1,9 @@
-U4.9a (Studio repo: docs only)
-new: docs/guides/README.md
-new: docs/guides/record-a-case.md
-new: docs/guides/apply-a-pathway.md
-new: docs/guides/why-needs-data.md
-new: test/guides.test.js
+U4.9b (Studio repo: docs only)
+new: docs/guides/build-a-pathway.md
+new: docs/guides/test-a-record-check.md
+new: docs/guides/publish-to-the-shared-library.md
+changed: docs/guides/README.md
+changed: test/guides.test.js
 changed: INTEGRATION_UX_PLAN.md
 changed: CHANGELOG.md
 changed: CHANGES.txt
