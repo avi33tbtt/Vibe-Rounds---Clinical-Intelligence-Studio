@@ -72,3 +72,19 @@ test('U4.12: every quoted message on the troubleshooting page is the exact sente
   assert.ok(t.includes('guides/run-does-nothing.md') && existsSync('docs/guides/run-does-nothing.md'));
   assert.doesNotMatch(t, /\b(dose|dosage|prescribe|recommend|TODO|TBD|lorem)\b/i);
 });
+
+// Row U5.2: the user-testing scripts and quiz.
+test('U5.2 user testing: banner, draft mark, six task cards, five quiz questions with answers, success targets, no advice words', () => {
+  const t = readFileSync('docs/USER-TESTING.md', 'utf8');
+  assert.ok(t.includes(BANNER) && t.includes('draft-unreviewed'));
+  for (const id of ['C1', 'C2', 'C3', 'I1', 'I2', 'I3']) assert.match(t, new RegExp(`\\*\\*${id}\\. .*\\(limit \\d+ minutes\\)`), id);
+  const quiz = t.split('## Part C')[1].split('## Part D')[0];
+  assert.equal((quiz.match(/^\d\. \*\*/gm) ?? []).length, 5);
+  assert.equal((quiz.match(/\*Answer:\*/g) ?? []).length, 5);
+  assert.match(t, /5 of 6 people/);
+  assert.doesNotMatch(t, /\b(dose|dosage|mg|prescribe|recommend|should treat|diagnos\w*|TODO|TBD|lorem)\b/i);
+  const cards = t.split('## Part B')[1].split('## Part C')[0];
+  const spoken = cards.split('\n').filter((l) => /^\*\*[CI]\d\./.test(l)).map((l) => l.slice(l.indexOf('"'))).join(' ');
+  assert.ok(spoken.length > 200);
+  assert.doesNotMatch(spoken, /\b(button|tab|Import|Acknowledge|Before you run|Patients|Studio)\b/, 'the spoken part names a control');
+});

@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- User-testing task scripts, observer rules and understanding quiz (row U5.2).
+- Tour target and "next when" check for the EMR tours (row U4.13c, EMR repo); U4.13 done.
+- Tour target and "next when" check for the CCIS `read-result` tour (row U4.13b, CCIS repo).
 - Demo script retold with the DM/CKD story and sample data used by the tutorials, each step linked to its tutorial step; snake case kept as a variant (row U4.15, EMR repo).
 - Troubleshooting page (row U4.12) and a tour target and "next when" check for the Studio tours (row U4.13a).
 - Clinical informatics primer with the diabetes and kidney example (row U4.11).

@@ -1,4 +1,6 @@
-U4.15 (Studio repo; EMR zip has the doc changes)
+U5.2 (Studio)
+new: docs/USER-TESTING.md
+changed: test/guides.test.js
 changed: INTEGRATION_UX_PLAN.md
 changed: CHANGELOG.md
 changed: CHANGES.txt
