@@ -1,8 +1,9 @@
-U3.10 (Studio repo)
-new: scripts/screenshots.js
-new: test/screenshots.test.js
-new: docs/screenshots/ (16 PNG files + MANIFEST.json)
-changed: package.json
+U4.9a (Studio repo: docs only)
+new: docs/guides/README.md
+new: docs/guides/record-a-case.md
+new: docs/guides/apply-a-pathway.md
+new: docs/guides/why-needs-data.md
+new: test/guides.test.js
 changed: INTEGRATION_UX_PLAN.md
 changed: CHANGELOG.md
 changed: CHANGES.txt

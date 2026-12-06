@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Task guides: `docs/guides/` with record a case, apply a pathway, why a result says "Needs data", and an index; test (row U4.9a).
 - Screenshot baseline: `scripts/screenshots.js` with `--update` and `--check`, 16 pictures in `docs/screenshots/`, `npm run screenshots`, test (row U3.10).
 - Governance: `CONTRIBUTING.md` with the independence rule, pull request and release checklists; same rule in the Marketplace `CONTRIBUTING.md` (row G5).
 - Scaffold: package, CI, README with banners, scaffold test (row F1).
