@@ -296,12 +296,35 @@ Repo: https://github.com/avi33tbtt/Vibe-Rounds---PHR (empty, LICENSE only). Work
 
 ---
 
+## PHASE L: Connectome, relationships between knowledge (added 2026-12-07, owner chose R0-A)
+
+Strategy lives in `PLAN.md` (layers, D1-D9, simplicity rules 7.0). This phase is the build rows for its NOW path: an author makes a relationship in Studio with no CLI, publishes it, and the EMR suggests it at the point of care. Native CCIS only (ED-20): a new artefact type `relationship-set`, additive, like `element-group`. It extends, and does not replace, the intra-element `relationships` field. Derived (structural) edges are always `unreviewed`; clinical edges are human-authored. Suggestions are never diagnoses. Every UI row meets `PLAN.md` 7.0 (sentence-style forms, defaults, Advanced collapsed, 3 clicks, plain errors, no CLI or JSON). PLAN.md tasks: T2 = L1a-c, T3 = L2, T4 = L3-L4, T5 = L5a-c, T6 = L6a-c, T8 = L7, T18 = L8-L9.
+
+| ID | Repo | Needs | Task | Status | Date | Size | Notes |
+|----|------|-------|------|--------|------|------|-------|
+| L1a | CCIS | none | `relationship-set` schema: typed, weighted, contextual relationships between artefacts; manifest enum word; regenerated validators; fixtures; 8-case test. Standard amendment A-021 needs your approval. Chunk file: `plan-chunks/chunk-L1a-relationship-set-schema.md`. | TODO | | 1 schema, 1 test, small edits | Chunk file written 2026-12-07; approve it, then say "do next". |
+| L1b | CCIS | L1a | Validator layer: endpoints resolve to known artefacts at pinned versions, duplicate relation ids, a `derived` relation can only be `unreviewed`, plain-error entries. Chunk file first. | TODO | | 1 module, 1 test | |
+| L1c | CCIS | L1a | SDK builder `ccis-sdk-relationship.js` (same style as `ccis-sdk-group.js`). Chunk file first. | TODO | | 1 module, 1 test | |
+| L2 | CCIS | L1b | Pure structural-edge deriver: from elements, groups, pathways and analytics packages to a `derived` relationship set (`uses`, `part-of`, `reports-on`). Deterministic and sorted; run twice gives identical bytes; test on `market-ecosystem/`. Chunk file first. | TODO | | 1 module, 1 test | |
+| L3 | CCIS | L1b | Make `relationship-set` publishable: type list in `ccis-market.js`, CHANGELOG amendment with your approval (same route as C15a). Chunk file first. | TODO | | small edits, 1 test | |
+| L4 | Marketplace | L2, L3 | Publish the derived set; index and checksum; `check-market` passes; no existing artefact moves. Chunk file first. | TODO | | data + index | |
+| L5a | Studio | L2, F7 | Connectome viewer model: pick a node, list inbound and outbound relations as plain sentences; filters by relation, origin, review status. Chunk file first. | TODO | | 1 module, 1 test | |
+| L5b | Studio | L5a | Viewer view (list first, graph later only if you ask); jsdom test, not wired. Chunk file first. | TODO | | 1 module, 1 test | |
+| L5c | Studio | L5b | Wire the viewer; rebuild; built-page test. Chunk file first. | TODO | | page edit | |
+| L6a | Studio | L5c | Relationship editor model: build a human relation from pickers; defaults prefilled; a derived relation is forked to a human one, never overwritten; review workflow. Chunk file first. | TODO | | 1 module, 1 test | |
+| L6b | Studio | L6a | Editor view: sentence-style form ("When [Fever] is recorded, suggest [Temperature]"), Advanced collapsed, plain errors; jsdom test, not wired. Chunk file first. | TODO | | 1 module, 1 test | |
+| L6c | Studio | L6b | Wire the editor; rebuild; built-page test; first-time-user walkthrough in the notes. Chunk file first. | TODO | | page edit | |
+| L7 | Studio | L6c, L4 | Publish reviewed relationships through the existing publish flow (`docs/PUBLISH-TO-MARKETPLACE.md`); unreviewed ones excluded or flagged. One button, plain checklist. Chunk file first. | TODO | | 1 module edit, 1 test | |
+| L8 | EMR | L7 | Import a relationship set as read-only content (review and pin like other packages); no authoring in the EMR (PLAN D8). Chunk file first; split if over the guard. | TODO | | per chunk | |
+| L9 | EMR | L8 | Point-of-care suggestions: recording an element shows linked elements and candidate pathways ranked by priority, filtered by context; labelled as suggestions, not diagnoses. Chunk file first; split if over the guard. | TODO | | per chunk | |
+
 ## ITEMS ONLY YOU CAN DO
 
 - **A0:** upload the tracker, conventions file and plan page.
 - **A1a:** answer ED-1 to ED-12. ED-2 (clinician owner) and ED-3 (Marketplace host) matter most.
 - **B0 and B21:** tag and test CCIS yourself (the full suite is too long for a free session).
 - **C0:** the Marketplace repo exists (https://github.com/avi33tbtt/Vibe-Rounds---Marketplace); confirm it is public, enable Pages, say "done C0".
+- **L1a:** approve the chunk file and, in the same reply, standard amendment A-021 (new artefact type `relationship-set`). **L3:** approve the market type-list amendment.
 - **H0, H4 and ED-21 (late):** FHIR export is yours to start. Answer ED-21, run the public validator, and decide whether any licensed terminology is wanted (reopens ED-7).
 - **I0, I8 (late):** choose terminology systems, hold the licence, review the maps.
 - **J0, K0, K8 (late):** confirm CIP's role, define the PHR (users, data custody, consent), review PHR privacy and wording.

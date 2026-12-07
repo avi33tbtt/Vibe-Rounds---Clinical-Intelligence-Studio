@@ -8,18 +8,17 @@
 
 | Field | Value |
 |-------|-------|
-| **Next task** | **R0: your decision** on how PLAN.md relates to `STUDIO_TASK_TRACKER.md` (see 0.2), then T2 |
+| **Next task** | **L1a** (= T2 part 1): approve `plan-chunks/chunk-L1a-relationship-set-schema.md` and amendment A-021, then say "do next" |
 | **Currently in progress** | none |
-| **Last completed** | T0.1 baseline audit (2026-12-07), report in `docs/BASELINE.md` |
+| **Last completed** | R0-A reconciliation (2026-12-07); T0.1 before it |
 | **Last session date** | 2026-12-07 |
 | **Chunk state** | n/a |
 
-## 0.2 Overlap with the existing Studio tracker (found in T0.1)
+**Where status lives:** `STUDIO_TASK_TRACKER.md` (Phase L). This file does not hold task status any more; the Now list below only points to it.
 
-`STUDIO_TASK_TRACKER.md` already runs a "do next" protocol across all four repos (rows, chunk files in `plan-chunks/`, zip delivery, `DECISIONS.md`). To avoid two trackers disagreeing:
-- **Recommended (R0-A):** `PLAN.md` stays the strategy layer only (vision, layers, D1-D9, Now list). Each NOW task becomes new row(s) in `STUDIO_TASK_TRACKER.md`, which is the only place a task is marked DONE. Section 8 here then defers to that tracker's protocol.
-- **Alternative (R0-B):** `PLAN.md` replaces the old tracker's future rows. Not recommended: it throws away about 60 rows of chunked, tested work.
-Until you choose, no build task starts.
+## 0.2 Relationship to `STUDIO_TASK_TRACKER.md` (decided 2026-12-07, R0-A, D-387)
+
+`PLAN.md` is the strategy layer. Build rows live in `STUDIO_TASK_TRACKER.md` Phase L (L1a to L9) and follow that tracker's protocol (chunk file first, one row per "do next", free-tier budget, zip `eco-<id>-<date>.zip`, mirror rule). Mapping: T2 = L1a-c, T3 = L2, T4 = L3-L4, T5 = L5a-c, T6 = L6a-c, T8 = L7, T18 = L8-L9. Later tasks (T1, T7, T9 to T17, T19 to T28) get rows only when you pull them forward.
 
 ## 0.1 GitHub repositories (source of truth for where everything lives)
 
@@ -134,7 +133,7 @@ Layer 5 is **relationship infrastructure**, not a fifth independent collection.
 
 ### 7.1 Now vs Later
 
-**NOW (core path, do in this order):** T0.1 → T2 → T3 → T5 → T6 → T4 → T8 → T18
+**NOW (core path, do in this order):** T0.1 (done) → T2 (L1a-c) → T3 (L2) → T4 (L3, L4) → T5 (L5a-c) → T6 (L6a-c) → T8 (L7) → T18 (L8, L9)
 Result: an author creates a relationship in Studio with no CLI, publishes it, and EMR suggests it at the point of care (the fever example).
 
 **LATER (parked until the core path works):** T0.2, T0.3, T1, T7, T9–T17, T19–T28.
@@ -206,6 +205,8 @@ _Order is by phase, not task number: do these after Phase 1 and before or alongs
 
 ## 8. Working protocol (how Claude runs each session)
 
+> **Superseded for task execution by `STUDIO_TASK_TRACKER.md` PROTOCOL (D-387).** The text below is kept as background; where it differs (chunk file first, zip name `eco-<id>-<date>.zip`, tracker location), the tracker wins.
+
 ### 8.1 Commands you can say
 | You say | Claude does |
 |---------|-------------|
@@ -275,3 +276,4 @@ _(append: date, change, reason)_
 - 2026-12-07: Added D8 and Phase 1B (T25–T28) to move create/generate, code authoring and FHIR mapping from EMR to Studio. Reason: omitted from first draft; previously only a partial LLM item (T21) existed.
 - 2026-12-07: Added D9 and Section 7.0 simplicity rules; added Now/Later split (7.1) and pointed the tracker at the core path. Reason: keep the plan small and the user experience CLI-free and simple.
 - 2026-12-07 (T0.1): corrected Section 6 and repo table; T0.3 reworded (not a bug); T10 starts from existing `ccis-cohort.js`; T17 now covers S1-S8; added 0.2 on the overlap with `STUDIO_TASK_TRACKER.md`. Reason: baseline audit contradicted parts of the earlier pasted review.
+- 2026-12-07 (R0-A): task status and protocol moved to the existing tracker; PLAN.md keeps strategy. Reason: avoid two trackers.
