@@ -8,11 +8,18 @@
 
 | Field | Value |
 |-------|-------|
-| **Next task** | T0.1 (then NOW path: T2, T3, T5, T6, T4, T8, T18) |
+| **Next task** | **R0: your decision** on how PLAN.md relates to `STUDIO_TASK_TRACKER.md` (see 0.2), then T2 |
 | **Currently in progress** | none |
-| **Last completed** | none |
-| **Last session date** | n/a |
-| **Chunk state** | n/a (e.g. "T10 chunk 2 of 4 done") |
+| **Last completed** | T0.1 baseline audit (2026-12-07), report in `docs/BASELINE.md` |
+| **Last session date** | 2026-12-07 |
+| **Chunk state** | n/a |
+
+## 0.2 Overlap with the existing Studio tracker (found in T0.1)
+
+`STUDIO_TASK_TRACKER.md` already runs a "do next" protocol across all four repos (rows, chunk files in `plan-chunks/`, zip delivery, `DECISIONS.md`). To avoid two trackers disagreeing:
+- **Recommended (R0-A):** `PLAN.md` stays the strategy layer only (vision, layers, D1-D9, Now list). Each NOW task becomes new row(s) in `STUDIO_TASK_TRACKER.md`, which is the only place a task is marked DONE. Section 8 here then defers to that tracker's protocol.
+- **Alternative (R0-B):** `PLAN.md` replaces the old tracker's future rows. Not recommended: it throws away about 60 rows of chunked, tested work.
+Until you choose, no build task starts.
 
 ## 0.1 GitHub repositories (source of truth for where everything lives)
 
@@ -24,8 +31,13 @@
 | **EMR** | Clinical runtime, pathway execution, synthetic data generator | https://github.com/avi33tbtt/Vibe-Rounds---EMR-Enhancer-App | `emr` |
 | **Analytics** (new, created in T13) | Case and cohort analytics app | https://github.com/avi33tbtt/Vibe-Rounds---Analytics _(does not exist yet; confirm the name when T13 starts)_ | `analytics` |
 
+| **CIP** (later) | Contextual Interaction Platform, scaffold only | https://github.com/avi33tbtt/Vibe-Rounds-Contextual-Interaction-Platform | n/a |
+| **PHR** (later) | Empty (LICENSE only) | https://github.com/avi33tbtt/Vibe-Rounds---PHR | n/a |
+| Legacy FHIR case app | Referenced by Marketplace | https://github.com/avi33tbtt/VibeRounds-Case-Based-Clinical-Analytics-App | n/a |
+| Legacy FHIR cohort app | Referenced by Marketplace | https://github.com/avi33tbtt/VibeRounds-Clinical-Analytics-App | n/a |
+
 Clone command pattern: `git clone https://github.com/avi33tbtt/<repo-name>.git <dir>`
-Default branch is assumed to be `main` (confirm on first clone and record it here: _unverified_).
+Default branch is `main` in all four repos (verified 2026-12-07). Cloning works from the sandbox without credentials.
 
 ---
 
@@ -94,16 +106,15 @@ Layer 5 is **relationship infrastructure**, not a fifth independent collection.
 - **Origins:** `derived` (structural, auto-generated, always `unreviewed`) or `human`.
 - Illustrative knowledge graph only, **not** a diagnostic decision rule.
 
-## 6. Current state (to be verified in T0.1)
+## 6. Current state (verified in T0.1, 2026-12-07; details in `docs/BASELINE.md`)
 
 | Area | State |
 |------|-------|
-| CCIS | Schemas (element, pathway, group, analytics, rule-pack, envelope, run-record), 8-layer validation, deterministic analytics executor, SDK (`ccis-sdk-analytics.js`), CLI, browser app, governed AI drafting |
-| Studio | Element editor, catalogue, pathway composer, contexts/sections, analytics *attachment* and static compatibility, workspace, rule packs, package build |
-| Marketplace | Versioned CCIS artefacts (12 elements, 10 analytics, 5 pathways, 1 group = 28 per index), checksums, signing, FHIR catalogue; **known discrepancy: index says 28, catalogue says 26** |
-| EMR | Patients/cases/encounters, element sets, pathway forms, package import and review, CCIS envelope and run-record integration, synthetic generator S1–S4 done; **S5–S7 outstanding** |
-| End-to-end | Studio → Marketplace → EMR → CCIS → EMR documented as passing 15/15 against a hand-calculated file |
-| Gaps | Connectome (none), relationship authoring (none), full case/cohort analytics authoring (none), native CCIS cohort analytics (none), Analytics App (not built), unified canonical element registry (distributed) |
+| CCIS | 2221/2256 tests pass, 0 fail. Schemas incl. element, pathway, element-group, analytics, rule-pack, envelope, run-record, terminology. Has a **cohort eligibility evaluator** (`ccis-cohort.js`); aggregations not yet found. Element schema has intra-element `relationships` (derived-from, part-of, refines, requires) |
+| Studio | 738/754 pass, **2 fail** (a missing-path test and an `ORDER_NOTE` export mismatch). Has its own tracker, plan-chunks and DECISIONS. Element editor, catalogue, pathway composer, composition, analytics attach, rule builder exist |
+| Marketplace | Tests and `check-market` pass. 26 artefacts = 28 index entries (two have two versions); catalogue 61 = 26 CCIS + 35 FHIR. Encyclopedia plan: 0 of 11 items done |
+| EMR | Tests **not run** (needs PostgreSQL). Browser-side LLM module `91-llm.js`; FHIR export files; **synthetic generator is only a plan (S1-S8 unticked), not built** |
+| Gaps | Cross-artefact connectome (none), relationship authoring (none), cohort aggregations (to confirm), Analytics App (none), synthetic generator (not built) |
 
 ## 7. Task list
 
@@ -135,9 +146,9 @@ Order matters; do not skip ahead unless a task says it is independent.
 
 ### Phase 0: Ground truth and decisions
 
-- [ ] **T0.1 Baseline audit.** Repo: all four. Run each repo's tests/validators, record results in `docs/BASELINE.md`, confirm Section 6 against real code. *Acceptance:* a pass/fail table, and corrections to Section 6 if wrong.
+- [x] **T0.1 Baseline audit.** _(done 2026-12-07, see `docs/BASELINE.md`)_ Repo: all four. Run each repo's tests/validators, record results in `docs/BASELINE.md`, confirm Section 6 against real code. *Acceptance:* a pass/fail table, and corrections to Section 6 if wrong.
 - [ ] **T0.2 Record decisions.** Repo: Studio (`docs/DECISIONS.md`), Marketplace. Write D1–D7 as ADRs; amend Marketplace `ENCYCLOPEDIA_PLAN.md` so it is native-CCIS-first with FHIR/SNOMED as bindings. *Acceptance:* no document in any repo contradicts D1.
-- [ ] **T0.3 Fix catalogue count discrepancy.** Repo: Marketplace. Reconcile 28 vs 26. *Acceptance:* index, catalogue and README agree; a check in CI/validation prevents recurrence.
+- [ ] **T0.3 Label catalogue counts.** Repo: Marketplace. Not a bug (26 artefacts = 28 index entries, two have 2 versions). Make README and catalogue say "artefacts" vs "entries" and fix stale README numbers. *Acceptance:* README, index and catalogue wording agree.
 
 ### Phase 1: Canonical knowledge model (Layers 1, 2, 5 schemas)
 
@@ -165,7 +176,7 @@ _Order is by phase, not task number: do these after Phase 1 and before or alongs
 ### Phase 3: Analytics authoring (Layers 3 and 4)
 
 - [ ] **T9 Case analytics editor.** Repo: Studio. Visual authoring of case specs using the CCIS SDK (inputs, parameters, conversions, expression trees), with validation and a live preview against a small JSON test case. *Acceptance:* authored spec validates in CCIS and reproduces a hand-calculated result.
-- [ ] **T10 Native CCIS cohort analytics contract.** Repo: CCIS. Define cohort schema (inclusion/exclusion, stratification, aggregations: counts, rates, funnel, median/IQR time-to-stage, flag prevalence, synthetic-vs-real tagging), plus an executor and golden tests. *Acceptance:* executor reproduces hand-calculated cohort numbers on a fixture dataset.
+- [ ] **T10 Native CCIS cohort analytics contract.** Repo: CCIS. _Start from the existing `ccis-cohort.js` eligibility evaluator; add aggregation only._ Define cohort schema (inclusion/exclusion, stratification, aggregations: counts, rates, funnel, median/IQR time-to-stage, flag prevalence, synthetic-vs-real tagging), plus an executor and golden tests. *Acceptance:* executor reproduces hand-calculated cohort numbers on a fixture dataset.
 - [ ] **T11 Cohort analytics editor.** Repo: Studio. Authoring UI for the T10 contract with preview. *Acceptance:* same as T9 for cohorts.
 - [ ] **T12 Analytics ↔ connectome linkage.** Repos: Studio, CCIS. Analytics specs generate `reports_on` edges automatically; relationship-based checks ("expected linked elements captured?") available as a case rule. *Acceptance:* a worked example flags a missing linked element deterministically.
 
@@ -178,7 +189,7 @@ _Order is by phase, not task number: do these after Phase 1 and before or alongs
 
 ### Phase 5: EMR integration
 
-- [ ] **T17 Synthetic generator S5–S7.** Repo: EMR. Batch management, permission-controlled UI, batch archive, `source="synthetic"` and `batch_id` tagging on every record. *Acceptance:* batches can be generated, listed, archived and excluded or compared in analytics.
+- [ ] **T17 Synthetic generator (S1–S8 are all still unbuilt, not just S5–S7).** Repo: EMR. Batch management, permission-controlled UI, batch archive, `source="synthetic"` and `batch_id` tagging on every record. *Acceptance:* batches can be generated, listed, archived and excluded or compared in analytics.
 - [ ] **T18 Connectome-driven suggestions in EMR.** Repo: EMR. Recording an element surfaces linked elements and candidate pathways, ranked by priority and filtered by context. Presented as suggestions, never as diagnoses. *Acceptance:* fever example works from published relationships only; clinicians see simple one-tap suggestions with no setup (meets 7.0).
 - [ ] **T19 Insights panel handoff.** Repo: EMR. Link from EMR case to Analytics App case view. *Acceptance:* one click, same case, same pinned package versions.
 
@@ -263,3 +274,4 @@ _(append entries: date, task, what changed, repos/commits, open issues)_
 _(append: date, change, reason)_
 - 2026-12-07: Added D8 and Phase 1B (T25–T28) to move create/generate, code authoring and FHIR mapping from EMR to Studio. Reason: omitted from first draft; previously only a partial LLM item (T21) existed.
 - 2026-12-07: Added D9 and Section 7.0 simplicity rules; added Now/Later split (7.1) and pointed the tracker at the core path. Reason: keep the plan small and the user experience CLI-free and simple.
+- 2026-12-07 (T0.1): corrected Section 6 and repo table; T0.3 reworded (not a bug); T10 starts from existing `ccis-cohort.js`; T17 now covers S1-S8; added 0.2 on the overlap with `STUDIO_TASK_TRACKER.md`. Reason: baseline audit contradicted parts of the earlier pasted review.
