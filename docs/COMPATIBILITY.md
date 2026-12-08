@@ -15,7 +15,7 @@ Written 2026-12-01 (task U0.4 in `INTEGRATION_UX_PLAN.md`). The table below is *
 |---|---|---|
 | CCIS | `0.1.0` (`package.json`); standard `0.2.0` (named in EMR `SOURCE.json`) | `46abddc` |
 | Studio | `0.0.0` (`package.json`); built against CCIS `0.1.0` | `7b01761` |
-| EMR Enhancer | `0.1.0` (`package.json`); built against standard `0.2.0` | `2f164c4` |
+| EMR Enhancer | `0.1.0` (`package.json`); built against standard `0.2.0` | `95c057b` |
 | Marketplace | no version file | `12e78f2` |
 
 No app has a release tag yet (task G9).

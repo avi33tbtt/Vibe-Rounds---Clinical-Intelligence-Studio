@@ -1,6 +1,6 @@
 {
   "note": "Task U1.9. The commits the nightly all-four job tests (.github/workflows/all-four.yml). Studio is the commit the job runs on. Move these on purpose; each was the head read on 2026-12-01. Separate from the CCIS pins in vendor/ccis/PIN.json and the EMR: those say what each app was BUILT against, these say what is RUN together.",
   "ccis": "1a3e1b812d21921d8d5b4785f3ae9053a7f68bd1",
-  "emr": "687b513140db360f27c0b196482303a55dc81066",
+  "emr": "7a39a246f6cbec5bb34ea1747493f0588acc8212",
   "marketplace": "328d4167321158c708964cc1fe92f50a7b5ec9c8"
 }

@@ -9,7 +9,7 @@ Date: 2026-12-07. Method: fresh `git clone --depth 1` of all four repos, Node v2
 | Studio | main | 8aa2d56 (2026-12-06) | 515 |
 | CCIS | main | ccd34f0 (2026-12-07) | 916 |
 | Marketplace | main | 1abc931 (2026-12-06) | 71 |
-| EMR | main | 7fa41d5 (2026-12-07) | 640 |
+| EMR | main | e7ef5b3 (2026-12-07) | 640 |
 
 ## 2. Test results (what was actually run)
 
