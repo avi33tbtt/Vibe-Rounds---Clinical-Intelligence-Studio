@@ -277,3 +277,8 @@ _(append: date, change, reason)_
 - 2026-12-07: Added D9 and Section 7.0 simplicity rules; added Now/Later split (7.1) and pointed the tracker at the core path. Reason: keep the plan small and the user experience CLI-free and simple.
 - 2026-12-07 (T0.1): corrected Section 6 and repo table; T0.3 reworded (not a bug); T10 starts from existing `ccis-cohort.js`; T17 now covers S1-S8; added 0.2 on the overlap with `STUDIO_TASK_TRACKER.md`. Reason: baseline audit contradicted parts of the earlier pasted review.
 - 2026-12-07 (R0-A): task status and protocol moved to the existing tracker; PLAN.md keeps strategy. Reason: avoid two trackers.
+
+---
+
+## FHIR EMR plan (added 2026-12-08)
+A FHIR R4 EMR is planned beside this work. See [`FHIR_EMR_INTEGRATION.md`](FHIR_EMR_INTEGRATION.md). It does not change the task order in this file.
